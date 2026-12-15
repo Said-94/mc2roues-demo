@@ -9,7 +9,7 @@
   <!-- Démo : empêche Google d'indexer cette version. À RETIRER pour la mise en ligne finale sur mc2roues.fr -->
   <meta name="robots" content="noindex, nofollow">
   <!-- Sécurité : seules les sources listées peuvent charger des scripts, styles, images ou être contactées -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self'; media-src 'self'; manifest-src 'self'; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests; script-src 'sha256-c6iUx64DX/wCFAYr+4/XQn7y8yZiqtv+SdOvM0RE7E0=' 'sha256-YS5YCinKfbubFmc5A714Emgvhul+jg7X6kvfmSbg/FE=' 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://data.geopf.fr https://*.tile.openstreetmap.org https://tile.openstreetmap.org; connect-src 'self' blob: data: https://data.geopf.fr https://api-adresse.data.gouv.fr https://*.workers.dev; worker-src 'self' blob:">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self'; media-src 'self'; manifest-src 'self'; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests; script-src 'sha256-c6iUx64DX/wCFAYr+4/XQn7y8yZiqtv+SdOvM0RE7E0=' 'sha256-JedkZmMq1eSQzqBPs+fvqcA4zMLi8FygKa5YuRomJ0c=' 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://data.geopf.fr https://*.tile.openstreetmap.org https://tile.openstreetmap.org; connect-src 'self' blob: data: https://data.geopf.fr https://api-adresse.data.gouv.fr https://*.workers.dev; worker-src 'self' blob:">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <script>/* Anti-clickjacking (GitHub Pages ne permet pas l'en-tête frame-ancestors) */ if (window.top !== window.self) { document.documentElement.style.display = 'none'; try { window.top.location = window.location.href; } catch (e) {} }</script>
   <link rel="canonical" href="https://mc2roues.fr/">
@@ -750,8 +750,8 @@
     // Lien « Écrire un avis » (fiche Google → Demander des avis). Vide : le lien des avis ci-dessus est utilisé.
     googleReviewWriteUrl: '',
     // Avis clients RÉELS (copiés depuis Google, jamais inventés) : { n: 'Prénom N.', s: 5, t: 'texte', d: 'il y a 2 mois' }
-    reviews: [],
-    reviewsRating: '', reviewsCount: '',
+    reviews: [{"n":"Alexandre J.","s":5,"t":"Un service exceptionnel et d'un professionnalisme rare ! En panne un soir en scooter, le réparateur est arrivé immédiatement. La panne ne pouvant pas être résolue sur place, il a organisé l'enlèvement par camion et a eu la gentillesse de me raccompagner chez moi. Le lendemain soir, cerise sur le gâteau : il me livrait le scooter réparé directement à domicile ! Le rapport qualité-prix est imbattable et le contact est super fluide et chaleureux. Un immense merci pour cette réactivité hors pair. Vous pouvez lui faire confiance les yeux fermés !","d":""},{"n":"Buzinesss","s":5,"t":"Bonjour à tous, j’ai fait la connaissance de Rachid le gérant qui est venu chercher ma moto en bas de chez moi. M m’a fait les plaquettes les pneus, une vidange de boîte une vidange moteur est venu le lendemain me rapporter ma moto toute prête. J’avais un peu peur au début, car c’est la première fois que j’ai un service à domicile Mais ce ne sera pas la dernière, je lui ai fait confiance et je ne regrette pas, je conseille très fortement. Merci beaucoup","d":""},{"n":"Toonss","s":5,"t":"Très professionnel à su réparer mon 125 alors que d'autres ne trouver pas le problème de piston travaille rapide et efficace je recommande vraiment merci","d":""}],
+    reviewsRating: '5,0', reviewsCount: '6',
     // Réseaux sociaux (liens complets). Un lien vide n'est pas affiché.
     socials: [],
     // Assistant : adresse du proxy IA (voir ai-proxy/README.md). Vide = assistant intégré gratuit, sans IA ni envoi de données.
