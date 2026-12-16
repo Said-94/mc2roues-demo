@@ -9,7 +9,7 @@
   <!-- Démo : empêche Google d'indexer cette version. À RETIRER pour la mise en ligne finale sur mc2roues.fr -->
   <meta name="robots" content="noindex, nofollow">
   <!-- Sécurité : seules les sources listées peuvent charger des scripts, styles, images ou être contactées -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self'; media-src 'self'; manifest-src 'self'; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests; script-src 'sha256-c6iUx64DX/wCFAYr+4/XQn7y8yZiqtv+SdOvM0RE7E0=' 'sha256-WIOMdetDVNtEBEEnubc4NKhtrD6ob3KLiRXre8L+6yU=' 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://data.geopf.fr https://*.tile.openstreetmap.org https://tile.openstreetmap.org; connect-src 'self' blob: data: https://data.geopf.fr https://api-adresse.data.gouv.fr https://*.workers.dev; worker-src 'self' blob:">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self'; media-src 'self'; manifest-src 'self'; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests; script-src 'sha256-c6iUx64DX/wCFAYr+4/XQn7y8yZiqtv+SdOvM0RE7E0=' 'sha256-s6Kh9rquxnB6iqcaiDMAZZ94AKrUuz13CBthcHJBUDo=' 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://data.geopf.fr https://*.tile.openstreetmap.org https://tile.openstreetmap.org; connect-src 'self' blob: data: https://data.geopf.fr https://api-adresse.data.gouv.fr https://*.workers.dev; worker-src 'self' blob:">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <script>/* Anti-clickjacking (GitHub Pages ne permet pas l'en-tête frame-ancestors) */ if (window.top !== window.self) { document.documentElement.style.display = 'none'; try { window.top.location = window.location.href; } catch (e) {} }</script>
   <link rel="canonical" href="https://mc2roues.fr/">
@@ -897,19 +897,10 @@
       // voile bordeaux sombre : le texte garde son contraste, la photo reste lisible
       const veil = g.createLinearGradient(0, 0, 0, H); veil.addColorStop(0, 'rgba(14,4,10,.55)'); veil.addColorStop(0.4, 'rgba(14,4,10,.12)'); veil.addColorStop(0.7, 'rgba(14,4,10,.18)'); veil.addColorStop(1, 'rgba(14,4,10,.6)');
       g.fillStyle = veil; g.fillRect(0, 0, W, H);
-      // soleil couchant derrière la ville : halo qui respire, rayons qui tournent lentement
+      // soleil couchant : halo doux qui respire (sans rayons)
       const pulse = 1 + Math.sin(t * 0.6) * 0.04, R = Math.max(W, H) * 0.55 * pulse;
       let gr = g.createRadialGradient(sx, sy, 0, sx, sy, R); gr.addColorStop(0, 'rgba(255,190,110,.42)'); gr.addColorStop(0.12, 'rgba(240,140,70,.22)'); gr.addColorStop(0.45, 'rgba(160,50,60,.10)'); gr.addColorStop(1, 'rgba(94,29,71,0)');
       g.fillStyle = gr; g.fillRect(0, 0, W, H);
-      g.save(); g.translate(sx, sy); g.rotate(t * 0.02); g.globalCompositeOperation = 'lighter';
-      for (let i = 0; i < 9; i++) {
-        const a = i / 9 * Math.PI * 2, s = 0.06 + 0.03 * Math.sin(t * 0.4 + i), L = Math.max(W, H) * 0.9;
-        const rg = g.createLinearGradient(0, 0, Math.cos(a) * L, Math.sin(a) * L); rg.addColorStop(0, 'rgba(255,200,130,.07)'); rg.addColorStop(1, 'rgba(255,200,130,0)');
-        g.fillStyle = rg; g.beginPath(); g.moveTo(0, 0); g.arc(0, 0, L, a - s, a + s); g.closePath(); g.fill();
-      }
-      g.restore();
-      gr = g.createRadialGradient(sx, sy, 0, sx, sy, H * 0.07); gr.addColorStop(0, 'rgba(255,236,200,.9)'); gr.addColorStop(0.4, 'rgba(255,180,90,.5)'); gr.addColorStop(1, 'rgba(255,150,70,0)');
-      g.fillStyle = gr; g.fillRect(sx - H * 0.07, sy - H * 0.07, H * 0.14, H * 0.14);
       // poussières dorées qui montent doucement dans la lumière
       if (!REDUCE) {
         motes.forEach(m => {
