@@ -255,6 +255,13 @@
     .steps.tabs .media .bar { display: none; }
     .step .go { display: inline-block; margin-top: 16px; font: 800 13px 'Outfit'; letter-spacing: .14em; text-transform: uppercase; color: var(--gold2); text-decoration-thickness: 1px; text-underline-offset: 4px; }
 
+    /* ---------- très grands écrans : tout le site grandit avec l'écran (textes, formulaire, vidéos), sans rester serré au milieu ---------- */
+    @media (min-width: 1700px) { :root { --z: 1.12; } }
+    @media (min-width: 1950px) { :root { --z: 1.25; } }
+    @media (min-width: 2250px) { :root { --z: 1.42; } }
+    @media (min-width: 2600px) { :root { --z: 1.62; } }
+    @media (min-width: 3000px) { :root { --z: 1.9; } }
+    @media (min-width: 1700px) { main, footer, #top > .wrap, .chat-btn, .wa-zone { zoom: var(--z); } .hero { min-height: calc(100svh / var(--z)); } }
     /* ---------- zone + contact côte à côte (grand écran) ---------- */
     .zc { width: min(1440px, 100% - clamp(40px, 7vw, 160px)); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(36px, 4vw, 72px); align-items: start; }
     .zc > section > .wrap { width: 100%; }
