@@ -9,7 +9,7 @@
   <!-- Démo : empêche Google d'indexer cette version. À RETIRER pour la mise en ligne finale sur mc2roues.fr -->
   <meta name="robots" content="noindex, nofollow">
   <!-- Sécurité : seules les sources listées peuvent charger des scripts, styles, images ou être contactées -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self'; media-src 'self'; manifest-src 'self'; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests; script-src 'sha256-c6iUx64DX/wCFAYr+4/XQn7y8yZiqtv+SdOvM0RE7E0=' 'sha256-JedkZmMq1eSQzqBPs+fvqcA4zMLi8FygKa5YuRomJ0c=' 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://data.geopf.fr https://*.tile.openstreetmap.org https://tile.openstreetmap.org; connect-src 'self' blob: data: https://data.geopf.fr https://api-adresse.data.gouv.fr https://*.workers.dev; worker-src 'self' blob:">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self'; media-src 'self'; manifest-src 'self'; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests; script-src 'sha256-c6iUx64DX/wCFAYr+4/XQn7y8yZiqtv+SdOvM0RE7E0=' 'sha256-MPJKSxmosjRZQF+B3Opgc/zxNrOT4i1ydy74M0gASzA=' 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://data.geopf.fr https://*.tile.openstreetmap.org https://tile.openstreetmap.org; connect-src 'self' blob: data: https://data.geopf.fr https://api-adresse.data.gouv.fr https://*.workers.dev; worker-src 'self' blob:">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <script>/* Anti-clickjacking (GitHub Pages ne permet pas l'en-tête frame-ancestors) */ if (window.top !== window.self) { document.documentElement.style.display = 'none'; try { window.top.location = window.location.href; } catch (e) {} }</script>
   <link rel="canonical" href="https://mc2roues.fr/">
@@ -97,6 +97,7 @@
   }
   </script>
 
+  <link rel="stylesheet" href="assets/demande.css">
   <style>
     @font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/playfair-display-latin-ext-600-normal.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
     @font-face{font-family:'Playfair Display';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/playfair-display-latin-600-normal.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -463,6 +464,7 @@
         <p class="lead">MC2 Roues Paris récupère votre moto ou votre scooter, le répare en atelier et vous le ramène. Un appel suffit.</p>
         <div class="cta">
           <a class="btn btn-gold btn-big" href="tel:+33767338897"><svg aria-hidden="true"><use href="#i-phone"/></svg>Appeler le 07 67 33 88 97</a>
+          <a class="btn btn-ghost" href="#prise-en-charge">Demander une prise en charge</a>
           <a class="btn btn-ghost" data-sms href="sms:+33767338897"><svg aria-hidden="true"><use href="#i-chat"/></svg>Envoyer un SMS</a>
           <a class="btn btn-wa" data-wa href="#contact" target="_blank" rel="noopener" hidden><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
         </div>
@@ -483,7 +485,7 @@
         <svg id="mapsvg" viewBox="0 0 1000 562" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Carte de la zone d'intervention : Hauts-de-Seine et Yvelines"></svg>
         <div class="mapui">
           <form class="zform" id="zone-form" autocomplete="off"><label class="sr-only" for="zone-q">Votre ville</label><input id="zone-q" placeholder="Votre ville (ex. Rueil-Malmaison)" list="zone-list" maxlength="80"><datalist id="zone-list"></datalist><button class="btn btn-gold" type="submit">Vérifier</button></form>
-          <div class="zres" id="zone-res" aria-live="polite"><div class="ok" id="zone-ok"></div><a class="btn btn-gold" href="tel:+33767338897"><svg aria-hidden="true"><use href="#i-phone"/></svg>Appeler</a></div>
+          <div class="zres" id="zone-res" aria-live="polite"><div class="ok" id="zone-ok"></div><a class="btn btn-gold" href="tel:+33767338897"><svg aria-hidden="true"><use href="#i-phone"/></svg>Appeler</a><a class="btn btn-ghost" id="zone-demande" href="#prise-en-charge" hidden>Demander une prise en charge</a></div>
         </div>
         <div class="legend">● Point de réception : Sèvres</div>
       </div>
@@ -513,6 +515,84 @@
   </section>
 
   <!-- SERVICES -->
+  <!-- DEMANDE DE PRISE EN CHARGE -->
+  <section id="demande" aria-labelledby="demande-title">
+    <span class="ancre" id="prise-en-charge"></span>
+    <div class="wrap dm-wrap">
+      <div class="dm-intro">
+        <span class="kicker">Demande de prise en charge</span>
+        <h2 id="demande-title">On passe chercher <em>votre moto.</em></h2>
+        <p class="lead">Quatre questions, moins d'une minute. Rachid vous rappelle pour confirmer l'heure du passage.</p>
+        <ol class="dm-rail" aria-label="Étapes de la demande">
+          <li class="now"><span>1</span>Où est la moto</li>
+          <li><span>2</span>Quel souci</li>
+          <li><span>3</span>Quand passer</li>
+          <li><span>4</span>Vos coordonnées</li>
+        </ol>
+        <p class="dm-small">Pas de paiement en ligne. Le tarif vous est donné par téléphone et figure sur le devis.</p>
+      </div>
+      <form class="dm-card" id="demande-form" novalidate>
+        <div class="dm-road" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><use href="#i-truck"/></svg></div>
+        <fieldset class="dm-step">
+          <legend>Où se trouve la moto ?</legend>
+          <label class="dm-lab" for="dm-ville">Ville ou code postal</label>
+          <input class="dm-in" id="dm-ville" name="ville" maxlength="80" autocomplete="address-level2" placeholder="Ex. Boulogne-Billancourt 92100">
+          <p class="dm-note" id="dm-ville-note" aria-live="polite"></p>
+          <p class="dm-small">L'adresse exacte vous sera demandée au téléphone.</p>
+        </fieldset>
+        <fieldset class="dm-step" hidden>
+          <legend>Qu'est-ce qui ne va pas ?</legend>
+          <div class="dm-chips">
+            <label><input type="radio" name="souci" value="Ne démarre pas / panne"><span>Ne démarre pas, panne</span></label>
+            <label><input type="radio" name="souci" value="Entretien / vidange"><span>Entretien, vidange</span></label>
+            <label><input type="radio" name="souci" value="Freins / pneus"><span>Freins, pneus</span></label>
+            <label><input type="radio" name="souci" value="Après une chute / un accident"><span>Après une chute</span></label>
+            <label><input type="radio" name="souci" value="Autre"><span>Autre</span></label>
+          </div>
+          <label class="dm-lab" for="dm-moto">Marque et modèle</label>
+          <input class="dm-in" id="dm-moto" name="moto" maxlength="80" placeholder="Ex. Yamaha TMAX 530, Honda PCX 125">
+          <label class="dm-lab" for="dm-msg">Précisions <span>(facultatif)</span></label>
+          <textarea class="dm-in" id="dm-msg" name="precisions" maxlength="500" rows="2" placeholder="Ex. voyant allumé, bruit au freinage…"></textarea>
+        </fieldset>
+        <fieldset class="dm-step" hidden>
+          <legend>Quand pouvons-nous passer ?</legend>
+          <div class="dm-days" id="dm-days" role="radiogroup" aria-label="Jour"></div>
+          <div class="dm-slots" role="radiogroup" aria-label="Moment de la journée">
+            <label><input type="radio" name="creneau" value="matin" data-txt="le matin (9 h – 13 h)"><span><b>Matin</b>9 h – 13 h</span></label>
+            <label><input type="radio" name="creneau" value="apres-midi" data-txt="l'après-midi (14 h – 18 h)"><span><b>Après-midi</b>14 h – 18 h</span></label>
+            <label><input type="radio" name="creneau" value="soir" data-txt="le soir (18 h – 22 h)"><span><b>Soir</b>18 h – 22 h</span></label>
+          </div>
+          <p class="dm-small">C'est un souhait : l'heure exacte est confirmée par téléphone.</p>
+        </fieldset>
+        <fieldset class="dm-step" hidden>
+          <legend>Vos coordonnées</legend>
+          <dl class="dm-recap" id="dm-recap"></dl>
+          <div class="dm-two">
+            <div><label class="dm-lab" for="dm-nom">Nom</label><input class="dm-in" id="dm-nom" name="nom" maxlength="60" autocomplete="name"></div>
+            <div><label class="dm-lab" for="dm-tel">Téléphone</label><input class="dm-in" id="dm-tel" name="tel" type="tel" maxlength="20" autocomplete="tel" inputmode="tel"></div>
+          </div>
+          <label class="dm-lab" for="dm-email">E-mail <span>(facultatif, pour recevoir une copie)</span></label>
+          <input class="dm-in" id="dm-email" name="email" type="email" maxlength="100" autocomplete="email">
+          <label class="dm-check"><input type="checkbox" id="dm-ok"><span>J'accepte que MC2 Roues Paris utilise ces informations pour me recontacter au sujet de cette demande (<a href="confidentialite.html">confidentialité</a>).</span></label>
+          <div class="dm-hp" aria-hidden="true"><label for="dm-site">Ne pas remplir</label><input id="dm-site" name="site" tabindex="-1" autocomplete="off"></div>
+        </fieldset>
+        <p class="dm-err" id="dm-err" role="alert" hidden></p>
+        <div class="dm-nav">
+          <button type="button" class="btn btn-ghost" id="dm-prev" hidden>Retour</button>
+          <button type="button" class="btn btn-gold" id="dm-next">Continuer</button>
+          <button type="submit" class="btn btn-gold" id="dm-send" hidden>Envoyer ma demande</button>
+        </div>
+        <a href="#demande" class="dm-alt" id="dm-wa-alt" hidden>ou envoyer la demande par WhatsApp</a>
+      </form>
+      <div class="dm-card dm-done" id="demande-ok" tabindex="-1" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-truck"/></svg>
+        <h3>Demande reçue</h3>
+        <p id="dm-ok-txt"></p>
+        <div class="dm-nav"><a class="btn btn-gold" href="tel:+33767338897"><svg aria-hidden="true"><use href="#i-phone"/></svg>Appeler maintenant</a><button type="button" class="btn btn-ghost" id="dm-again">Nouvelle demande</button></div>
+      </div>
+    </div>
+  </section>
+
   <section class="steps-sec" id="etapes" aria-labelledby="etapes-title">
     <span class="ancre" id="comment-ca-se-passe"></span>
     <div class="wrap">
@@ -755,7 +835,9 @@
     // Réseaux sociaux (liens complets). Un lien vide n'est pas affiché.
     socials: [],
     // Assistant : adresse du proxy IA (voir ai-proxy/README.md). Vide = assistant intégré gratuit, sans IA ni envoi de données.
-    aiEndpoint: ''
+    aiEndpoint: '',
+    // Demande de prise en charge : adresse d'envoi (WordPress la remplit : /m2-demande). Vide = envoi par WhatsApp ou SMS.
+    demandeEndpoint: ''
   };
   // Horaires d'ouverture : plages [ouverture, fermeture] en minutes, index 0 = dimanche (pause déjeuner 13h–14h)
   const M2_WEEK = [[540, 780], [840, 1380]];
@@ -968,6 +1050,8 @@
       if (hit) { hit.setAttribute('d', path(rings(c.g))); hit.classList.toggle('out', !ours); }
       set(ours ? "✓ Vous êtes en zone d'intervention" : 'Hors de notre zone habituelle', ours ? `${c.nom} : on vient chercher votre moto.` : `${c.nom} : appelez-nous pour vérifier.`);
       if (window.m2Track) window.m2Track('zone', ours ? 'in' : 'out');
+      const zd = document.getElementById('zone-demande'); if (zd) zd.hidden = !ours;
+      if (ours) document.dispatchEvent(new CustomEvent('m2:zone', { detail: { ville: c.nom + (c.cp ? ' ' + c.cp : '') } }));
     });
   });
 
@@ -1072,5 +1156,6 @@
     $('#faq-ask').addEventListener('submit', e => { e.preventDefault(); const q = $('#faq-q').value.trim().slice(0, 300); $('#faq-q').value = ''; openChat(q); });
   });
   </script>
+  <script src="assets/demande.js" defer></script>
 </body>
 </html>

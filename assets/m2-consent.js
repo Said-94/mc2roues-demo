@@ -59,7 +59,7 @@
   function track(kind, method) {
     if (!granted) return;
     if (cfg.ga) gtag('event', kind === 'rdv' ? 'ads_conversion_book_appointment' : 'ads_conversion_contact', method ? { method: method } : {});
-    var label = kind === 'rdv' ? cfg.lr : (method === 'whatsapp' && cfg.lw ? cfg.lw : cfg.lc);
+    var label = kind === 'rdv' ? (cfg.lr || cfg.lc) : (method === 'whatsapp' && cfg.lw ? cfg.lw : cfg.lc);
     if (cfg.aw && label) gtag('event', 'conversion', { send_to: cfg.aw + '/' + label });
   }
   document.addEventListener('click', function (e) {
@@ -78,7 +78,7 @@
       try {
         var url = typeof input === 'string' ? input : (input && input.url) || '';
         var m = ((init && init.method) || (input && input.method) || 'GET').toUpperCase();
-        if (m === 'POST' && /\/m2-rdv\/?(\?|$)/.test(url.replace(/^https?:\/\/[^/]+/, ''))) {
+        if (m === 'POST' && /\/m2-(rdv|demande)\/?(\?|$)/.test(url.replace(/^https?:\/\/[^/]+/, ''))) {
           p.then(function (r) { if (r && r.ok) r.clone().json().then(function (j) { if (j && j.ok) track('rdv'); }).catch(function () {}); }).catch(function () {});
         }
       } catch (e) {}
