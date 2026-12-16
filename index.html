@@ -587,6 +587,79 @@
   </section>
 
 
+  <!-- ZONE D'INTERVENTION + CONTACT, côte à côte sur grand écran -->
+  <div class="zc">
+  <section id="depannage" aria-labelledby="depannage-title">
+    <span class="ancre" id="zone"></span>
+    <div class="wrap">
+      <span class="kicker">Zone d'intervention</span>
+      <h2 id="depannage-title">Hauts-de-Seine <em>et Yvelines.</em></h2>
+      <p class="lead">Tapez votre ville : la carte vous dit tout de suite si on peut venir.</p>
+      <div class="mapbox" id="map">
+        <svg id="mapsvg" viewBox="0 0 1000 562" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Carte de la zone d'intervention : Hauts-de-Seine et Yvelines"></svg>
+        <div class="mapui">
+          <form class="zform" id="zone-form" autocomplete="off"><label class="sr-only" for="zone-q">Votre ville</label><input id="zone-q" placeholder="Votre ville (ex. Rueil-Malmaison)" list="zone-list" maxlength="80"><datalist id="zone-list"></datalist><button class="btn btn-gold" type="submit">Vérifier</button></form>
+          <div class="zres" id="zone-res" aria-live="polite"><div class="ok" id="zone-ok"></div><a class="btn btn-gold" href="tel:+33767338897"><svg aria-hidden="true"><use href="#i-phone"/></svg>Appeler</a><a class="btn btn-ghost" id="zone-demande" href="#prise-en-charge" hidden>Demander une prise en charge</a></div>
+        </div>
+        <div class="legend">● Point de réception : Sèvres</div>
+      </div>
+      <p class="warn" role="note"><span aria-hidden="true">⚠</span><span>Les scooters électriques ne sont pas pris en charge.</span></p>
+      <ul class="cities" aria-label="Villes où nous intervenons">
+        <li><a href="zones/sevres.html">Sèvres</a></li>
+        <li><a href="zones/meudon.html">Meudon</a></li>
+        <li><a href="zones/boulogne-billancourt.html">Boulogne-Billancourt</a></li>
+        <li><a href="zones/issy-les-moulineaux.html">Issy-les-Moulineaux</a></li>
+        <li><a href="zones/saint-cloud.html">Saint-Cloud</a></li>
+        <li><a href="zones/ville-d-avray.html">Ville-d'Avray</a></li>
+        <li><a href="zones/chaville.html">Chaville</a></li>
+        <li><a href="zones/versailles.html">Versailles</a></li>
+        <li><a href="zones/rueil-malmaison.html">Rueil-Malmaison</a></li>
+        <li><a href="zones/nanterre.html">Nanterre</a></li>
+        <li><a href="zones/suresnes.html">Suresnes</a></li>
+        <li><a href="zones/puteaux.html">Puteaux</a></li>
+        <li><a href="zones/courbevoie.html">Courbevoie</a></li>
+        <li><a href="zones/garches.html">Garches</a></li>
+        <li><a href="zones/clamart.html">Clamart</a></li>
+        <li><a href="zones/velizy-villacoublay.html">Vélizy-Villacoublay</a></li>
+        <li><a href="zones/viroflay.html">Viroflay</a></li>
+        <li><a href="zones/saint-germain-en-laye.html">Saint-Germain-en-Laye</a></li>
+        <li><a href="zones/le-chesnay-rocquencourt.html">Le Chesnay-Rocquencourt</a></li>
+      </ul>
+    </div>
+  </section>
+  <section id="contact" aria-labelledby="contact-title">
+    <div class="wrap">
+      <span class="kicker">Contact</span>
+      <h2 id="contact-title">Une panne ? <em>On vous répond.</em></h2>
+      <div class="contact-grid">
+        <div class="card">
+          <a class="big-tel" href="tel:+33767338897">07 67 33 88 97</a>
+          <div class="cta">
+            <a class="btn btn-gold" href="tel:+33767338897"><svg aria-hidden="true"><use href="#i-phone"/></svg>Appeler</a>
+            <a class="btn btn-ghost" data-sms href="sms:+33767338897"><svg aria-hidden="true"><use href="#i-chat"/></svg>SMS</a>
+            <a class="btn btn-wa" data-wa href="#contact" target="_blank" rel="noopener" hidden><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
+          </div>
+          <div class="status" id="status-contact" style="margin-top:20px"><span class="dot"></span><span id="status-contact-txt">Horaires</span></div>
+          <p class="addr"><b>Point de réception (sur appel)</b><br><address style="font-style:normal;display:inline">51 rue de Ville d'Avray, 92310 Sèvres</address><br>Ce n'est pas un atelier ouvert au public : appelez avant de venir. <a href="https://www.google.com/maps/dir/?api=1&amp;destination=51+rue+de+Ville+d%27Avray+92310+S%C3%A8vres" target="_blank" rel="noopener">Itinéraire</a></p>
+        </div>
+        <div class="card">
+          <span class="kicker">Horaires</span>
+          <table class="hours" id="hours" aria-label="Horaires d'ouverture">
+            <tr data-d="1"><td>Lundi</td><td>9h00 – 13h00 · 14h00 – 23h00</td></tr>
+            <tr data-d="2"><td>Mardi</td><td>9h00 – 13h00 · 14h00 – 23h00</td></tr>
+            <tr data-d="3"><td>Mercredi</td><td>9h00 – 13h00 · 14h00 – 23h00</td></tr>
+            <tr data-d="4"><td>Jeudi</td><td>9h00 – 13h00 · 14h00 – 23h00</td></tr>
+            <tr data-d="5"><td>Vendredi</td><td>9h00 – 13h00 · 14h00 – 23h00</td></tr>
+            <tr data-d="6"><td>Samedi</td><td>9h00 – 13h00 · 14h00 – 23h00</td></tr>
+            <tr data-d="0"><td>Dimanche</td><td>Fermé</td></tr>
+          </table>
+          <p class="addr">Les horaires peuvent être modifiés, notamment les jours fériés.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  </div>
+
   <!-- SERVICES -->
   <section class="steps-sec" id="etapes" aria-labelledby="etapes-title">
     <span class="ancre" id="comment-ca-se-passe"></span>
@@ -699,78 +772,6 @@
   </section>
 
   <!-- CONTACT -->
-  <!-- ZONE D'INTERVENTION + CONTACT, côte à côte sur grand écran -->
-  <div class="zc">
-  <section id="depannage" aria-labelledby="depannage-title">
-    <span class="ancre" id="zone"></span>
-    <div class="wrap">
-      <span class="kicker">Zone d'intervention</span>
-      <h2 id="depannage-title">Hauts-de-Seine <em>et Yvelines.</em></h2>
-      <p class="lead">Tapez votre ville : la carte vous dit tout de suite si on peut venir.</p>
-      <div class="mapbox" id="map">
-        <svg id="mapsvg" viewBox="0 0 1000 562" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Carte de la zone d'intervention : Hauts-de-Seine et Yvelines"></svg>
-        <div class="mapui">
-          <form class="zform" id="zone-form" autocomplete="off"><label class="sr-only" for="zone-q">Votre ville</label><input id="zone-q" placeholder="Votre ville (ex. Rueil-Malmaison)" list="zone-list" maxlength="80"><datalist id="zone-list"></datalist><button class="btn btn-gold" type="submit">Vérifier</button></form>
-          <div class="zres" id="zone-res" aria-live="polite"><div class="ok" id="zone-ok"></div><a class="btn btn-gold" href="tel:+33767338897"><svg aria-hidden="true"><use href="#i-phone"/></svg>Appeler</a><a class="btn btn-ghost" id="zone-demande" href="#prise-en-charge" hidden>Demander une prise en charge</a></div>
-        </div>
-        <div class="legend">● Point de réception : Sèvres</div>
-      </div>
-      <p class="warn" role="note"><span aria-hidden="true">⚠</span><span>Les scooters électriques ne sont pas pris en charge.</span></p>
-      <ul class="cities" aria-label="Villes où nous intervenons">
-        <li><a href="zones/sevres.html">Sèvres</a></li>
-        <li><a href="zones/meudon.html">Meudon</a></li>
-        <li><a href="zones/boulogne-billancourt.html">Boulogne-Billancourt</a></li>
-        <li><a href="zones/issy-les-moulineaux.html">Issy-les-Moulineaux</a></li>
-        <li><a href="zones/saint-cloud.html">Saint-Cloud</a></li>
-        <li><a href="zones/ville-d-avray.html">Ville-d'Avray</a></li>
-        <li><a href="zones/chaville.html">Chaville</a></li>
-        <li><a href="zones/versailles.html">Versailles</a></li>
-        <li><a href="zones/rueil-malmaison.html">Rueil-Malmaison</a></li>
-        <li><a href="zones/nanterre.html">Nanterre</a></li>
-        <li><a href="zones/suresnes.html">Suresnes</a></li>
-        <li><a href="zones/puteaux.html">Puteaux</a></li>
-        <li><a href="zones/courbevoie.html">Courbevoie</a></li>
-        <li><a href="zones/garches.html">Garches</a></li>
-        <li><a href="zones/clamart.html">Clamart</a></li>
-        <li><a href="zones/velizy-villacoublay.html">Vélizy-Villacoublay</a></li>
-        <li><a href="zones/viroflay.html">Viroflay</a></li>
-        <li><a href="zones/saint-germain-en-laye.html">Saint-Germain-en-Laye</a></li>
-        <li><a href="zones/le-chesnay-rocquencourt.html">Le Chesnay-Rocquencourt</a></li>
-      </ul>
-    </div>
-  </section>
-  <section id="contact" aria-labelledby="contact-title">
-    <div class="wrap">
-      <span class="kicker">Contact</span>
-      <h2 id="contact-title">Une panne ? <em>On vous répond.</em></h2>
-      <div class="contact-grid">
-        <div class="card">
-          <a class="big-tel" href="tel:+33767338897">07 67 33 88 97</a>
-          <div class="cta">
-            <a class="btn btn-gold" href="tel:+33767338897"><svg aria-hidden="true"><use href="#i-phone"/></svg>Appeler</a>
-            <a class="btn btn-ghost" data-sms href="sms:+33767338897"><svg aria-hidden="true"><use href="#i-chat"/></svg>SMS</a>
-            <a class="btn btn-wa" data-wa href="#contact" target="_blank" rel="noopener" hidden><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
-          </div>
-          <div class="status" id="status-contact" style="margin-top:20px"><span class="dot"></span><span id="status-contact-txt">Horaires</span></div>
-          <p class="addr"><b>Point de réception (sur appel)</b><br><address style="font-style:normal;display:inline">51 rue de Ville d'Avray, 92310 Sèvres</address><br>Ce n'est pas un atelier ouvert au public : appelez avant de venir. <a href="https://www.google.com/maps/dir/?api=1&amp;destination=51+rue+de+Ville+d%27Avray+92310+S%C3%A8vres" target="_blank" rel="noopener">Itinéraire</a></p>
-        </div>
-        <div class="card">
-          <span class="kicker">Horaires</span>
-          <table class="hours" id="hours" aria-label="Horaires d'ouverture">
-            <tr data-d="1"><td>Lundi</td><td>9h00 – 13h00 · 14h00 – 23h00</td></tr>
-            <tr data-d="2"><td>Mardi</td><td>9h00 – 13h00 · 14h00 – 23h00</td></tr>
-            <tr data-d="3"><td>Mercredi</td><td>9h00 – 13h00 · 14h00 – 23h00</td></tr>
-            <tr data-d="4"><td>Jeudi</td><td>9h00 – 13h00 · 14h00 – 23h00</td></tr>
-            <tr data-d="5"><td>Vendredi</td><td>9h00 – 13h00 · 14h00 – 23h00</td></tr>
-            <tr data-d="6"><td>Samedi</td><td>9h00 – 13h00 · 14h00 – 23h00</td></tr>
-            <tr data-d="0"><td>Dimanche</td><td>Fermé</td></tr>
-          </table>
-          <p class="addr">Les horaires peuvent être modifiés, notamment les jours fériés.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-  </div>
   </main>
 
   <footer class="has-fx">
