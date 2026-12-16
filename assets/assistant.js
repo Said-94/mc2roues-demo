@@ -144,8 +144,8 @@
   // Actions proposées sous les réponses
   const A = {
     call: (label) => ({ type: 'link', label: label || `Appeler le ${PHONE}`, href: `tel:${TEL}`, primary: true }),
-    // Site vitrine sans formulaire : « demander une récupération » = SMS prérempli (ou appel si pas de numéro SMS)
-    book: (message) => (MC.smsNumber ? { type: 'link', label: 'Envoyer un SMS', href: 'sms:' + String(MC.smsNumber).replace(/^0/, '+33') + '?body=' + encodeURIComponent(((message || '').trim() ? message.trim().slice(0, 300) + ' — ' : '') + "Bonjour MC2 Roues Paris, j'ai besoin d'une récupération pour ma moto. Mon adresse : ") } : null),
+    // « Demander une récupération » : le formulaire de prise en charge de la page d'accueil s'il est là, sinon SMS prérempli
+    book: (message) => document.getElementById('prise-en-charge') ? { type: 'anchor', label: 'Demander une prise en charge', href: '#prise-en-charge' } : (MC.smsNumber ? { type: 'link', label: 'Envoyer un SMS', href: 'sms:' + String(MC.smsNumber).replace(/^0/, '+33') + '?body=' + encodeURIComponent(((message || '').trim() ? message.trim().slice(0, 300) + ' — ' : '') + "Bonjour MC2 Roues Paris, j'ai besoin d'une récupération pour ma moto. Mon adresse : ") } : null),
     visit: () => ({ type: 'anchor', label: 'Adresse et horaires', href: '#contact' }),
     wa: () => (MC.waLink ? { type: 'link', label: 'WhatsApp', href: MC.waLink, external: true } : null),
     zone: () => ({ type: 'anchor', label: 'Vérifier ma commune', href: '#depannage' })
@@ -258,7 +258,7 @@
       case 'sansrdv':
         return { text: `Notre adresse de Sèvres n'est pas un atelier ouvert au public : appelez-nous avant de vous déplacer. Le plus simple est de demander une récupération : nous venons chercher la moto.`, actions: [A.call(), A.book(prefill)].filter(Boolean) };
       case 'rdv':
-        return { text: `Pour une récupération, appelez-nous au ${PHONE} : en une minute on convient ensemble de l'adresse, du jour et de l'heure. Vous pouvez aussi nous envoyer un SMS avec votre adresse, la marque et le modèle : on vous rappelle.`, actions: [A.call(), A.book(prefill), A.wa()].filter(Boolean) };
+        return { text: `Pour une récupération, appelez-nous au ${PHONE} : en une minute on convient ensemble de l'adresse, du jour et de l'heure. Vous pouvez aussi remplir la « Demande de prise en charge » (moins d'une minute) ou nous envoyer un SMS avec votre adresse, la marque et le modèle : on vous rappelle.`, actions: [A.call(), A.book(prefill), A.wa()].filter(Boolean) };
       case 'marques': {
         const named = BRANDS.find(b => text.includes(norm(b)));
         return { text: `${named ? `Oui, nous intervenons sur les ${named}. ` : ''}Nous entretenons et réparons les motos et scooters ${BRANDS.join(', ')} et bien d'autres marques. Pour un modèle particulier, appelez-nous.\n\n${REASONS}`, actions: ctas() };

@@ -4,7 +4,7 @@
  *  - « Tout refuser » (ou « Continuer sans accepter », en haut) est aussi simple que « Tout accepter » ; « Personnaliser » permet de choisir ; « Gestion des cookies »
  *    (bas de page) rouvre le choix. Choix gardé 6 mois dans le navigateur (stockage local), puis redemandé.
  *  - Mesures envoyées (accord donné) : clic sur un numéro de téléphone, clic WhatsApp, demande de rendez-vous envoyée.
- * Réglages (codes Google) : WordPress → Réglages → MC2 Roues RDV, transmis par les attributs data-* de ce script.
+ * Réglages (codes Google) : WordPress → Réglages → MC2 Roues Paris, transmis par les attributs data-* de ce script.
  */
 (function () {
   'use strict';
