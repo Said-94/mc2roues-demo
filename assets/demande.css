@@ -1,6 +1,6 @@
 /* MC2 Roues Paris — demande de prise en charge (fiche « route » avec camion qui avance) */
 #demande [hidden] { display: none !important; }
-#demande { padding: 96px 0; background: radial-gradient(ellipse at 20% 0%, rgba(94,29,71,.55), transparent 60%), var(--deep); }
+/* le formulaire est dans le haut de page (colonne de droite) : pas de fond propre, la photo de Paris reste visible */
 .dm-wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; }
 .dm-intro h2 { margin-bottom: 14px; }
 .dm-rail { list-style: none; margin: 30px 0 22px; display: grid; gap: 0; counter-reset: none; }
@@ -60,7 +60,7 @@ textarea.dm-in { resize: vertical; min-height: 64px; }
 .dm-done p { color: var(--muted); max-width: 46ch; margin: 0 auto; }
 .dm-done .dm-nav { justify-content: center; }
 @media (max-width: 900px) {
-  #demande { padding: 72px 0; }
+
   .dm-wrap { grid-template-columns: 1fr; gap: 26px; }
   .dm-rail { display: flex; justify-content: space-between; margin: 20px 0 8px; }
   .dm-rail li { flex-direction: column; gap: 6px; font-size: 12px; text-align: center; padding: 0; flex: 1; }

@@ -9,7 +9,7 @@
   <!-- Démo : empêche Google d'indexer cette version. À RETIRER pour la mise en ligne finale sur mc2roues.fr -->
   <meta name="robots" content="noindex, nofollow">
   <!-- Sécurité : seules les sources listées peuvent charger des scripts, styles, images ou être contactées -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self'; media-src 'self'; manifest-src 'self'; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests; script-src 'sha256-c6iUx64DX/wCFAYr+4/XQn7y8yZiqtv+SdOvM0RE7E0=' 'sha256-3vn++NJlrgd1S2s278JZAq2vAc53lFuijoeXOUCSiWQ=' 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://data.geopf.fr https://*.tile.openstreetmap.org https://tile.openstreetmap.org; connect-src 'self' blob: data: https://data.geopf.fr https://api-adresse.data.gouv.fr https://*.workers.dev; worker-src 'self' blob:">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self'; media-src 'self'; manifest-src 'self'; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests; script-src 'sha256-c6iUx64DX/wCFAYr+4/XQn7y8yZiqtv+SdOvM0RE7E0=' 'sha256-WIOMdetDVNtEBEEnubc4NKhtrD6ob3KLiRXre8L+6yU=' 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://data.geopf.fr https://*.tile.openstreetmap.org https://tile.openstreetmap.org; connect-src 'self' blob: data: https://data.geopf.fr https://api-adresse.data.gouv.fr https://*.workers.dev; worker-src 'self' blob:">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <script>/* Anti-clickjacking (GitHub Pages ne permet pas l'en-tête frame-ancestors) */ if (window.top !== window.self) { document.documentElement.style.display = 'none'; try { window.top.location = window.location.href; } catch (e) {} }</script>
   <link rel="canonical" href="https://mc2roues.fr/">
@@ -133,7 +133,7 @@
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
     .kicker { display: inline-block; font: 800 12px 'Outfit'; letter-spacing: .28em; text-transform: uppercase; color: var(--gold); margin-bottom: 14px; }
     .lead { color: var(--muted); font-size: 18px; max-width: 640px; margin-top: 14px; }
-    section { position: relative; z-index: 1; padding: 110px 0; }
+    section { position: relative; z-index: 1; padding: 76px 0; }
     :focus-visible { outline: 3px solid #ffd98a; outline-offset: 3px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 48px; padding: 14px 26px; border-radius: 999px; font: 800 17px 'Outfit'; text-decoration: none; border: 1.5px solid transparent; cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s; }
     .btn svg { width: 20px; height: 20px; flex: none; }
@@ -174,6 +174,9 @@
 
     /* ---------- fond animé (coucher de soleil) sur tout le site ---------- */
     #storm { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+    /* textes du haut de page lisibles sur la photo du coucher de soleil (ciel orange clair) */
+    .hero h1, .hero .kicker, .hero p { text-shadow: 0 1px 2px rgba(14,4,10,.85), 0 2px 22px rgba(14,4,10,.75); }
+    .hero .kicker { color: #ffd88a; }
 
     /* ---------- en-tête ---------- */
     header#top { position: fixed; top: 0; left: 0; right: 0; z-index: 50; transition: background .3s, border-color .3s; border-bottom: 1px solid transparent; }
@@ -192,21 +195,29 @@
     .burger svg { width: 28px; height: 28px; margin: auto; }
 
     /* ---------- accueil ---------- */
-    .hero { min-height: 100svh; display: flex; align-items: center; padding: 120px 0 80px; }
-    .hero-grid { display: grid; grid-template-columns: 1.25fr .75fr; gap: 50px; align-items: center; }
+    .hero { min-height: 100svh; display: flex; align-items: center; padding: 104px 0 48px; }
+    .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 520px); gap: 48px; align-items: center; }
+    /* haut de page : formulaire de prise en charge à droite, petit logo en haut à droite */
+    .hero-side { display: flex; flex-direction: column; gap: 14px; }
+    .hf-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+    .hf-title { font-size: clamp(24px, 2.3vw, 32px); line-height: 1.1; margin: 6px 0 6px; text-shadow: 0 2px 18px rgba(14,4,10,.8); }
+    .hf-sub { font-size: 15px; color: #ead7dc; text-shadow: 0 1px 10px rgba(14,4,10,.9); }
+    .hero-side .dm-card { padding: 40px 26px 22px; }
+    .hf-note { text-shadow: 0 1px 8px rgba(14,4,10,.9); }
+    .hero .only-tel { display: none; }
     .status { display: inline-flex; align-items: center; gap: 9px; padding: 8px 15px; border-radius: 999px; background: rgba(22,6,15,.6); border: 1px solid var(--line); font-weight: 600; font-size: 15px; margin-bottom: 18px; }
     .status .dot { width: 9px; height: 9px; border-radius: 50%; background: #666; }
     .status.open .dot { background: #3ddc84; box-shadow: 0 0 10px #3ddc84; }
     .status.closed .dot { background: #ff8a65; }
-    .hero h1 { font-size: clamp(46px, 7.4vw, 100px); letter-spacing: -.015em; text-shadow: 0 8px 40px rgba(0,0,0,.5); }
+    .hero h1 { font-size: clamp(42px, 5.6vw, 84px); letter-spacing: -.015em; text-shadow: 0 8px 40px rgba(0,0,0,.5); }
     .hero .lead { font-size: 19px; color: #ead7dc; }
     .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
     .cta .btn-big { font-size: 21px; padding: 18px 32px; }
     .perks { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 22px; font-weight: 600; font-size: 15px; color: #ead7dc; }
     .perks li::before { content: "✓ "; color: var(--gold); }
-    .medal { position: relative; justify-self: center; width: min(380px, 70vw); aspect-ratio: 1; }
+    .medal { position: relative; flex: none; width: 96px; aspect-ratio: 1; }
     .medal img { width: 100%; height: 100%; border-radius: 50%; box-shadow: 0 30px 80px rgba(0,0,0,.6), 0 0 0 1px rgba(204,156,64,.4); }
-    .medal::after { content: ""; position: absolute; inset: -14px; border-radius: 50%; border: 1.5px dashed rgba(204,156,64,.55); animation: spin 40s linear infinite; }
+    .medal::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; border: 1.5px dashed rgba(204,156,64,.55); animation: spin 40s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
 
     /* ---------- étapes I à V : la vidéo passe du fond au premier plan ---------- */
@@ -360,7 +371,7 @@
 
     @media (max-width: 900px) {
       body { font-size: 16px; }
-      section { padding: 80px 0; }
+      section { padding: 52px 0; }
       #menu { display: none; position: absolute; top: 76px; left: 0; right: 0; flex-direction: column; gap: 0; background: rgba(22,6,15,.97); border-bottom: 1px solid var(--line); padding: 10px 20px 20px; }
       #menu.open { display: flex; }
       #menu a { display: block; padding: 12px 0; font-size: 18px; }
@@ -373,7 +384,9 @@
       .hero { padding-top: 100px; }
       .hero-grid, .step, .faq-grid, .contact-grid { grid-template-columns: 1fr; }
       .hero-grid { gap: 26px; }
-      .medal { width: min(220px, 55vw); order: -1; }
+      .medal { width: 64px; }
+      .hero .only-tel { display: inline-flex; }
+      .hero { min-height: 0; }
       .step { gap: 22px; padding: 34px 0; }
       .step:nth-child(even) .media { order: 0; }
       .mapbox { aspect-ratio: auto; min-height: 0; }
@@ -431,7 +444,7 @@
     <a class="btn btn-gold call" href="tel:+33767338897" tabindex="-1"><svg aria-hidden="true"><use href="#i-phone"/></svg>Appeler</a>
     <button class="skip" id="intro-skip" type="button" tabindex="-1">Passer →</button>
   </div>
-  <!-- Fond animé : coucher de soleil (ciel bordeaux → ambre, soleil bas, poussières dorées, ville au loin, phares) -->
+  <!-- Fond animé : coucher de soleil (vraie photo de Paris au soleil couchant, halo qui respire, poussières dorées) -->
   <canvas id="storm" aria-hidden="true"></canvas>
 
   <header id="top">
@@ -462,13 +475,81 @@
         <p class="lead">MC2 Roues Paris récupère votre moto ou votre scooter, le répare en atelier et vous le ramène. Un appel suffit.</p>
         <div class="cta">
           <a class="btn btn-gold btn-big" href="tel:+33767338897"><svg aria-hidden="true"><use href="#i-phone"/></svg>Appeler le 07 67 33 88 97</a>
-          <a class="btn btn-ghost" href="#prise-en-charge">Demander une prise en charge</a>
+          <a class="btn btn-ghost only-tel" href="#prise-en-charge">Demander une prise en charge</a>
           <a class="btn btn-ghost" data-sms href="sms:+33767338897"><svg aria-hidden="true"><use href="#i-chat"/></svg>Envoyer un SMS</a>
           <a class="btn btn-wa" data-wa href="#contact" target="_blank" rel="noopener" hidden><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
         </div>
         <ul class="perks"><li>Moto non roulante acceptée</li><li>Toutes marques</li><li>Devis validé avant travaux</li><li>Du lundi au samedi</li></ul>
       </div>
-      <div class="medal"><img src="assets/icons/logo-480.webp" alt="Logo MC2 Roues Paris" width="380" height="380" fetchpriority="high"></div>
+      <div class="hero-side" id="demande">
+        <span class="ancre" id="prise-en-charge"></span>
+        <div class="hf-head">
+          <div><span class="kicker">Demande de prise en charge</span>
+          <h2 id="demande-title" class="hf-title">On passe chercher <em>votre moto.</em></h2>
+          <p class="hf-sub">4 questions, moins d'une minute. Rachid vous rappelle pour confirmer l'heure.</p></div>
+          <div class="medal"><img src="assets/icons/logo-160.webp" alt="Logo MC2 Roues Paris" width="96" height="96"></div>
+        </div>
+        <form class="dm-card" id="demande-form" novalidate>
+          <div class="dm-road" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><use href="#i-truck"/></svg></div>
+          <fieldset class="dm-step">
+            <legend>Où se trouve la moto ?</legend>
+            <label class="dm-lab" for="dm-ville">Ville ou code postal</label>
+            <input class="dm-in" id="dm-ville" name="ville" maxlength="80" autocomplete="address-level2" placeholder="Ex. Boulogne-Billancourt 92100">
+            <p class="dm-note" id="dm-ville-note" aria-live="polite"></p>
+            <p class="dm-small">L'adresse exacte vous sera demandée au téléphone.</p>
+          </fieldset>
+          <fieldset class="dm-step" hidden>
+            <legend>Qu'est-ce qui ne va pas ?</legend>
+            <div class="dm-chips">
+              <label><input type="radio" name="souci" value="Ne démarre pas / panne"><span>Ne démarre pas, panne</span></label>
+              <label><input type="radio" name="souci" value="Entretien / vidange"><span>Entretien, vidange</span></label>
+              <label><input type="radio" name="souci" value="Freins / pneus"><span>Freins, pneus</span></label>
+              <label><input type="radio" name="souci" value="Après une chute / un accident"><span>Après une chute</span></label>
+              <label><input type="radio" name="souci" value="Autre"><span>Autre</span></label>
+            </div>
+            <label class="dm-lab" for="dm-moto">Marque et modèle</label>
+            <input class="dm-in" id="dm-moto" name="moto" maxlength="80" placeholder="Ex. Yamaha TMAX 530, Honda PCX 125">
+            <label class="dm-lab" for="dm-msg">Précisions <span>(facultatif)</span></label>
+            <textarea class="dm-in" id="dm-msg" name="precisions" maxlength="500" rows="2" placeholder="Ex. voyant allumé, bruit au freinage…"></textarea>
+          </fieldset>
+          <fieldset class="dm-step" hidden>
+            <legend>Quand pouvons-nous passer ?</legend>
+            <div class="dm-days" id="dm-days" role="radiogroup" aria-label="Jour"></div>
+            <div class="dm-slots" role="radiogroup" aria-label="Moment de la journée">
+              <label><input type="radio" name="creneau" value="matin" data-txt="le matin (9 h – 13 h)"><span><b>Matin</b>9 h – 13 h</span></label>
+              <label><input type="radio" name="creneau" value="apres-midi" data-txt="l'après-midi (14 h – 18 h)"><span><b>Après-midi</b>14 h – 18 h</span></label>
+              <label><input type="radio" name="creneau" value="soir" data-txt="le soir (18 h – 22 h)"><span><b>Soir</b>18 h – 22 h</span></label>
+            </div>
+            <p class="dm-small">C'est un souhait : l'heure exacte est confirmée par téléphone.</p>
+          </fieldset>
+          <fieldset class="dm-step" hidden>
+            <legend>Vos coordonnées</legend>
+            <dl class="dm-recap" id="dm-recap"></dl>
+            <div class="dm-two">
+              <div><label class="dm-lab" for="dm-nom">Nom</label><input class="dm-in" id="dm-nom" name="nom" maxlength="60" autocomplete="name"></div>
+              <div><label class="dm-lab" for="dm-tel">Téléphone</label><input class="dm-in" id="dm-tel" name="tel" type="tel" maxlength="20" autocomplete="tel" inputmode="tel"></div>
+            </div>
+            <label class="dm-lab" for="dm-email">E-mail <span>(facultatif, pour recevoir une copie)</span></label>
+            <input class="dm-in" id="dm-email" name="email" type="email" maxlength="100" autocomplete="email">
+            <label class="dm-check"><input type="checkbox" id="dm-ok"><span>J'accepte que MC2 Roues Paris utilise ces informations pour me recontacter au sujet de cette demande (<a href="confidentialite.html">confidentialité</a>).</span></label>
+            <div class="dm-hp" aria-hidden="true"><label for="dm-site">Ne pas remplir</label><input id="dm-site" name="site" tabindex="-1" autocomplete="off"></div>
+          </fieldset>
+          <p class="dm-err" id="dm-err" role="alert" hidden></p>
+          <div class="dm-nav">
+            <button type="button" class="btn btn-ghost" id="dm-prev" hidden>Retour</button>
+            <button type="button" class="btn btn-gold" id="dm-next">Continuer</button>
+            <button type="submit" class="btn btn-gold" id="dm-send" hidden>Envoyer ma demande</button>
+          </div>
+          <a href="#prise-en-charge" class="dm-alt" id="dm-wa-alt" hidden>ou envoyer la demande par WhatsApp</a>
+        </form>
+        <div class="dm-card dm-done" id="demande-ok" tabindex="-1" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-truck"/></svg>
+          <h3>Demande reçue</h3>
+          <p id="dm-ok-txt"></p>
+          <div class="dm-nav"><a class="btn btn-gold" href="tel:+33767338897"><svg aria-hidden="true"><use href="#i-phone"/></svg>Appeler maintenant</a><button type="button" class="btn btn-ghost" id="dm-again">Nouvelle demande</button></div>
+        </div>
+        <p class="dm-small hf-note">Pas de paiement en ligne. Le tarif vous est donné par téléphone et figure sur le devis.</p>
+      </div>
     </div>
   </section>
 
@@ -513,84 +594,6 @@
   </section>
 
   <!-- SERVICES -->
-  <!-- DEMANDE DE PRISE EN CHARGE -->
-  <section id="demande" aria-labelledby="demande-title">
-    <span class="ancre" id="prise-en-charge"></span>
-    <div class="wrap dm-wrap">
-      <div class="dm-intro">
-        <span class="kicker">Demande de prise en charge</span>
-        <h2 id="demande-title">On passe chercher <em>votre moto.</em></h2>
-        <p class="lead">Quatre questions, moins d'une minute. Rachid vous rappelle pour confirmer l'heure du passage.</p>
-        <ol class="dm-rail" aria-label="Étapes de la demande">
-          <li class="now"><span>1</span>Où est la moto</li>
-          <li><span>2</span>Quel souci</li>
-          <li><span>3</span>Quand passer</li>
-          <li><span>4</span>Vos coordonnées</li>
-        </ol>
-        <p class="dm-small">Pas de paiement en ligne. Le tarif vous est donné par téléphone et figure sur le devis.</p>
-      </div>
-      <form class="dm-card" id="demande-form" novalidate>
-        <div class="dm-road" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><use href="#i-truck"/></svg></div>
-        <fieldset class="dm-step">
-          <legend>Où se trouve la moto ?</legend>
-          <label class="dm-lab" for="dm-ville">Ville ou code postal</label>
-          <input class="dm-in" id="dm-ville" name="ville" maxlength="80" autocomplete="address-level2" placeholder="Ex. Boulogne-Billancourt 92100">
-          <p class="dm-note" id="dm-ville-note" aria-live="polite"></p>
-          <p class="dm-small">L'adresse exacte vous sera demandée au téléphone.</p>
-        </fieldset>
-        <fieldset class="dm-step" hidden>
-          <legend>Qu'est-ce qui ne va pas ?</legend>
-          <div class="dm-chips">
-            <label><input type="radio" name="souci" value="Ne démarre pas / panne"><span>Ne démarre pas, panne</span></label>
-            <label><input type="radio" name="souci" value="Entretien / vidange"><span>Entretien, vidange</span></label>
-            <label><input type="radio" name="souci" value="Freins / pneus"><span>Freins, pneus</span></label>
-            <label><input type="radio" name="souci" value="Après une chute / un accident"><span>Après une chute</span></label>
-            <label><input type="radio" name="souci" value="Autre"><span>Autre</span></label>
-          </div>
-          <label class="dm-lab" for="dm-moto">Marque et modèle</label>
-          <input class="dm-in" id="dm-moto" name="moto" maxlength="80" placeholder="Ex. Yamaha TMAX 530, Honda PCX 125">
-          <label class="dm-lab" for="dm-msg">Précisions <span>(facultatif)</span></label>
-          <textarea class="dm-in" id="dm-msg" name="precisions" maxlength="500" rows="2" placeholder="Ex. voyant allumé, bruit au freinage…"></textarea>
-        </fieldset>
-        <fieldset class="dm-step" hidden>
-          <legend>Quand pouvons-nous passer ?</legend>
-          <div class="dm-days" id="dm-days" role="radiogroup" aria-label="Jour"></div>
-          <div class="dm-slots" role="radiogroup" aria-label="Moment de la journée">
-            <label><input type="radio" name="creneau" value="matin" data-txt="le matin (9 h – 13 h)"><span><b>Matin</b>9 h – 13 h</span></label>
-            <label><input type="radio" name="creneau" value="apres-midi" data-txt="l'après-midi (14 h – 18 h)"><span><b>Après-midi</b>14 h – 18 h</span></label>
-            <label><input type="radio" name="creneau" value="soir" data-txt="le soir (18 h – 22 h)"><span><b>Soir</b>18 h – 22 h</span></label>
-          </div>
-          <p class="dm-small">C'est un souhait : l'heure exacte est confirmée par téléphone.</p>
-        </fieldset>
-        <fieldset class="dm-step" hidden>
-          <legend>Vos coordonnées</legend>
-          <dl class="dm-recap" id="dm-recap"></dl>
-          <div class="dm-two">
-            <div><label class="dm-lab" for="dm-nom">Nom</label><input class="dm-in" id="dm-nom" name="nom" maxlength="60" autocomplete="name"></div>
-            <div><label class="dm-lab" for="dm-tel">Téléphone</label><input class="dm-in" id="dm-tel" name="tel" type="tel" maxlength="20" autocomplete="tel" inputmode="tel"></div>
-          </div>
-          <label class="dm-lab" for="dm-email">E-mail <span>(facultatif, pour recevoir une copie)</span></label>
-          <input class="dm-in" id="dm-email" name="email" type="email" maxlength="100" autocomplete="email">
-          <label class="dm-check"><input type="checkbox" id="dm-ok"><span>J'accepte que MC2 Roues Paris utilise ces informations pour me recontacter au sujet de cette demande (<a href="confidentialite.html">confidentialité</a>).</span></label>
-          <div class="dm-hp" aria-hidden="true"><label for="dm-site">Ne pas remplir</label><input id="dm-site" name="site" tabindex="-1" autocomplete="off"></div>
-        </fieldset>
-        <p class="dm-err" id="dm-err" role="alert" hidden></p>
-        <div class="dm-nav">
-          <button type="button" class="btn btn-ghost" id="dm-prev" hidden>Retour</button>
-          <button type="button" class="btn btn-gold" id="dm-next">Continuer</button>
-          <button type="submit" class="btn btn-gold" id="dm-send" hidden>Envoyer ma demande</button>
-        </div>
-        <a href="#demande" class="dm-alt" id="dm-wa-alt" hidden>ou envoyer la demande par WhatsApp</a>
-      </form>
-      <div class="dm-card dm-done" id="demande-ok" tabindex="-1" hidden>
-        <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-truck"/></svg>
-        <h3>Demande reçue</h3>
-        <p id="dm-ok-txt"></p>
-        <div class="dm-nav"><a class="btn btn-gold" href="tel:+33767338897"><svg aria-hidden="true"><use href="#i-phone"/></svg>Appeler maintenant</a><button type="button" class="btn btn-ghost" id="dm-again">Nouvelle demande</button></div>
-      </div>
-    </div>
-  </section>
-
   <section class="steps-sec" id="etapes" aria-labelledby="etapes-title">
     <span class="ancre" id="comment-ca-se-passe"></span>
     <div class="wrap">
@@ -852,32 +855,51 @@
   const load = src => new Promise((ok, ko) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
   const hm = m => `${Math.floor(m / 60)}h${String(m % 60).padStart(2, '0')}`;
 
-  /* ---------- Fond animé « coucher de soleil » : ciel bordeaux → ambre, soleil bas qui rayonne, poussières dorées,
-     silhouette de la ville, phares sur la route (pause quand l'onglet est caché ; immobile si l'utilisateur réduit les animations) ---------- */
+  /* ---------- Fond animé « coucher de soleil »  : vraie photo de Paris (Pexels), lent zoom, halo du soleil qui respire, rayons, poussières dorées
+     (pause quand l'onglet est caché ; immobile si l'utilisateur réduit les animations) ---------- */
   function m2Couchant(canvas) {
     const g = canvas.getContext('2d'); if (!g) return;
     let W = 0, H = 0; const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    const motes = [], lights = []; let city = [];
+    const motes = [];
+    // image de la dépanneuse blanche MC2 Roues Paris devant la tour Eiffel au coucher du soleil (image générée par IA) : soleil à 26 % / 48 %
+    const img = new Image(); let ready = false; img.onload = () => { ready = true; }; img.src = 'assets/photos/fond-camion' + (NARROW ? '-960' : '') + '.webp';
+    // vidéo animée en relief (motion design 2.5D : caméra en mouvement, gyrophares, poussière dorée), boucle parfaite de 8 s ; la photo reste affichée en attendant
+    // et pour qui réduit les animations ou économise ses données
+    let vid = null;
+    if (!REDUCE && !(navigator.connection && navigator.connection.saveData)) {
+      vid = document.createElement('video'); vid.muted = true; vid.loop = true; vid.playsInline = true; vid.preload = 'auto'; vid.setAttribute('aria-hidden', 'true');
+      vid.src = 'assets/videos/fond-camion' + (NARROW ? '-tel' : '') + '.mp4';
+      addEventListener('load', () => { const p = vid.play(); if (p && p.catch) p.catch(() => { vid = null; }); }, { once: true });
+      document.addEventListener('visibilitychange', () => { if (!vid) return; if (document.hidden) vid.pause(); else vid.play().catch(() => {}); });
+    }
     const size = () => {
       W = canvas.clientWidth; H = canvas.clientHeight; canvas.width = W * dpr; canvas.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
-      city = []; let x = 0;
-      while (x < W + 60) { const w = 30 + Math.random() * 70, h = H * (0.08 + Math.random() * 0.2), wins = []; for (let i = 0; i < w * h / 900; i++) wins.push([Math.random() * (w - 6), Math.random() * (h - 8), Math.random() < 0.18]); city.push({ x, w, h, wins, roof: Math.random() < 0.4 }); x += w + 2; }
     };
     for (let i = 0; i < (NARROW ? 40 : 80); i++) motes.push({ x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 1.8, v: 0.006 + Math.random() * 0.018, p: Math.random() * 6.28 });
-    for (let i = 0; i < 3; i++) lights.push({ x: Math.random(), v: (Math.random() < 0.5 ? -1 : 1) * (0.05 + Math.random() * 0.06) });
     let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(size, 150); }); size();
     let last = performance.now(), t = 0, running = true;
     document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) { last = performance.now(); requestAnimationFrame(loop); } });
     function loop(now) {
       if (!running) return;
       const dt = Math.min(0.05, (now - last) / 1000); last = now; if (!REDUCE) t += dt;
-      const base = H * 0.98, sx = W * 0.5 + Math.sin(t * 0.05) * W * 0.04, sy = base - H * 0.06;
-      // ciel : nuit bordeaux en haut, ambre doré sur l'horizon (reste sombre : le texte garde son contraste)
-      const sky = g.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#12040d'); sky.addColorStop(0.5, '#2a0b1c'); sky.addColorStop(0.82, '#4a1622'); sky.addColorStop(1, '#6b2a1c');
-      g.fillStyle = sky; g.fillRect(0, 0, W, H);
+      let sx = W * 0.3, sy = H * 0.55;
+      if (vid && vid.readyState >= 2 && !vid.paused) {
+        // vidéo en plein cadre ; soleil derrière la tour Eiffel (hors cadre sur la version téléphone)
+        const s = Math.max(W / vid.videoWidth, H / vid.videoHeight), iw = vid.videoWidth * s, ih = vid.videoHeight * s;
+        const ox = (W - iw) * 0.5, oy = (H - ih) * 0.5;
+        g.drawImage(vid, ox, oy, iw, ih); sx = ox + iw * (NARROW ? -0.3 : 0.23); sy = oy + ih * 0.47;
+      } else if (ready) {
+        // photo en plein cadre, très lent zoom (effet travelling) ; cadrage centré sur la ville et la tour Eiffel
+        const s = Math.max(W / img.width, H / img.height) * (1.06 + 0.04 * Math.sin(t * 0.035)), iw = img.width * s, ih = img.height * s;
+        const ox = (W - iw) * (NARROW ? 0.72 : 0.5), oy = (H - ih) * 0.55;
+        g.drawImage(img, ox, oy, iw, ih); sx = ox + iw * 0.26; sy = oy + ih * 0.48;
+      } else { g.fillStyle = '#2a0b1c'; g.fillRect(0, 0, W, H); }
+      // voile bordeaux sombre : le texte garde son contraste, la photo reste lisible
+      const veil = g.createLinearGradient(0, 0, 0, H); veil.addColorStop(0, 'rgba(14,4,10,.55)'); veil.addColorStop(0.4, 'rgba(14,4,10,.12)'); veil.addColorStop(0.7, 'rgba(14,4,10,.18)'); veil.addColorStop(1, 'rgba(14,4,10,.6)');
+      g.fillStyle = veil; g.fillRect(0, 0, W, H);
       // soleil couchant derrière la ville : halo qui respire, rayons qui tournent lentement
       const pulse = 1 + Math.sin(t * 0.6) * 0.04, R = Math.max(W, H) * 0.55 * pulse;
-      let gr = g.createRadialGradient(sx, sy, 0, sx, sy, R); gr.addColorStop(0, 'rgba(255,190,110,.55)'); gr.addColorStop(0.12, 'rgba(240,140,70,.32)'); gr.addColorStop(0.45, 'rgba(160,50,60,.14)'); gr.addColorStop(1, 'rgba(94,29,71,0)');
+      let gr = g.createRadialGradient(sx, sy, 0, sx, sy, R); gr.addColorStop(0, 'rgba(255,190,110,.42)'); gr.addColorStop(0.12, 'rgba(240,140,70,.22)'); gr.addColorStop(0.45, 'rgba(160,50,60,.10)'); gr.addColorStop(1, 'rgba(94,29,71,0)');
       g.fillStyle = gr; g.fillRect(0, 0, W, H);
       g.save(); g.translate(sx, sy); g.rotate(t * 0.02); g.globalCompositeOperation = 'lighter';
       for (let i = 0; i < 9; i++) {
@@ -888,14 +910,6 @@
       g.restore();
       gr = g.createRadialGradient(sx, sy, 0, sx, sy, H * 0.07); gr.addColorStop(0, 'rgba(255,236,200,.9)'); gr.addColorStop(0.4, 'rgba(255,180,90,.5)'); gr.addColorStop(1, 'rgba(255,150,70,0)');
       g.fillStyle = gr; g.fillRect(sx - H * 0.07, sy - H * 0.07, H * 0.14, H * 0.14);
-      // ville en contre-jour (quelques fenêtres déjà allumées)
-      city.forEach(b => {
-        g.fillStyle = '#1a0710'; g.fillRect(b.x, base - b.h, b.w, b.h);
-        if (b.roof) { g.beginPath(); g.moveTo(b.x, base - b.h); g.lineTo(b.x + b.w / 2, base - b.h - 10); g.lineTo(b.x + b.w, base - b.h); g.fill(); }
-        g.fillStyle = 'rgba(255,190,110,.55)'; b.wins.forEach(([wx, wy, on]) => { if (on) g.fillRect(b.x + wx, base - b.h + wy, 3, 4); });
-        g.fillStyle = 'rgba(255,170,90,.18)'; g.fillRect(b.x, base - b.h, 1.5, b.h);   // liseré doré côté soleil
-      });
-      lights.forEach(l => { l.x += l.v * dt * (REDUCE ? 0 : 1); if (l.x > 1.2) l.x = -0.2; if (l.x < -0.2) l.x = 1.2; const x = l.x * W, y = H * 0.985, lg = g.createRadialGradient(x, y, 0, x, y, 110); lg.addColorStop(0, l.v > 0 ? 'rgba(255,236,190,.45)' : 'rgba(255,60,80,.35)'); lg.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = lg; g.fillRect(x - 110, y - 110, 220, 220); });
       // poussières dorées qui montent doucement dans la lumière
       if (!REDUCE) {
         motes.forEach(m => {
