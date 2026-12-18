@@ -517,71 +517,104 @@
       <div class="hero-side" id="demande">
         <span class="ancre" id="prise-en-charge"></span>
         <div class="hf-head">
-          <div><span class="kicker">Demande de prise en charge</span>
+          <div><span class="kicker">Demande de récupération</span>
           <h2 id="demande-title" class="hf-title">On passe chercher <em>votre moto.</em></h2>
-          <p class="hf-sub">4 questions, moins d'une minute. Rachid vous rappelle pour confirmer l'heure.</p></div>
+          <p class="hf-sub">Votre moto, le créneau, vos coordonnées : 3 étapes. Vous recevez la confirmation par e-mail.</p></div>
           <div class="medal"><img src="assets/icons/logo-160.webp" alt="Logo MC2 Roues Paris" width="96" height="96"></div>
         </div>
-        <form class="dm-card" id="demande-form" novalidate>
+        <form class="dm-card" id="demande-form" novalidate aria-labelledby="demande-title">
           <div class="dm-road" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><use href="#i-truck"/></svg></div>
-          <fieldset class="dm-step">
-            <legend>Où se trouve la moto ?</legend>
-            <label class="dm-lab" for="dm-ville">Ville ou code postal</label>
-            <input class="dm-in" id="dm-ville" name="ville" maxlength="80" autocomplete="address-level2" placeholder="Ex. Boulogne-Billancourt 92100">
-            <p class="dm-note" id="dm-ville-note" aria-live="polite"></p>
-            <p class="dm-small">L'adresse exacte vous sera demandée au téléphone.</p>
-          </fieldset>
-          <fieldset class="dm-step" hidden>
-            <legend>Qu'est-ce qui ne va pas ?</legend>
-            <div class="dm-chips">
-              <label><input type="radio" name="souci" value="Ne démarre pas / panne"><span>Ne démarre pas, panne</span></label>
-              <label><input type="radio" name="souci" value="Entretien / vidange"><span>Entretien, vidange</span></label>
-              <label><input type="radio" name="souci" value="Freins / pneus"><span>Freins, pneus</span></label>
-              <label><input type="radio" name="souci" value="Après une chute / un accident"><span>Après une chute</span></label>
-              <label><input type="radio" name="souci" value="Autre"><span>Autre</span></label>
+          <ol class="dm-steps" aria-hidden="true"><li class="now">Véhicule</li><li>Créneau</li><li>Contact</li></ol>
+          <fieldset class="dm-step" data-step="1">
+            <legend>Votre véhicule</legend>
+            <div class="dm-chips" role="radiogroup" aria-label="Type de véhicule">
+              <label><input type="radio" name="type" value="Moto" checked><span>Moto</span></label>
+              <label><input type="radio" name="type" value="Scooter"><span>Scooter</span></label>
+              <label><input type="radio" name="type" value="Autre"><span>Autre</span></label>
             </div>
-            <label class="dm-lab" for="dm-moto">Marque et modèle</label>
-            <input class="dm-in" id="dm-moto" name="moto" maxlength="80" placeholder="Ex. Yamaha TMAX 530, Honda PCX 125">
-            <label class="dm-lab" for="dm-msg">Précisions <span>(facultatif)</span></label>
-            <textarea class="dm-in" id="dm-msg" name="precisions" maxlength="500" rows="2" placeholder="Ex. voyant allumé, bruit au freinage…"></textarea>
-          </fieldset>
-          <fieldset class="dm-step" hidden>
-            <legend>Quand pouvons-nous passer ?</legend>
-            <div class="dm-days" id="dm-days" role="radiogroup" aria-label="Jour"></div>
-            <div class="dm-slots" role="radiogroup" aria-label="Moment de la journée">
-              <label><input type="radio" name="creneau" value="matin" data-txt="le matin (9 h – 13 h)"><span><b>Matin</b>9 h – 13 h</span></label>
-              <label><input type="radio" name="creneau" value="apres-midi" data-txt="l'après-midi (14 h – 18 h)"><span><b>Après-midi</b>14 h – 18 h</span></label>
-              <label><input type="radio" name="creneau" value="soir" data-txt="le soir (18 h – 22 h)"><span><b>Soir</b>18 h – 22 h</span></label>
+            <div class="dm-two">
+              <div><label class="dm-lab" for="dm-plaque">Immatriculation</label>
+                <input class="dm-in dm-plate" id="dm-plaque" name="immatriculation" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AA-123-AA" aria-describedby="dm-plaque-note">
+                <p class="dm-note" id="dm-plaque-note" aria-live="polite"></p></div>
+              <div><label class="dm-lab" for="dm-marque">Marque</label>
+                <select class="dm-in" id="dm-marque" name="marque"><option value="">Choisir…</option></select></div>
             </div>
-            <p class="dm-small">C'est un souhait : l'heure exacte est confirmée par téléphone.</p>
+            <div class="dm-two">
+              <div><label class="dm-lab" for="dm-modele">Modèle</label>
+                <select class="dm-in" id="dm-modele" name="modele" disabled><option value="">D'abord la marque</option></select>
+                <div id="dm-modele-autre-box" hidden><label class="dm-lab" for="dm-modele-autre">Précisez le modèle</label><input class="dm-in" id="dm-modele-autre" name="modele_autre" maxlength="60" placeholder="Ex. Africa Twin"></div></div>
+              <div><label class="dm-lab" for="dm-besoin">Besoin</label>
+                <select class="dm-in" id="dm-besoin" name="intervention">
+                  <option value="">Choisir…</option>
+                  <option value="Dépannage">Moto non roulante, panne</option>
+                  <option value="Entretien">Entretien, révision, vidange</option>
+                  <option value="Réparation">Réparation mécanique</option>
+                  <option value="Diagnostic">Contrôle, diagnostic</option>
+                  <option value="Freinage">Freinage</option>
+                  <option value="Pneus">Pneus</option>
+                  <option value="Après une chute">Après une chute</option>
+                  <option value="Autre">Autre</option>
+                </select></div>
+            </div>
+            <div class="dm-three">
+              <div><label class="dm-lab" for="dm-cyl">Cylindrée <span>(cm³)</span></label><input class="dm-in" id="dm-cyl" name="cylindree" type="number" inputmode="numeric" min="49" max="3000" placeholder="125"></div>
+              <div><label class="dm-lab" for="dm-annee">Année</label><input class="dm-in" id="dm-annee" name="annee" type="number" inputmode="numeric" min="1950" placeholder="2019"></div>
+              <div><label class="dm-lab" for="dm-km">Kilométrage</label><input class="dm-in" id="dm-km" name="kilometrage" type="number" inputmode="numeric" min="0" max="999999" placeholder="24500"></div>
+            </div>
           </fieldset>
-          <fieldset class="dm-step" hidden>
+          <fieldset class="dm-step" data-step="2" hidden>
+            <legend>Récupération : où et quand ?</legend>
+            <div class="dm-chips" role="radiogroup" aria-label="Prise en charge">
+              <label><input type="radio" name="lieu" value="domicile" checked><span>On vient chercher la moto</span></label>
+              <label><input type="radio" name="lieu" value="reception"><span>Je la dépose à Sèvres</span></label>
+            </div>
+            <div id="dm-addr">
+              <label class="dm-lab" for="dm-adresse">Adresse de récupération</label>
+              <input class="dm-in" id="dm-adresse" name="adresse" maxlength="120" autocomplete="address-line1" placeholder="N° et rue">
+              <div class="dm-two">
+                <div><label class="dm-lab" for="dm-cp">Code postal</label><input class="dm-in" id="dm-cp" name="cp" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="92310"></div>
+                <div><label class="dm-lab" for="dm-ville">Ville</label><input class="dm-in" id="dm-ville" name="ville" maxlength="60" autocomplete="address-level2" placeholder="Sèvres"></div>
+              </div>
+              <p class="dm-note" id="dm-cp-note" aria-live="polite"></p>
+              <div class="dm-geo"><button type="button" class="btn btn-ghost" id="dm-geo"><svg aria-hidden="true"><use href="#i-locate"/></svg>Me localiser</button><span class="dm-note" id="dm-geo-note" aria-live="polite"></span></div>
+            </div>
+            <p class="dm-small" id="dm-reception" hidden>Point de réception : 51 rue de Ville d'Avray, 92310 Sèvres. Ce n'est pas un atelier ouvert au public : on vous confirme l'heure par téléphone.</p>
+            <p class="dm-lab">Jour souhaité</p>
+            <div class="dm-days" id="dm-days" role="group" aria-label="Jour souhaité"></div>
+            <p class="dm-lab">Heure souhaitée</p>
+            <div class="dm-hours" id="dm-hours" role="group" aria-label="Heure souhaitée"></div>
+            <p class="dm-note" id="dm-rdv-note" aria-live="polite"></p>
+          </fieldset>
+          <fieldset class="dm-step" data-step="3" hidden>
             <legend>Vos coordonnées</legend>
             <dl class="dm-recap" id="dm-recap"></dl>
             <div class="dm-two">
-              <div><label class="dm-lab" for="dm-nom">Nom</label><input class="dm-in" id="dm-nom" name="nom" maxlength="60" autocomplete="name"></div>
-              <div><label class="dm-lab" for="dm-tel">Téléphone</label><input class="dm-in" id="dm-tel" name="tel" type="tel" maxlength="20" autocomplete="tel" inputmode="tel"></div>
+              <div><label class="dm-lab" for="dm-nom">Nom</label><input class="dm-in" id="dm-nom" name="nom" maxlength="80" autocomplete="name" placeholder="Votre nom"></div>
+              <div><label class="dm-lab" for="dm-tel">Téléphone</label><input class="dm-in" id="dm-tel" name="telephone" type="tel" maxlength="30" autocomplete="tel" inputmode="tel" placeholder="06 12 34 56 78"></div>
             </div>
-            <label class="dm-lab" for="dm-email">E-mail <span>(facultatif, pour recevoir une copie)</span></label>
-            <input class="dm-in" id="dm-email" name="email" type="email" maxlength="100" autocomplete="email">
-            <label class="dm-check"><input type="checkbox" id="dm-ok"><span>J'accepte que MC2 Roues Paris utilise ces informations pour me recontacter au sujet de cette demande (<a href="confidentialite.html">confidentialité</a>).</span></label>
+            <label class="dm-lab" for="dm-email">E-mail <span>(vous recevez la confirmation de votre demande)</span></label>
+            <input class="dm-in" id="dm-email" name="email" type="email" maxlength="120" autocomplete="email" placeholder="vous@exemple.fr">
+            <label class="dm-lab" for="dm-msg">Message <span>(facultatif)</span></label>
+            <textarea class="dm-in" id="dm-msg" name="message" maxlength="1000" rows="2" placeholder="Ex. ne démarre plus, garée au sous-sol, accès par…"></textarea>
+            <label class="dm-check"><input type="checkbox" id="dm-ok"><span>J'accepte que MC2 Roues Paris utilise ces informations pour traiter ma demande, selon la <a href="confidentialite.html#demande">politique de confidentialité</a>.</span></label>
             <div class="dm-hp" aria-hidden="true"><label for="dm-site">Ne pas remplir</label><input id="dm-site" name="site" tabindex="-1" autocomplete="off"></div>
           </fieldset>
           <p class="dm-err" id="dm-err" role="alert" hidden></p>
           <div class="dm-nav">
             <button type="button" class="btn btn-ghost" id="dm-prev" hidden>Retour</button>
-            <button type="button" class="btn btn-gold" id="dm-next">Continuer</button>
+            <button type="button" class="btn btn-gold" id="dm-next">Suivant</button>
             <button type="submit" class="btn btn-gold" id="dm-send" hidden>Envoyer ma demande</button>
           </div>
           <a href="#prise-en-charge" class="dm-alt" id="dm-wa-alt" hidden>ou envoyer la demande par WhatsApp</a>
         </form>
         <div class="dm-card dm-done" id="demande-ok" tabindex="-1" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-truck"/></svg>
-          <h3>Demande reçue</h3>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-check"/></svg>
+          <h3>Merci <span id="dm-ok-nom"></span> !</h3>
           <p id="dm-ok-txt"></p>
+          <dl class="dm-recap" id="dm-ok-recap"></dl>
           <div class="dm-nav"><a class="btn btn-gold" href="tel:+33767338897"><svg aria-hidden="true"><use href="#i-phone"/></svg>Appeler maintenant</a><button type="button" class="btn btn-ghost" id="dm-again">Nouvelle demande</button></div>
         </div>
-        <p class="dm-small hf-note">Pas de paiement en ligne. Le tarif vous est donné par téléphone et figure sur le devis.</p>
+        <p class="dm-small hf-note"><b>Le jour et l'heure sont un souhait :</b> Rachid vous rappelle pour confirmer. Pas de paiement en ligne, le tarif figure sur le devis.</p>
       </div>
     </div>
   </section>
