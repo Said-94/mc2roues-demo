@@ -9,7 +9,7 @@
   <!-- Démo : empêche Google d'indexer cette version. À RETIRER pour la mise en ligne finale sur mc2roues.fr -->
   <meta name="robots" content="noindex, nofollow">
   <!-- Sécurité : seules les sources listées peuvent charger des scripts, styles, images ou être contactées -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self'; media-src 'self'; manifest-src 'self'; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests; script-src 'sha256-c6iUx64DX/wCFAYr+4/XQn7y8yZiqtv+SdOvM0RE7E0=' 'sha256-NfUSnKLmwF46JMvhIL/MC1t72rKeIPXjzpMAYP3WgGk=' 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://data.geopf.fr https://*.tile.openstreetmap.org https://tile.openstreetmap.org; connect-src 'self' blob: data: https://data.geopf.fr https://api-adresse.data.gouv.fr https://*.workers.dev; worker-src 'self' blob:">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self'; media-src 'self'; manifest-src 'self'; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests; script-src 'sha256-c6iUx64DX/wCFAYr+4/XQn7y8yZiqtv+SdOvM0RE7E0=' 'sha256-jTkZvc7fF7qVYxDOAw+vKf+Nn3lysMDtuHZOyd5ayos=' 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://data.geopf.fr https://*.tile.openstreetmap.org https://tile.openstreetmap.org; connect-src 'self' blob: data: https://data.geopf.fr https://api-adresse.data.gouv.fr https://*.workers.dev; worker-src 'self' blob:">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <script>/* Anti-clickjacking (GitHub Pages ne permet pas l'en-tête frame-ancestors) */ if (window.top !== window.self) { document.documentElement.style.display = 'none'; try { window.top.location = window.location.href; } catch (e) {} }</script>
   <link rel="canonical" href="https://mc2roues.fr/">
@@ -924,27 +924,25 @@
   const load = src => new Promise((ok, ko) => { const s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
   const hm = m => `${Math.floor(m / 60)}h${String(m % 60).padStart(2, '0')}`;
 
-  /* ---------- Fond animé « coucher de soleil »  : vraie photo de Paris (Pexels), lent zoom, halo du soleil qui respire, rayons, poussières dorées
+  /* ---------- Fond animé « coucher de soleil » : camion MC2 Roues Paris (Fiat Ducato blanc) devant la tour Eiffel, animé en relief, halo du soleil qui respire
      (pause quand l'onglet est caché ; immobile si l'utilisateur réduit les animations) ---------- */
   function m2Couchant(canvas) {
     const g = canvas.getContext('2d'); if (!g) return;
     let W = 0, H = 0; const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-    const motes = [];
-    // image de la dépanneuse blanche MC2 Roues Paris devant la tour Eiffel au coucher du soleil (image générée par IA) : soleil à 26 % / 48 %
-    const img = new Image(); let ready = false; img.onload = () => { ready = true; }; img.src = 'assets/photos/fond-camion' + (NARROW ? '-960' : '') + '.webp';
-    // vidéo animée en relief (motion design 2.5D : caméra en mouvement, gyrophares, poussière dorée), boucle parfaite de 8 s ; la photo reste affichée en attendant
+    // image du Ducato blanc MC2 Roues Paris devant la tour Eiffel au coucher du soleil (image générée par IA) = 1re image de la vidéo : soleil à 4 % / 58 %
+    const img = new Image(); let ready = false; img.onload = () => { ready = true; }; img.src = 'assets/photos/fond-ducato' + (NARROW ? '-960' : '') + '.webp';
+    // vidéo animée en relief (motion design 2.5D : caméra lente, gyrophares qui clignotent), boucle parfaite de 20 s ; la photo reste affichée en attendant
     // et pour qui réduit les animations ou économise ses données
     let vid = null;
     if (!REDUCE && !(navigator.connection && navigator.connection.saveData)) {
       vid = document.createElement('video'); vid.muted = true; vid.loop = true; vid.playsInline = true; vid.preload = 'auto'; vid.setAttribute('aria-hidden', 'true');
-      vid.src = 'assets/videos/fond-camion' + (NARROW ? '-tel' : '') + '.mp4';
+      vid.src = 'assets/videos/fond-ducato' + (NARROW ? '-tel' : '') + '.mp4';
       addEventListener('load', () => { const p = vid.play(); if (p && p.catch) p.catch(() => { vid = null; }); }, { once: true });
       document.addEventListener('visibilitychange', () => { if (!vid) return; if (document.hidden) vid.pause(); else vid.play().catch(() => {}); });
     }
     const size = () => {
       W = canvas.clientWidth; H = canvas.clientHeight; canvas.width = W * dpr; canvas.height = H * dpr; g.setTransform(dpr, 0, 0, dpr, 0, 0);
     };
-    for (let i = 0; i < (NARROW ? 40 : 80); i++) motes.push({ x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 1.8, v: 0.006 + Math.random() * 0.018, p: Math.random() * 6.28 });
     let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(size, 150); }); size();
     let last = performance.now(), t = 0, running = true;
     document.addEventListener('visibilitychange', () => { running = !document.hidden; if (running) { last = performance.now(); requestAnimationFrame(loop); } });
@@ -956,12 +954,12 @@
         // vidéo en plein cadre ; soleil derrière la tour Eiffel (hors cadre sur la version téléphone)
         const s = Math.max(W / vid.videoWidth, H / vid.videoHeight), iw = vid.videoWidth * s, ih = vid.videoHeight * s;
         const ox = (W - iw) * 0.5, oy = (H - ih) * 0.5;
-        g.drawImage(vid, ox, oy, iw, ih); sx = ox + iw * (NARROW ? -0.3 : 0.23); sy = oy + ih * 0.47;
+        g.drawImage(vid, ox, oy, iw, ih); sx = ox + iw * (NARROW ? -0.3 : 0.04); sy = oy + ih * 0.58;
       } else if (ready) {
-        // photo en plein cadre, très lent zoom (effet travelling) ; cadrage centré sur la ville et la tour Eiffel
+        // photo en plein cadre (même cadrage que la vidéo), très lent zoom
         const s = Math.max(W / img.width, H / img.height) * (1.06 + 0.04 * Math.sin(t * 0.035)), iw = img.width * s, ih = img.height * s;
-        const ox = (W - iw) * (NARROW ? 0.72 : 0.5), oy = (H - ih) * 0.55;
-        g.drawImage(img, ox, oy, iw, ih); sx = ox + iw * 0.26; sy = oy + ih * 0.48;
+        const ox = (W - iw) * 0.5, oy = (H - ih) * 0.5;
+        g.drawImage(img, ox, oy, iw, ih); sx = ox + iw * (NARROW ? -0.3 : 0.04); sy = oy + ih * 0.58;
       } else { g.fillStyle = '#2a0b1c'; g.fillRect(0, 0, W, H); }
       // voile bordeaux sombre : le texte garde son contraste, la photo reste lisible
       const veil = g.createLinearGradient(0, 0, 0, H); veil.addColorStop(0, 'rgba(14,4,10,.55)'); veil.addColorStop(0.4, 'rgba(14,4,10,.12)'); veil.addColorStop(0.7, 'rgba(14,4,10,.18)'); veil.addColorStop(1, 'rgba(14,4,10,.6)');
@@ -970,15 +968,6 @@
       const pulse = 1 + Math.sin(t * 0.6) * 0.04, R = Math.max(W, H) * 0.55 * pulse;
       let gr = g.createRadialGradient(sx, sy, 0, sx, sy, R); gr.addColorStop(0, 'rgba(255,190,110,.42)'); gr.addColorStop(0.12, 'rgba(240,140,70,.22)'); gr.addColorStop(0.45, 'rgba(160,50,60,.10)'); gr.addColorStop(1, 'rgba(94,29,71,0)');
       g.fillStyle = gr; g.fillRect(0, 0, W, H);
-      // poussières dorées qui montent doucement dans la lumière
-      if (!REDUCE) {
-        motes.forEach(m => {
-          m.y -= m.v * dt; m.x += Math.sin(t * 0.7 + m.p) * 0.0006; if (m.y < -0.02) { m.y = 1.02; m.x = Math.random(); }
-          const x = m.x * W, y = m.y * H, near = Math.max(0, 1 - Math.hypot(x - sx, y - sy) / (Math.max(W, H) * 0.7));
-          g.fillStyle = `rgba(255,${200 + (near * 40) | 0},140,${(0.12 + near * 0.45) * (0.6 + 0.4 * Math.sin(t * 2 + m.p))})`;
-          g.beginPath(); g.arc(x, y, m.r, 0, 6.283); g.fill();
-        });
-      }
       requestAnimationFrame(loop);
     }
     requestAnimationFrame(loop);
