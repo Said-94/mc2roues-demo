@@ -9,7 +9,7 @@
   <!-- Démo : empêche Google d'indexer cette version. À RETIRER pour la mise en ligne finale sur mc2roues.fr -->
   <meta name="robots" content="noindex, nofollow">
   <!-- Sécurité : seules les sources listées peuvent charger des scripts, styles, images ou être contactées -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self'; media-src 'self'; manifest-src 'self'; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests; script-src 'sha256-c6iUx64DX/wCFAYr+4/XQn7y8yZiqtv+SdOvM0RE7E0=' 'sha256-lHE1eUEZllnYtpMRMz2KWXAmTc+5az7GWPa5ze9jHdY=' 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://data.geopf.fr https://*.tile.openstreetmap.org https://tile.openstreetmap.org; connect-src 'self' blob: data: https://data.geopf.fr https://api-adresse.data.gouv.fr https://*.workers.dev; worker-src 'self' blob:">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self'; media-src 'self'; manifest-src 'self'; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests; script-src 'sha256-c6iUx64DX/wCFAYr+4/XQn7y8yZiqtv+SdOvM0RE7E0=' 'sha256-UbYwvxYsk5NpRJCkf+OLwfFqEh7mCROovhBOiggmV5E=' 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://data.geopf.fr https://*.tile.openstreetmap.org https://tile.openstreetmap.org; connect-src 'self' blob: data: https://data.geopf.fr https://api-adresse.data.gouv.fr https://*.workers.dev; worker-src 'self' blob:">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <script>/* Anti-clickjacking (GitHub Pages ne permet pas l'en-tête frame-ancestors) */ if (window.top !== window.self) { document.documentElement.style.display = 'none'; try { window.top.location = window.location.href; } catch (e) {} }</script>
   <link rel="canonical" href="https://mc2roues.fr/">
@@ -271,6 +271,27 @@
     .media img { filter: brightness(.6) saturate(.85); transform: scale(1.04); transition: opacity .6s; }
     .step.in .media video { opacity: 1; transform: none; filter: none; }
     .step.in .media img { opacity: 0; }
+    /* étape sans vidéo : photo pleine lumière, zoom lent, et la barre de l'onglet avance toute seule */
+    .media.photo img, .step.in .media.photo img { opacity: 1; filter: none; transform: none; }
+    .step.in .media.photo img { animation: m2-zoom 9s ease-out both; }
+    @keyframes m2-zoom { from { transform: scale(1.1); } to { transform: scale(1); } }
+    .step-tab.auto[aria-selected="true"] i { animation: m2-avance 7s linear forwards; }
+    .step-tabs.stop .step-tab i { animation-play-state: paused !important; }
+    @keyframes m2-avance { from { width: 0; } to { width: 100%; } }
+    /* petite fenêtre vidéo (assets/film.js) */
+    .film { position: fixed; z-index: 48; top: 78px; right: 18px; width: 340px; border-radius: 16px; overflow: hidden; background: #1c0713; border: 1px solid rgba(204,156,64,.55); box-shadow: 0 24px 60px rgba(0,0,0,.55); opacity: 0; transform: translateY(-14px) scale(.96); transition: opacity .3s, transform .35s cubic-bezier(.2,.8,.2,1); }
+    .film.la { opacity: 1; transform: none; }
+    .film-haut { display: flex; align-items: center; justify-content: space-between; padding: 0 0 0 14px; color: var(--cream); font: 700 14px 'Outfit'; }
+    .film-x { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; color: var(--gold2); cursor: pointer; }
+    .film-x svg { width: 22px; height: 22px; }
+    .film-ecran { position: relative; aspect-ratio: 856 / 480; background: #000; }
+    .film-ecran video { display: block; width: 100%; height: 100%; object-fit: cover; }
+    .film-b { position: absolute; bottom: 8px; display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 40px; height: 40px; padding: 0 9px; border-radius: 999px; border: 1px solid rgba(255,255,255,.3); background: rgba(22,6,15,.8); color: #fff; font: 700 13px 'Outfit'; cursor: pointer; }
+    .film-b svg { width: 20px; height: 20px; }
+    .film-p { left: 8px; } .film-s { right: 8px; }
+    .film button:focus-visible { outline: 2px solid var(--gold2); outline-offset: -3px; }
+    @media (max-width: 900px) { .film { top: auto; right: 10px; bottom: calc(84px + env(safe-area-inset-bottom)); width: min(250px, 66vw); } .film-haut { font-size: 13px; } }
+    @media (prefers-reduced-motion: reduce) { .film { transition: none; } }
     .media .bar { position: absolute; left: 16px; right: 16px; bottom: 14px; height: 3px; border-radius: 3px; background: rgba(255,255,255,.18); z-index: 2; }
     .media .bar i { display: block; height: 100%; width: 0; border-radius: 3px; background: var(--gold); }
     .num { font: 900 clamp(70px, 9vw, 120px) 'Playfair Display'; line-height: .9; background: linear-gradient(180deg, var(--gold2), #8a6320); -webkit-background-clip: text; background-clip: text; color: transparent; }
@@ -744,15 +765,15 @@
         <p class="lead">Vous ne vous déplacez pas : on s'occupe de tout, en cinq étapes.</p>
       </div>
       <div class="steps">
-        <article class="step"><div class="media"><img src="assets/videos/etape-1.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline preload="none" data-src="assets/videos/etape-1.mp4" aria-hidden="true"></video><div class="bar"><i></i></div></div>
+        <article class="step"><div class="media photo"><img src="assets/photos/etape-1.jpg" alt="" width="768" height="960" loading="lazy" decoding="async"><div class="bar"><i></i></div></div>
           <div><div class="num">I</div><h3>Vous nous appelez</h3><p>Un appel, un SMS ou un message WhatsApp : vous nous décrivez la panne ou l'entretien à faire, et on convient d'un moment.</p><a class="go" href="tel:+33767338897">Appeler maintenant →</a></div></article>
-        <article class="step"><div class="media"><img src="assets/videos/etape-2.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline preload="none" data-src="assets/videos/etape-2.mp4" aria-hidden="true"></video><div class="bar"><i></i></div></div>
+        <article class="step"><div class="media photo"><img src="assets/photos/etape-2.jpg" alt="" width="768" height="960" loading="lazy" decoding="async"><div class="bar"><i></i></div></div>
           <div><div class="num">II</div><h3>On vient la chercher</h3><p>Notre camion équipé d'un hayon récupère votre moto à l'adresse convenue, même si elle ne roule plus.</p></div></article>
-        <article class="step"><div class="media"><img src="assets/videos/etape-3.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline preload="none" data-src="assets/videos/etape-3.mp4" aria-hidden="true"></video><div class="bar"><i></i></div></div>
+        <article class="step"><div class="media photo"><img src="assets/photos/etape-3.jpg" alt="" width="768" height="960" loading="lazy" decoding="async"><div class="bar"><i></i></div></div>
           <div><div class="num">III</div><h3>Le diagnostic</h3><p>On trouve l'origine de la panne et on vous propose un devis. Aucun travail n'est engagé sans votre accord.</p></div></article>
-        <article class="step"><div class="media"><img src="assets/videos/etape-4.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline preload="none" data-src="assets/videos/etape-4.mp4" aria-hidden="true"></video><div class="bar"><i></i></div></div>
+        <article class="step"><div class="media photo"><img src="assets/photos/etape-4.jpg" alt="" width="768" height="960" loading="lazy" decoding="async"><div class="bar"><i></i></div></div>
           <div><div class="num">IV</div><h3>La réparation en atelier</h3><p>Entretien, mécanique, freins, pneus : motos et scooters de toutes marques.</p></div></article>
-        <article class="step"><div class="media"><img src="assets/videos/etape-5.jpg" alt="" loading="lazy" decoding="async"><video muted playsinline preload="none" data-src="assets/videos/etape-5.mp4" aria-hidden="true"></video><div class="bar"><i></i></div></div>
+        <article class="step"><div class="media photo"><img src="assets/photos/etape-5.jpg" alt="" width="768" height="960" loading="lazy" decoding="async"><div class="bar"><i></i></div></div>
           <div><div class="num">V</div><h3>On vous la ramène</h3><p>Votre moto réparée vous est restituée à l'adresse convenue avec vous.</p><a class="go" href="tel:+33767338897">On s'en occupe ? Appelez →</a></div></article>
       </div>
     </div>
@@ -1074,7 +1095,8 @@
       cur = i; if (user && innerWidth <= 900) tabs[i].scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); play();
     }
     steps.forEach((st, i) => {
-      const v = vid(i); if (!v) return;
+      const v = vid(i);
+      if (!v) { if (REDUCE) return; tabs[i].classList.add('auto'); tabs[i].querySelector('i').addEventListener('animationend', () => { if (i === cur) go((i + 1) % steps.length); }); return; }
       if (REDUCE) { v.remove(); return; }
       v.addEventListener('timeupdate', () => { if (v.duration && i === cur) tabs[i].querySelector('i').style.width = (v.currentTime / v.duration * 100) + '%'; });
       v.addEventListener('ended', () => { if (i === cur && visible) go((i + 1) % steps.length); });
@@ -1082,7 +1104,7 @@
     go(0);
     if (!('IntersectionObserver' in window)) { visible = true; load(); play(); return; }
     new IntersectionObserver(es => { if (es[0].isIntersecting) load(); }, { rootMargin: '600px 0px' }).observe(box);
-    new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) play(); else { const v = vid(cur); if (v) v.pause(); } }, { threshold: 0.35 }).observe(box);
+    bar.classList.add('stop'); new IntersectionObserver(es => { visible = es[0].isIntersecting; bar.classList.toggle('stop', !visible); if (visible) play(); else { const v = vid(cur); if (v) v.pause(); } }, { threshold: 0.35 }).observe(box);
   });
 
   // ---------- Zone d'intervention : carte 92 / 78 (contours chargés à l'approche) et vérification par ville ----------
@@ -1243,5 +1265,6 @@
   </script>
   <script src="assets/demande.js" defer></script>
   <script src="assets/fond-anime.js" defer></script>
+  <script src="assets/film.js" defer></script>
 </body>
 </html>
