@@ -129,7 +129,7 @@
   const marquer = c => puces.forEach(a => { if (c && c.n.includes(nrm(a.textContent))) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   const eloigner = () => { pres = false; boite.classList.remove('pres'); if (tout) tout.hidden = true; aller(ensemble()); };
   let minuterie = 0;
-  const effacer = () => { clearTimeout(minuterie); choix = null; marquer(null); if (!hit) return; hit.setAttribute('d', ''); lueur.setAttribute('d', ''); svg.setAttribute('aria-label', "Carte de la zone d'intervention : Hauts-de-Seine et Yvelines"); if (pres) eloigner(); };
+  const effacer = () => { clearTimeout(minuterie); choix = null; marquer(null); if (!hit) return; hit.setAttribute('d', ''); lueur.setAttribute('d', ''); svg.setAttribute('aria-label', "Carte de la zone d'intervention : Hauts-de-Seine et Yvelines"); if (pres) eloigner(); };
   // Carte hors de l'écran (choix dans la liste, petit téléphone) : on y revient
   const montrer = () => {
     const b = boite.getBoundingClientRect(), s = svg.getBoundingClientRect(), barre = document.querySelector('.sos-bar'), bas = innerHeight - (barre && barre.offsetHeight ? 84 : 0);
@@ -142,12 +142,12 @@
     const nom = une ? c.nom + (cp ? ` (${cp})` : '') : `Code postal ${cp}`;
     repondre(!c.ici, c.ici ? "✓ Vous êtes en zone d'intervention" : 'Hors de notre zone habituelle', c.ici ? `${nom} : on vient chercher votre moto.` : `${nom} : appelez-nous pour vérifier.`);
     const page = une && puces.find(a => c.n.includes(nrm(a.textContent)));
-    if (page) { const a = document.createElement('a'); a.className = 'zone-page'; a.href = page.getAttribute('href'); a.textContent = `En savoir plus : ${c.nom}`; ok.append(a); }
+    if (page) { const a = document.createElement('a'); a.className = 'zone-page'; a.href = page.getAttribute('href'); a.textContent = `En savoir plus : ${c.nom}`; ok.append(a); }
     if (demande) demande.hidden = !c.ici;
     if (une && q) q.value = c.nom;
     const d = l.map(x => trace(forme(x))).join(''); hit.setAttribute('d', d); lueur.setAttribute('d', c.ici ? d : ''); hit.classList.toggle('out', !c.ici);
     if (hit.animate && !calme()) { hit.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 700, easing: 'ease-out' }); lueur.animate([{ strokeOpacity: 0 }, { strokeOpacity: .8, offset: .45 }, { strokeOpacity: .28 }], { duration: 1700, easing: 'ease-out' }); }
-    svg.setAttribute('aria-label', une ? `Carte : ${c.nom} et les communes voisines` : `Carte : communes du ${nom.toLowerCase()}`);
+    svg.setAttribute('aria-label', une ? `Carte : ${c.nom} et les communes voisines` : `Carte : communes du ${nom.toLowerCase()}`);
     marquer(une ? c : null);
     const attente = montrer(); clearTimeout(minuterie); if (attente) minuterie = setTimeout(zoomer, attente); else zoomer();
     if (window.m2Track) window.m2Track('zone', c.ici ? 'in' : 'out');
@@ -175,7 +175,7 @@
       const p = document.createElement('span'); p.className = 'zone-choix'; possibles.slice(0, 5).forEach(x => { const a = document.createElement('button'); a.type = 'button'; a.textContent = x.nom; a.addEventListener('click', () => choisir([x])); p.append(a); }); ok.append(p); return;
     }
     if (s.length < 3) { repondre(true, 'Quelle ville ?', 'Tapez le nom de la ville ou son code postal.'); return; }
-    repondre(true, 'Ville introuvable', 'Vérifiez l\'orthographe, ou appelez-nous : on vous répond tout de suite.');
+    repondre(true, 'Ville introuvable', 'Vérifiez l\'orthographe, ou appelez-nous : on vous répond tout de suite.');
   };
 
   // ---------- Branchements ----------

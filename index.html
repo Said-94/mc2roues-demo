@@ -8,7 +8,7 @@
   <!-- Démo : empêche Google d'indexer cette version. À RETIRER pour la mise en ligne finale sur mc2roues.fr -->
   <meta name="robots" content="noindex, nofollow">
   <!-- Sécurité : seules les sources listées peuvent charger des scripts, styles, images ou être contactées -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self'; media-src 'self'; manifest-src 'self'; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests; script-src 'sha256-c6iUx64DX/wCFAYr+4/XQn7y8yZiqtv+SdOvM0RE7E0=' 'sha256-Ihy1PfEnm1I5OjovaoFT7yjiuvN/Cj2OY2wV31nlmek=' 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self'; media-src 'self'; manifest-src 'self'; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests; script-src 'sha256-c6iUx64DX/wCFAYr+4/XQn7y8yZiqtv+SdOvM0RE7E0=' 'sha256-SgP/6K3j/TX4vWWQ8gjW2KtKBWmjSkMvNo1cWFfn4/c=' 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <script>/* Anti-clickjacking (GitHub Pages ne permet pas l'en-tête frame-ancestors) */ if (window.top !== window.self) { document.documentElement.style.display = 'none'; try { window.top.location = window.location.href; } catch (e) {} }</script>
   <link rel="canonical" href="https://mc2roues.fr/">
@@ -517,6 +517,7 @@
       .step { gap: 22px; padding: 34px 0; }
       .step:nth-child(even) .media { order: 0; }
       .step-tabs { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; padding: 2px 2px 6px; }
+      @media (max-width: 350px) { .step-tabs { gap: 7px; } }
       .step-tab span { display: none; }
       .step-tab { flex: none; padding: 10px 16px; }
       .steps.tabs > .step { grid-template-columns: 1fr; gap: 18px; padding-top: 14px; }
@@ -625,7 +626,7 @@
       <div>
         <div class="status" id="status"><span class="dot"></span><span id="status-txt">Horaires</span></div>
         <span class="kicker">Dépannage moto · 92 · 78 · ouest parisien</span>
-        <h1 id="hero-title">Une panne ? <em>On vient chercher votre moto.</em></h1>
+        <h1 id="hero-title">Une panne ? <em>On vient chercher votre moto.</em></h1>
         <p class="lead">MC2 Roues Paris récupère votre moto ou votre scooter, le répare en atelier et vous le ramène. Un appel suffit.</p>
         <div class="cta">
           <a class="btn btn-gold btn-big" href="tel:+33767338897"><svg aria-hidden="true"><use href="#i-phone"/></svg>Appeler le 07 67 33 88 97</a>
@@ -647,13 +648,13 @@
           <div class="dm-road" aria-hidden="true"><i></i><svg viewBox="0 0 24 24"><use href="#i-truck"/></svg></div>
           <ol class="dm-steps" aria-hidden="true"><li class="now">Véhicule</li><li>Créneau</li><li>Contact</li></ol>
           <fieldset class="dm-step" data-step="1">
-            <legend><span class="sr-only">Étape 1 sur 3 : </span>Votre véhicule</legend>
+            <legend><span class="sr-only">Étape 1 sur 3 : </span>Votre véhicule</legend>
             <div class="dm-chips" role="radiogroup" aria-label="Type de véhicule">
               <label for="dm-type-moto"><input type="radio" name="type" id="dm-type-moto" value="Moto" checked><span>Moto</span></label>
               <label for="dm-type-scooter"><input type="radio" name="type" id="dm-type-scooter" value="Scooter"><span>Scooter</span></label>
               <label for="dm-type-autre"><input type="radio" name="type" id="dm-type-autre" value="Autre"><span>Autre</span></label>
             </div>
-            <p class="dm-small" id="dm-elec" hidden>Scooters thermiques seulement : les scooters électriques ne sont pas pris en charge.</p>
+            <p class="dm-small" id="dm-elec" hidden>Scooters thermiques seulement : les scooters électriques ne sont pas pris en charge.</p>
             <div class="dm-two">
               <div><label class="dm-lab" for="dm-plaque">Immatriculation</label>
                 <input class="dm-in dm-plate" id="dm-plaque" name="immatriculation" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AA-123-AA" aria-describedby="dm-plaque-note">
@@ -683,10 +684,10 @@
               <div><label class="dm-lab" for="dm-annee">Année</label><input class="dm-in" id="dm-annee" name="annee" type="number" inputmode="numeric" min="1950" placeholder="2019"></div>
               <div><label class="dm-lab" for="dm-km">Kilométrage</label><input class="dm-in" id="dm-km" name="kilometrage" type="number" inputmode="numeric" min="0" max="999999" placeholder="24500"></div>
             </div>
-            <p class="dm-small">Cylindrée, année et kilométrage : facultatifs.</p>
+            <p class="dm-small">Cylindrée, année et kilométrage : facultatifs.</p>
           </fieldset>
           <fieldset class="dm-step" data-step="2" hidden>
-            <legend><span class="sr-only">Étape 2 sur 3 : </span>Récupération : où et quand ?</legend>
+            <legend><span class="sr-only">Étape 2 sur 3 : </span>Récupération : où et quand ?</legend>
             <div class="dm-chips" role="radiogroup" aria-label="Prise en charge">
               <label for="dm-lieu-domicile"><input type="radio" name="lieu" id="dm-lieu-domicile" value="domicile" checked><span>On vient chercher la moto</span></label>
               <label for="dm-lieu-reception"><input type="radio" name="lieu" id="dm-lieu-reception" value="reception"><span>Je la dépose à Sèvres</span></label>
@@ -701,7 +702,7 @@
               <p class="dm-note" id="dm-cp-note" aria-live="polite"></p>
               <div class="dm-geo"><button type="button" class="btn btn-ghost" id="dm-geo"><svg aria-hidden="true"><use href="#i-locate"/></svg>Me localiser</button><span class="dm-note" id="dm-geo-note" aria-live="polite"></span></div>
             </div>
-            <p class="dm-small" id="dm-reception" hidden>Point de réception : 51 rue de Ville d'Avray, 92310 Sèvres. Ce n'est pas un atelier ouvert au public : on vous confirme l'heure par téléphone.</p>
+            <p class="dm-small" id="dm-reception" hidden>Point de réception : 51 rue de Ville d'Avray, 92310 Sèvres. Ce n'est pas un atelier ouvert au public : on vous confirme l'heure par téléphone.</p>
             <p class="dm-lab">Jour souhaité</p>
             <div class="dm-days" id="dm-days" role="group" aria-label="Jour souhaité"></div>
             <p class="dm-lab">Heure souhaitée</p>
@@ -709,7 +710,7 @@
             <p class="dm-note" id="dm-rdv-note" aria-live="polite"></p>
           </fieldset>
           <fieldset class="dm-step" data-step="3" hidden>
-            <legend><span class="sr-only">Étape 3 sur 3 : </span>Vos coordonnées</legend>
+            <legend><span class="sr-only">Étape 3 sur 3 : </span>Vos coordonnées</legend>
             <dl class="dm-recap" id="dm-recap"></dl>
             <div class="dm-two">
               <div><label class="dm-lab" for="dm-nom">Nom</label><input class="dm-in" id="dm-nom" name="nom" maxlength="80" autocomplete="name" placeholder="Votre nom"></div>
@@ -737,7 +738,7 @@
           <dl class="dm-recap" id="dm-ok-recap"></dl>
           <div class="dm-nav"><a class="btn btn-gold" href="tel:+33767338897"><svg aria-hidden="true"><use href="#i-phone"/></svg>Appeler maintenant</a><button type="button" class="btn btn-ghost" id="dm-again">Nouvelle demande</button></div>
         </div>
-        <p class="dm-small hf-note"><b>Le jour et l'heure sont un souhait :</b> Rachid vous rappelle pour confirmer. Pas de paiement en ligne, le tarif figure sur le devis.</p>
+        <p class="dm-small hf-note"><b>Le jour et l'heure sont un souhait :</b> Rachid vous rappelle pour confirmer. Pas de paiement en ligne, le tarif figure sur le devis.</p>
       </div>
     </div>
   </section>
@@ -750,7 +751,7 @@
     <div class="wrap">
       <span class="kicker">Zone d'intervention</span>
       <h2 id="depannage-title">Hauts-de-Seine <em>et Yvelines.</em></h2>
-      <p class="lead">Tapez votre ville, choisissez-la dans la liste ou touchez la carte : on vous dit tout de suite si on peut venir.</p>
+      <p class="lead">Tapez votre ville, choisissez-la dans la liste ou touchez la carte : on vous dit tout de suite si on peut venir.</p>
       <div class="mapbox" id="map">
         <svg id="mapsvg" viewBox="0 0 1000 562" preserveAspectRatio="xMidYMid meet" data-dep="assets/departements-idf.json" data-com="assets/communes-idf.json" role="img" aria-label="Carte de la zone d'intervention : Hauts-de-Seine et Yvelines"></svg>
         <div class="mapui">
@@ -758,7 +759,7 @@
           <div class="zres" id="zone-res" aria-live="polite"><div class="ok" id="zone-ok"></div><a class="btn btn-gold" href="tel:+33767338897"><svg aria-hidden="true"><use href="#i-phone"/></svg>Appeler</a><a class="btn btn-ghost" id="zone-demande" href="#prise-en-charge" hidden>Demander une prise en charge</a></div>
         </div>
         <button class="zone-tout" id="zone-tout" type="button" hidden>Voir toute la zone</button>
-        <div class="legend">● Point de réception : Sèvres</div>
+        <div class="legend">● Point de réception : Sèvres</div>
       </div>
       <p class="warn" role="note"><span aria-hidden="true">⚠</span><span>Les scooters électriques ne sont pas pris en charge.</span></p>
       <ul class="cities" aria-label="Villes où nous intervenons">
@@ -787,7 +788,7 @@
   <section id="contact" aria-labelledby="contact-title">
     <div class="wrap">
       <span class="kicker">Contact</span>
-      <h2 id="contact-title">Une panne ? <em>On vous répond.</em></h2>
+      <h2 id="contact-title">Une panne ? <em>On vous répond.</em></h2>
       <div class="contact-grid">
         <div class="card">
           <a class="big-tel" href="tel:+33767338897">07 67 33 88 97</a>
@@ -797,7 +798,7 @@
             <a class="btn btn-wa" data-wa href="#contact" target="_blank" rel="noopener" hidden><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
           </div>
           <div class="status" id="status-contact" style="margin-top:20px"><span class="dot"></span><span id="status-contact-txt">Horaires</span></div>
-          <div class="addr"><b>Point de réception (sur appel)</b><br><address>51 rue de Ville d'Avray, 92310 Sèvres</address>Ce n'est pas un atelier ouvert au public : appelez avant de venir. <a href="https://www.google.com/maps/dir/?api=1&amp;destination=51+rue+de+Ville+d%27Avray+92310+S%C3%A8vres" target="_blank" rel="noopener">Itinéraire</a></div>
+          <div class="addr"><b>Point de réception (sur appel)</b><br><address>51 rue de Ville d'Avray, 92310 Sèvres</address>Ce n'est pas un atelier ouvert au public : appelez avant de venir. <a href="https://www.google.com/maps/dir/?api=1&amp;destination=51+rue+de+Ville+d%27Avray+92310+S%C3%A8vres" target="_blank" rel="noopener">Itinéraire</a></div>
         </div>
         <div class="card">
           <span class="kicker">Horaires</span>
@@ -824,19 +825,19 @@
       <div class="head">
         <span class="kicker">Comment ça se passe</span>
         <h2 id="etapes-title">De la panne <em>à la route.</em></h2>
-        <p class="lead">Vous ne vous déplacez pas : on s'occupe de tout, en cinq étapes.</p>
+        <p class="lead">Vous ne vous déplacez pas : on s'occupe de tout, en cinq étapes.</p>
       </div>
       <div class="steps">
         <div class="step"><div class="media photo clip"><img src="assets/videos/etape-1-kling.jpg" alt="Un motard appelle depuis la rue, à côté de sa moto" width="768" height="960" loading="lazy" decoding="async"><video muted playsinline preload="none" width="768" height="960" data-src="assets/videos/etape-1-kling.mp4" aria-hidden="true"></video><div class="bar"><i></i></div></div>
-          <div><div class="num">I</div><h3>Vous nous appelez</h3><p>Un appel, un SMS ou un message WhatsApp : vous nous décrivez la panne ou l'entretien à faire, et on convient d'un moment.</p><a class="go" href="tel:+33767338897">Appeler maintenant →</a></div></div>
+          <div><div class="num">I</div><h3>Vous nous appelez</h3><p>Un appel, un SMS ou un message WhatsApp : vous nous décrivez la panne ou l'entretien à faire, et on convient d'un moment.</p><a class="go" href="tel:+33767338897">Appeler maintenant →</a></div></div>
         <div class="step"><div class="media photo clip"><img src="assets/videos/etape-2-kling.jpg" alt="La moto est chargée dans le camion par le hayon" width="768" height="960" loading="lazy" decoding="async"><video muted playsinline preload="none" width="768" height="960" data-src="assets/videos/etape-2-kling.mp4" aria-hidden="true"></video><div class="bar"><i></i></div></div>
           <div><div class="num">II</div><h3>On vient la chercher</h3><p>Notre camion équipé d'un hayon récupère votre moto à l'adresse convenue, même si elle ne roule plus.</p></div></div>
         <div class="step"><div class="media photo clip"><img src="assets/videos/etape-3-kling.jpg" alt="La moto à l'atelier pendant le diagnostic" width="768" height="960" loading="lazy" decoding="async"><video muted playsinline preload="none" width="768" height="960" data-src="assets/videos/etape-3-kling.mp4" aria-hidden="true"></video><div class="bar"><i></i></div></div>
           <div><div class="num">III</div><h3>Le diagnostic</h3><p>On trouve l'origine de la panne et on vous propose un devis. Aucun travail n'est engagé sans votre accord.</p></div></div>
         <div class="step"><div class="media photo clip"><img src="assets/videos/etape-4-kling.jpg" alt="Serrage du frein avant à l'atelier" width="768" height="960" loading="lazy" decoding="async"><video muted playsinline preload="none" width="768" height="960" data-src="assets/videos/etape-4-kling.mp4" aria-hidden="true"></video><div class="bar"><i></i></div></div>
-          <div><div class="num">IV</div><h3>La réparation en atelier</h3><p>Entretien, mécanique, freins, pneus : motos et scooters de toutes marques.</p></div></div>
+          <div><div class="num">IV</div><h3>La réparation en atelier</h3><p>Entretien, mécanique, freins, pneus : motos et scooters de toutes marques.</p></div></div>
         <div class="step"><div class="media photo clip"><img src="assets/videos/etape-5-kling.jpg" alt="La moto réparée est rendue à son propriétaire" width="768" height="960" loading="lazy" decoding="async"><video muted playsinline preload="none" width="768" height="960" data-src="assets/videos/etape-5-kling.mp4" aria-hidden="true"></video><div class="bar"><i></i></div></div>
-          <div><div class="num">V</div><h3>On vous la ramène</h3><p>Votre moto réparée vous est restituée à l'adresse convenue avec vous.</p><a class="go" href="tel:+33767338897">On s'en occupe ? Appelez →</a></div></div>
+          <div><div class="num">V</div><h3>On vous la ramène</h3><p>Votre moto réparée vous est restituée à l'adresse convenue avec vous.</p><a class="go" href="tel:+33767338897">On s'en occupe ? Appelez →</a></div></div>
       </div>
     </div>
   </section>
@@ -904,17 +905,17 @@
       <h2 id="faq-title">Vos questions, <em>nos réponses.</em></h2>
       <div class="faq-grid">
         <div class="faq-list">
-          <details><summary>Pouvez-vous venir chercher ma moto ?</summary><p>Oui. Nous récupérons votre véhicule à l'adresse convenue dans notre zone, l'emmenons en atelier puis vous le restituons réparé. <a href="tel:+33767338897">Appeler le 07 67 33 88 97</a></p></details>
-          <details><summary>Où se fait la réparation ?</summary><p>En atelier. Notre adresse de Sèvres est un lieu de réception et non un lieu de réparation : appelez-nous avant de vous déplacer.</p></details>
-          <details><summary>Dans quelles zones intervenez-vous ?</summary><p>Essentiellement dans les Hauts-de-Seine (92) et dans les Yvelines (78), côté ouest parisien. Appelez-nous pour confirmer votre adresse. <a href="#zone">Vérifier ma ville sur la carte</a></p></details>
-          <details><summary>Intervenez-vous sur toutes les marques ?</summary><p>Oui, motos et scooters de toutes marques. Pour un modèle particulier, appelez-nous.</p></details>
-          <details><summary>Quels sont vos horaires ?</summary><p>Du lundi au samedi, de 9h00 à 13h00 et de 14h00 à 23h00. Fermé le dimanche. <a href="#contact">Voir l'adresse et les horaires</a></p></details>
-          <details><summary>Comment obtenir un devis ?</summary><p>Le prix est établi après diagnostic, puis un devis que vous validez. Aucun travail n'est engagé sans votre accord. <a href="tel:+33767338897">Appeler pour un diagnostic</a></p></details>
-          <details><summary>Combien coûte la récupération ?</summary><p>Le tarif de la récupération et de la restitution dépend de la distance : il vous est donné par téléphone et figure sur le devis.</p></details>
-          <details><summary>Quels moyens de paiement acceptez-vous ?</summary><p>Nous acceptons la carte bancaire (avec ou sans contact), Apple Pay, Google Pay, les espèces et le virement bancaire.</p></details>
+          <details><summary>Pouvez-vous venir chercher ma moto ?</summary><p>Oui. Nous récupérons votre véhicule à l'adresse convenue dans notre zone, l'emmenons en atelier puis vous le restituons réparé. <a href="tel:+33767338897">Appeler le 07 67 33 88 97</a></p></details>
+          <details><summary>Où se fait la réparation ?</summary><p>En atelier. Notre adresse de Sèvres est un lieu de réception et non un lieu de réparation : appelez-nous avant de vous déplacer.</p></details>
+          <details><summary>Dans quelles zones intervenez-vous ?</summary><p>Essentiellement dans les Hauts-de-Seine (92) et dans les Yvelines (78), côté ouest parisien. Appelez-nous pour confirmer votre adresse. <a href="#zone">Vérifier ma ville sur la carte</a></p></details>
+          <details><summary>Intervenez-vous sur toutes les marques ?</summary><p>Oui, motos et scooters de toutes marques. Pour un modèle particulier, appelez-nous.</p></details>
+          <details><summary>Quels sont vos horaires ?</summary><p>Du lundi au samedi, de 9h00 à 13h00 et de 14h00 à 23h00. Fermé le dimanche. <a href="#contact">Voir l'adresse et les horaires</a></p></details>
+          <details><summary>Comment obtenir un devis ?</summary><p>Le prix est établi après diagnostic, puis un devis que vous validez. Aucun travail n'est engagé sans votre accord. <a href="tel:+33767338897">Appeler pour un diagnostic</a></p></details>
+          <details><summary>Combien coûte la récupération ?</summary><p>Le tarif de la récupération et de la restitution dépend de la distance : il vous est donné par téléphone et figure sur le devis.</p></details>
+          <details><summary>Quels moyens de paiement acceptez-vous ?</summary><p>Nous acceptons la carte bancaire (avec ou sans contact), Apple Pay, Google Pay, les espèces et le virement bancaire.</p></details>
         </div>
         <div class="faq-side" role="region" aria-labelledby="faq-ask-title">
-          <h3 id="faq-ask-title">Encore une question ?</h3>
+          <h3 id="faq-ask-title">Encore une question ?</h3>
           <form class="faq-ask" id="faq-ask" role="search">
             <label for="faq-q" class="sr-only">Votre question</label>
             <input id="faq-q" name="q" maxlength="300" autocomplete="off" placeholder="Posez votre question…">
@@ -991,7 +992,7 @@
   </footer>
 
   <!-- Assistant : le script assets/assistant.js n'est chargé qu'au premier clic -->
-  <button class="chat-btn" id="chat-btn" type="button" aria-label="Une question ? Ouvrir l'assistant" aria-haspopup="dialog" aria-expanded="false"><svg aria-hidden="true"><use href="#i-chat"/></svg><span>Une question ?</span></button>
+  <button class="chat-btn" id="chat-btn" type="button" aria-label="Une question ? Ouvrir l'assistant" aria-haspopup="dialog" aria-expanded="false"><svg aria-hidden="true"><use href="#i-chat"/></svg><span>Une question ?</span></button>
   <!-- Mobile : barre d'actions toujours visible (appel, SMS, WhatsApp) -->
   <nav class="sos-bar" aria-label="Actions rapides">
     <a href="tel:+33767338897" class="sos-call"><svg aria-hidden="true"><use href="#i-phone"/></svg>Appeler</a>
@@ -1023,7 +1024,7 @@
     // Lien « Écrire un avis » (fiche Google → Demander des avis). Vide : le lien des avis ci-dessus est utilisé.
     googleReviewWriteUrl: '',
     // Avis clients RÉELS (copiés depuis Google, jamais inventés) : { n: 'Prénom N.', s: 5, t: 'texte', d: 'il y a 2 mois' }
-    reviews: [{"n":"Alexandre J.","s":5,"t":"Un service exceptionnel et d'un professionnalisme rare ! En panne un soir en scooter, le réparateur est arrivé immédiatement. La panne ne pouvant pas être résolue sur place, il a organisé l'enlèvement par camion et a eu la gentillesse de me raccompagner chez moi. Le lendemain soir, cerise sur le gâteau : il me livrait le scooter réparé directement à domicile ! Le rapport qualité-prix est imbattable et le contact est super fluide et chaleureux. Un immense merci pour cette réactivité hors pair. Vous pouvez lui faire confiance les yeux fermés !","d":""},{"n":"Buzinesss","s":5,"t":"Bonjour à tous, j’ai fait la connaissance de Rachid le gérant qui est venu chercher ma moto en bas de chez moi. M m’a fait les plaquettes les pneus, une vidange de boîte une vidange moteur est venu le lendemain me rapporter ma moto toute prête. J’avais un peu peur au début, car c’est la première fois que j’ai un service à domicile Mais ce ne sera pas la dernière, je lui ai fait confiance et je ne regrette pas, je conseille très fortement. Merci beaucoup","d":""},{"n":"Toonss","s":5,"t":"Très professionnel à su réparer mon 125 alors que d'autres ne trouver pas le problème de piston travaille rapide et efficace je recommande vraiment merci","d":""}],
+    reviews: [{"n":"Alexandre J.","s":5,"t":"Un service exceptionnel et d'un professionnalisme rare ! En panne un soir en scooter, le réparateur est arrivé immédiatement. La panne ne pouvant pas être résolue sur place, il a organisé l'enlèvement par camion et a eu la gentillesse de me raccompagner chez moi. Le lendemain soir, cerise sur le gâteau : il me livrait le scooter réparé directement à domicile ! Le rapport qualité-prix est imbattable et le contact est super fluide et chaleureux. Un immense merci pour cette réactivité hors pair. Vous pouvez lui faire confiance les yeux fermés !","d":""},{"n":"Buzinesss","s":5,"t":"Bonjour à tous, j’ai fait la connaissance de Rachid le gérant qui est venu chercher ma moto en bas de chez moi. M m’a fait les plaquettes les pneus, une vidange de boîte une vidange moteur est venu le lendemain me rapporter ma moto toute prête. J’avais un peu peur au début, car c’est la première fois que j’ai un service à domicile Mais ce ne sera pas la dernière, je lui ai fait confiance et je ne regrette pas, je conseille très fortement. Merci beaucoup","d":""},{"n":"Toonss","s":5,"t":"Très professionnel à su réparer mon 125 alors que d'autres ne trouver pas le problème de piston travaille rapide et efficace je recommande vraiment merci","d":""}],
     reviewsRating: '5,0', reviewsCount: '6',
     // Réseaux sociaux (liens complets). Un lien vide n'est pas affiché.
     socials: [],
@@ -1185,7 +1186,7 @@
     if (!list || !sec || !items.length) return;
     items.forEach(it => {
       const li = document.createElement('li'), box = document.createElement('div'); box.className = 'ba';
-      const b = new Image(), a = new Image(); b.src = it.before; a.src = it.after; b.alt = 'Avant : ' + (it.alt || ''); a.alt = 'Après : ' + (it.alt || ''); a.className = 'after'; b.loading = a.loading = 'lazy';
+      const b = new Image(), a = new Image(); b.src = it.before; a.src = it.after; b.alt = 'Avant : ' + (it.alt || ''); a.alt = 'Après : ' + (it.alt || ''); a.className = 'after'; b.loading = a.loading = 'lazy';
       const h = document.createElement('span'); h.className = 'handle';
       const r = document.createElement('input'); r.type = 'range'; r.min = 0; r.max = 100; r.value = 50; r.setAttribute('aria-label', 'Comparer avant et après' + (it.alt ? ' : ' + it.alt : ''));
       r.addEventListener('input', () => box.style.setProperty('--x', r.value + '%'));
@@ -1209,7 +1210,7 @@
     const show = i => { cur = (i + photos.length) % photos.length; img.src = photos[cur].src; img.alt = photos[cur].alt || ''; cap.textContent = photos[cur].alt || ''; };
     photos.forEach((p, i) => {
       const li = document.createElement('li'), b = document.createElement('button'), im = document.createElement('img');
-      b.type = 'button'; b.className = 'ph'; b.setAttribute('aria-label', 'Agrandir : ' + (p.alt || 'photo ' + (i + 1)));
+      b.type = 'button'; b.className = 'ph'; b.setAttribute('aria-label', 'Agrandir : ' + (p.alt || 'photo ' + (i + 1)));
       im.loading = 'lazy'; im.decoding = 'async'; im.alt = p.alt || '';
       const sm = /assets\/photos\/[\w-]+\.webp/.test(p.src) && !/-480\.webp/.test(p.src) ? p.src.replace(/\.webp(\?|$)/, '-480.webp$1') : '';
       if (sm) { im.sizes = '(max-width: 760px) 50vw, 400px'; im.srcset = sm + ' 480w, ' + p.src + ' 1000w'; }

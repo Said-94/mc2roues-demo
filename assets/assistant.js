@@ -122,7 +122,7 @@
     } catch (e) { return null; }
   }
   // Phrase « en ce moment » : ouvert, fermé ou jour férié (horaires non promis)
-  const now = (o, ouvert, ferme) => !o ? '' : '\n\n' + (o.ferie ? `Aujourd'hui est un jour férié : appelez-nous au ${PHONE} pour savoir si nous sommes disponibles.` : o.open ? ouvert : ferme);
+  const now = (o, ouvert, ferme) => !o ? '' : '\n\n' + (o.ferie ? `Aujourd'hui est un jour férié : appelez-nous au ${PHONE} pour savoir si nous sommes disponibles.` : o.open ? ouvert : ferme);
   const REASONS = "Chez MC2 Roues Paris, nous venons chercher votre moto, toutes marques, elle est prise en charge en atelier puis nous vous la ramenons. Le prix est fixé après un diagnostic, avec un devis que vous validez.";
   const HOURS_TXT = 'du lundi au samedi de 9h00 à 13h00 et de 14h00 à 23h00';
   const ZONE_TXT = MC.ZONE_TXT || 'les Hauts-de-Seine (92) et les Yvelines (78)';
@@ -188,30 +188,30 @@
     // Véhicules électriques : non pris en charge (avant toute autre réponse, sinon « électrique » serait compris comme une panne électrique)
     if (/\b(scooters?|motos?|trottinettes?|velos?|deux roues) electriques?\b|\btrottinettes?\b/.test(text)) return { text: `Les scooters électriques ne sont pas pris en charge. Nous intervenons sur les motos et scooters thermiques, de toutes marques. Pour un autre véhicule électrique, appelez-nous.`, actions: [A.call()] };
     // Contrôle technique : fait par un centre agréé, jamais par un réparateur
-    if (/\bcontroles? techniques?\b/.test(text)) return { text: `Le contrôle technique se passe dans un centre agréé, pas chez un réparateur. Nous pouvons en revanche entretenir ou réparer votre moto avant le passage, ou corriger les défauts relevés : appelez-nous pour en parler.`, actions: [A.call(), A.book(''), A.wa()].filter(Boolean) };
+    if (/\bcontroles? techniques?\b/.test(text)) return { text: `Le contrôle technique se passe dans un centre agréé, pas chez un réparateur. Nous pouvons en revanche entretenir ou réparer votre moto avant le passage, ou corriger les défauts relevés : appelez-nous pour en parler.`, actions: [A.call(), A.book(''), A.wa()].filter(Boolean) };
     // Code postal : 5 chiffres plausibles (01 à 95, 97, 98) et pas un kilométrage (« 12000 km », « 25000 bornes »)
     const cpm = text.match(/\b(\d{5})\b(?!\s*(km|kms|kilometre|borne))/);
     const cp = cpm && /^(0[1-9]|[1-8]\d|9[0-5]|97|98)/.test(cpm[1]) ? cpm[1] : null;
     const score = {};
     INTENTS.forEach(it => { score[it.id] = it.kw.filter(k => has(text, words, k)).length; });
     const sym = SYMPTOMS.filter(s => s.kw.some(k => has(text, words, k)));
-    const prefill = `Message envoyé depuis l'assistant : ${raw.trim()}`;
+    const prefill = `Message envoyé depuis l'assistant : ${raw.trim()}`;
     const ctas = (inter, extra) => [A.call(), A.book(prefill, inter), ...(extra || []), A.wa()].filter(Boolean);
 
     const danger = DANGER.test(text), safety = danger || SAFETY.test(text);
-    const urgent = danger ? 'Blessé ou en danger ? Appelez d\'abord le 112.\n\n' : '';
-    const stop = safety ? 'Par sécurité, ne roulez pas avec la moto dans cet état : mettez-vous à l\'abri de la circulation.\n\n' : '';
+    const urgent = danger ? 'Blessé ou en danger ? Appelez d\'abord le 112.\n\n' : '';
+    const stop = safety ? 'Par sécurité, ne roulez pas avec la moto dans cet état : mettez-vous à l\'abri de la circulation.\n\n' : '';
     // 1. Demande de réparation « à faire soi-même » : réorientation polie
     // Quads : jamais pris en charge, même décrits avec un symptôme, une panne ou un code postal
     if (score.quad) return { text: `${urgent}Pour un quad, appelez-nous au ${PHONE} : nous vous dirons si nous pouvons le prendre en charge. Pour une moto ou un scooter, toutes marques, nous sommes là !`, actions: [A.call(), A.book(prefill)].filter(Boolean) };
     if (score.diy) {
-      return { text: `${urgent}${stop}Je comprends l'envie de vous en occuper vous-même, mais je ne donne pas de procédure de réparation, de références de pièces ni de couples de serrage : une erreur sur une moto peut coûter cher, ou être dangereuse.\n\n${REASONS} Le plus simple est de nous la confier : nous vous dirons précisément ce qu'il faut faire, et combien cela coûte, avant toute intervention.`, actions: ctas(sym[0] && sym[0].inter) };
+      return { text: `${urgent}${stop}Je comprends l'envie de vous en occuper vous-même, mais je ne donne pas de procédure de réparation, de références de pièces ni de couples de serrage : une erreur sur une moto peut coûter cher, ou être dangereuse.\n\n${REASONS} Le plus simple est de nous la confier : nous vous dirons précisément ce qu'il faut faire, et combien cela coûte, avant toute intervention.`, actions: ctas(sym[0] && sym[0].inter) };
     }
     // 2. Code postal : vérification de la zone d'intervention, sauf si le message pose une autre question (horaires, prix…)
     const asks = Object.keys(score).filter(k => score[k] > 0 && !['panne', 'zone', 'adresse', 'bonjour', 'merci'].includes(k) && !(sym.length && (k === 'scooter' || k === 'marques')));
     if (cp && (score.panne || score.zone || safety || !asks.length)) {
       const code = cp.slice(0, 2);
-      if ((MC.ZONE_FULL || []).includes(code)) return { text: `${urgent}${stop}Oui, ${cp} est dans notre zone d'intervention : nous venons chercher la moto à l'adresse convenue, elle est réparée en atelier, puis nous vous la ramenons.`, actions: [A.call('Appeler'), A.book(prefill, 'Dépannage'), A.wa()].filter(Boolean) };
+      if ((MC.ZONE_FULL || []).includes(code)) return { text: `${urgent}${stop}Oui, ${cp} est dans notre zone d'intervention : nous venons chercher la moto à l'adresse convenue, elle est réparée en atelier, puis nous vous la ramenons.`, actions: [A.call('Appeler'), A.book(prefill, 'Dépannage'), A.wa()].filter(Boolean) };
       return { text: `${urgent}${stop}${cp} n'est pas dans notre zone habituelle, qui couvre ${ZONE_TXT}. Appelez-nous quand même au ${PHONE} : nous vous dirons si la récupération est possible.`, actions: [A.call(), A.zone()] };
     }
     // 3. Symptôme décrit : écoute, causes générales, sécurité, puis récupération
@@ -220,46 +220,46 @@
     if (sym.length && !(service && !safety) && !(score.prix && !safety) && !(score.delai && !safety) && !(score.panne && !safety)) {
       const s = sym[0];
       const intro = safety
-        ? `${urgent}Merci de nous avoir décrit le problème. Par sécurité, ne roulez pas avec la moto dans cet état : mettez-vous à l'abri de la circulation. Appelez-nous : nous venons chercher la moto avec notre camion à hayon, dans ${ZONE_TXT}.`
+        ? `${urgent}Merci de nous avoir décrit le problème. Par sécurité, ne roulez pas avec la moto dans cet état : mettez-vous à l'abri de la circulation. Appelez-nous : nous venons chercher la moto avec notre camion à hayon, dans ${ZONE_TXT}.`
         : `Merci de nous avoir décrit le problème, c'est bien de ne pas le laisser traîner.`;
-      return { text: `${intro}\n\nEn général, ce type de symptôme peut venir de plusieurs choses : ${s.causes}. Mais seul un contrôle par un technicien permet de poser un diagnostic fiable.\n\n${REASONS}`, actions: safety ? [A.call('Appeler pour une récupération'), A.book(prefill, 'Dépannage'), A.wa()].filter(Boolean) : ctas(s.inter, [A.visit()]) };
+      return { text: `${intro}\n\nEn général, ce type de symptôme peut venir de plusieurs choses : ${s.causes}. Mais seul un contrôle par un technicien permet de poser un diagnostic fiable.\n\n${REASONS}`, actions: safety ? [A.call('Appeler pour une récupération'), A.book(prefill, 'Dépannage'), A.wa()].filter(Boolean) : ctas(s.inter, [A.visit()]) };
     }
     // Danger sans symptôme reconnu (feu, blessé…) : consignes de sécurité, jamais « je ne comprends pas »
     if (safety && !score.panne) return { text: `${urgent}${stop}Appelez-nous au ${PHONE} : nous venons chercher la moto avec notre camion à hayon, dans ${ZONE_TXT}.`, actions: [A.call('Appeler pour une récupération'), A.wa()].filter(Boolean) };
     // Question sur un service (« vous faites les pneus ? ») : réponse générale, sans prix
-    if (service && !score.prix && !score.panne && !['adresse', 'horaires', 'sansrdv', 'rdv', 'paiement', 'garantie', 'contact', 'zone'].some(k => score[k]) && (sym.length || !Object.values(score).some(v => v > 0))) return { text: `Nous entretenons et réparons les motos et scooters toutes marques : entretien, freinage, pneus, réparation mécanique et diagnostic. Nous venons chercher la moto, elle est prise en charge en atelier, puis nous vous la ramenons. Pour votre cas précis, appelez-nous ou faites une demande : le prix est fixé après diagnostic, sur un devis que vous validez.`, actions: ctas(sym[0] && sym[0].inter, [A.visit()]) };
+    if (service && !score.prix && !score.panne && !['adresse', 'horaires', 'sansrdv', 'rdv', 'paiement', 'garantie', 'contact', 'zone'].some(k => score[k]) && (sym.length || !Object.values(score).some(v => v > 0))) return { text: `Nous entretenons et réparons les motos et scooters toutes marques : entretien, freinage, pneus, réparation mécanique et diagnostic. Nous venons chercher la moto, elle est prise en charge en atelier, puis nous vous la ramenons. Pour votre cas précis, appelez-nous ou faites une demande : le prix est fixé après diagnostic, sur un devis que vous validez.`, actions: ctas(sym[0] && sym[0].inter, [A.visit()]) };
     // « sans rendez-vous » est plus précis que « rendez-vous » ou « venir » : il passe en premier
     const best = score.sansrdv && !score.panne ? ['sansrdv', score.sansrdv] : score.delai && !score.panne ? ['delai', score.delai] : Object.entries(score).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1])[0];
     const id = best ? best[0] : null;
     const o = openNow();
     switch (id) {
       case 'panne':
-        return { text: `${urgent}Vous êtes en panne ? Mettez-vous d'abord en sécurité, à l'écart de la circulation. Appelez-nous au ${PHONE} : nous évaluons la situation au téléphone, puis nous venons chercher la moto avec notre camion à hayon. Elle est diagnostiquée en atelier et vous validez le devis.\n\nZone d'intervention : ${ZONE_TXT}. Donnez-moi votre code postal si vous voulez vérifier.`, actions: [A.call('Appeler'), A.zone(), A.wa()].filter(Boolean) };
+        return { text: `${urgent}Vous êtes en panne ? Mettez-vous d'abord en sécurité, à l'écart de la circulation. Appelez-nous au ${PHONE} : nous évaluons la situation au téléphone, puis nous venons chercher la moto avec notre camion à hayon. Elle est diagnostiquée en atelier et vous validez le devis.\n\nZone d'intervention : ${ZONE_TXT}. Donnez-moi votre code postal si vous voulez vérifier.`, actions: [A.call('Appeler'), A.zone(), A.wa()].filter(Boolean) };
       case 'zone':
         return { text: `Nous intervenons essentiellement dans ${ZONE_TXT}, côté ouest parisien. Indiquez-moi votre code postal ou vérifiez votre commune sur la carte.`, actions: [A.call(), A.zone()] };
       case 'prix':
         // Règle : aucun prix, fourchette, estimation ou « à partir de », pour quoi que ce soit.
-        return { text: `Pour le prix, on voit ça ensemble : chaque moto est différente, donc nous ne donnons aucun tarif à l'avance, même approximatif. Le prix est fixé après un diagnostic en atelier, sur un devis que vous validez. Aucun travail n'est engagé sans votre accord.\n\nPour la récupération et la restitution, appelez-nous : nous vous donnerons les conditions selon la distance.`, actions: ctas() };
+        return { text: `Pour le prix, on voit ça ensemble : chaque moto est différente, donc nous ne donnons aucun tarif à l'avance, même approximatif. Le prix est fixé après un diagnostic en atelier, sur un devis que vous validez. Aucun travail n'est engagé sans votre accord.\n\nPour la récupération et la restitution, appelez-nous : nous vous donnerons les conditions selon la distance.`, actions: ctas() };
       case 'delai':
-        return { text: `Cela dépend de la panne et des pièces nécessaires : je préfère ne pas vous annoncer de délai au hasard. Appelez-nous au ${PHONE} : nous faisons le point avec vous sur votre moto.`, actions: ctas() };
+        return { text: `Cela dépend de la panne et des pièces nécessaires : je préfère ne pas vous annoncer de délai au hasard. Appelez-nous au ${PHONE} : nous faisons le point avec vous sur votre moto.`, actions: ctas() };
       case 'paiement':
         return { text: `Nous acceptons la carte bancaire (avec ou sans contact), Apple Pay, Google Pay, les espèces et le virement bancaire.`, actions: [A.call(), A.book(prefill)].filter(Boolean) };
       case 'garantie':
         return { text: `Pour toute question sur la garantie d'une intervention, appelez-nous au ${PHONE} : nous vous répondrons directement.`, actions: [A.call(), A.book(prefill)].filter(Boolean) };
       case 'horaires':
-        return { text: `Nous sommes joignables ${HOURS_TXT}. Fermé le dimanche. Les horaires peuvent être modifiés, notamment les jours fériés.${now(o, 'Nous sommes ouverts en ce moment : vous pouvez appeler.', 'Nous sommes fermés en ce moment : envoyez-nous un SMS, nous vous rappelons à la réouverture.')}`, actions: [A.call(), A.book(prefill)].filter(Boolean) };
+        return { text: `Nous sommes joignables ${HOURS_TXT}. Fermé le dimanche. Les horaires peuvent être modifiés, notamment les jours fériés.${now(o, 'Nous sommes ouverts en ce moment : vous pouvez appeler.', 'Nous sommes fermés en ce moment : envoyez-nous un SMS, nous vous rappelons à la réouverture.')}`, actions: [A.call(), A.book(prefill)].filter(Boolean) };
       case 'adresse':
-        return { text: `Notre point de réception est au ${ADDRESS}. C'est un lieu de réception, pas un atelier ouvert au public : merci de nous appeler avant de vous déplacer. Le plus simple : nous venons chercher votre moto.`, actions: [A.call(), A.book(prefill), A.visit()].filter(Boolean) };
+        return { text: `Notre point de réception est au ${ADDRESS}. C'est un lieu de réception, pas un atelier ouvert au public : merci de nous appeler avant de vous déplacer. Le plus simple : nous venons chercher votre moto.`, actions: [A.call(), A.book(prefill), A.visit()].filter(Boolean) };
       case 'sansrdv':
-        return { text: `Notre adresse de Sèvres n'est pas un atelier ouvert au public : appelez-nous avant de vous déplacer. Le plus simple est de demander une récupération : nous venons chercher la moto.`, actions: [A.call(), A.book(prefill)].filter(Boolean) };
+        return { text: `Notre adresse de Sèvres n'est pas un atelier ouvert au public : appelez-nous avant de vous déplacer. Le plus simple est de demander une récupération : nous venons chercher la moto.`, actions: [A.call(), A.book(prefill)].filter(Boolean) };
       case 'rdv':
-        return { text: `Pour une récupération, appelez-nous au ${PHONE} : en une minute on convient ensemble de l'adresse, du jour et de l'heure. Vous pouvez aussi remplir la « Demande de récupération » en ligne ou nous envoyer un SMS avec votre adresse, la marque et le modèle : on vous rappelle.`, actions: [A.call(), A.book(prefill), A.wa()].filter(Boolean) };
+        return { text: `Pour une récupération, appelez-nous au ${PHONE} : en une minute on convient ensemble de l'adresse, du jour et de l'heure. Vous pouvez aussi remplir la « Demande de récupération » en ligne ou nous envoyer un SMS avec votre adresse, la marque et le modèle : on vous rappelle.`, actions: [A.call(), A.book(prefill), A.wa()].filter(Boolean) };
       case 'marques': {
         const named = BRANDS.find(b => text.includes(norm(b)));
         return { text: `${named ? `Oui, nous intervenons sur les ${named}. ` : ''}Nous entretenons et réparons les motos et scooters ${BRANDS.join(', ')} et bien d'autres marques. Pour un modèle particulier, appelez-nous.\n\n${REASONS}`, actions: ctas() };
       }
       case 'entretien':
-        return { text: `Nous faisons l'entretien et la révision selon les préconisations du constructeur : vidange, filtres, kit chaîne, liquides et contrôle de sécurité. Nous venons chercher la moto et nous vous la ramenons. Le prix est fixé après contrôle, sur devis que vous validez.\n\n${REASONS}`, actions: [A.book(prefill, 'Entretien'), A.call()].filter(Boolean) };
+        return { text: `Nous faisons l'entretien et la révision selon les préconisations du constructeur : vidange, filtres, kit chaîne, liquides et contrôle de sécurité. Nous venons chercher la moto et nous vous la ramenons. Le prix est fixé après contrôle, sur devis que vous validez.\n\n${REASONS}`, actions: [A.book(prefill, 'Entretien'), A.call()].filter(Boolean) };
       case 'elec':
         return { text: `Les scooters électriques ne sont pas pris en charge. Nous intervenons sur les motos et scooters thermiques, de toutes marques. Pour un autre véhicule électrique, appelez-nous.`, actions: [A.call()] };
       case 'scooter':
@@ -272,9 +272,9 @@
       case 'contact':
         return { text: `Vous pouvez nous appeler au ${PHONE}, ${HOURS_TXT}, ou nous envoyer un SMS.${MC.waLink ? ' Vous pouvez aussi nous écrire sur WhatsApp.' : ''}`, actions: [A.call(), A.wa(), A.book(prefill)].filter(Boolean) };
       case 'merci':
-        return { text: `Avec plaisir ! À bientôt chez MC2 Roues Paris. Si vous avez besoin de nous, nous sommes joignables au ${PHONE}.`, actions: [A.call(), A.book(prefill)].filter(Boolean) };
+        return { text: `Avec plaisir ! À bientôt chez MC2 Roues Paris. Si vous avez besoin de nous, nous sommes joignables au ${PHONE}.`, actions: [A.call(), A.book(prefill)].filter(Boolean) };
       case 'bonjour':
-        return { text: `Bonjour ! Dites-moi ce qui arrive à votre moto, ou posez-moi une question : horaires, zone d'intervention, récupération, devis…`, actions: [A.call(), A.book(prefill)].filter(Boolean) };
+        return { text: `Bonjour ! Dites-moi ce qui arrive à votre moto, ou posez-moi une question : horaires, zone d'intervention, récupération, devis…`, actions: [A.call(), A.book(prefill)].filter(Boolean) };
       default:
         return { text: `Je ne suis pas sûr de bien comprendre, et je préfère ne pas vous répondre au hasard. Le plus sûr est de nous appeler au ${PHONE} : nous vous répondrons directement. Vous pouvez aussi nous décrire votre besoin par SMS.`, actions: ctas() };
     }
@@ -357,7 +357,7 @@
     if (!greeted) {
       greeted = true;
       const o = openNow();
-      addMsg('bot', `Bonjour, je suis l'assistant automatique de MC2 Roues Paris. Décrivez-moi le problème de votre moto ou posez votre question : je vous oriente vers la meilleure solution.${now(o, 'Nous sommes joignables en ce moment.', 'Nous sommes fermés en ce moment : envoyez-nous un SMS, nous vous rappelons à la réouverture. Blessé ou en danger ? Appelez le 112.')}`, [A.call(), A.book('')].filter(Boolean));
+      addMsg('bot', `Bonjour, je suis l'assistant automatique de MC2 Roues Paris. Décrivez-moi le problème de votre moto ou posez votre question : je vous oriente vers la meilleure solution.${now(o, 'Nous sommes joignables en ce moment.', 'Nous sommes fermés en ce moment : envoyez-nous un SMS, nous vous rappelons à la réouverture. Blessé ou en danger ? Appelez le 112.')}`, [A.call(), A.book('')].filter(Boolean));
     }
     input.focus();
   }

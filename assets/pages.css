@@ -125,6 +125,7 @@ main section p, main section li { color: var(--doux); }
 .table-wrap { overflow-x: auto; }
 .table-wrap table { width: 100%; min-width: 460px; border-collapse: collapse; }
 .table-wrap th, .table-wrap td { padding: 12px 14px 12px 0; border-bottom: 1px solid var(--ligne); text-align: left; vertical-align: top; }
+@media (max-width: 640px) { .table-wrap table { min-width: 0; } .table-wrap th, .table-wrap td { padding: 11px 12px 11px 0; font-size: .94em; overflow-wrap: anywhere; hyphens: auto; } .table-wrap td:last-child, .table-wrap th:last-child { width: 42%; padding-right: 0; } }
 .credit { margin-top: 10px; font-size: .9rem; }
 
 /* Pied de page */

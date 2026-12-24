@@ -88,8 +88,8 @@
     if (!v) return 'Indiquez la plaque d\'immatriculation.';
     const n = normPlate(v);
     if (n) { plaque.value = n; note(plaqueNote, ''); return ''; }
-    if (/^[A-Z0-9][A-Z0-9 .-]{2,11}$/i.test(v)) { plaque.value = v.toUpperCase(); note(plaqueNote, 'Format inhabituel : nous vérifierons.'); return ''; }
-    return 'Plaque : format attendu AA-123-AA (ou 123-ABC-75).';
+    if (/^[A-Z0-9][A-Z0-9 .-]{2,11}$/i.test(v)) { plaque.value = v.toUpperCase(); note(plaqueNote, 'Format inhabituel : nous vérifierons.'); return ''; }
+    return 'Plaque : format attendu AA-123-AA (ou 123-ABC-75).';
   };
   plaque.addEventListener('blur', () => { if (plaque.value.trim()) { const e = checkPlate(); if (e) note(plaqueNote, e, 'out'); } });
 
@@ -102,7 +102,7 @@
     const v = cp.value.trim();
     if (!/^\d{5}$/.test(v)) { note(cpNote, ''); return null; }
     const ok = /^(92|78)/.test(v);
-    note(cpNote, ok ? '✓ Dans notre zone : on vient chercher votre moto.' : 'Hors de notre zone habituelle (92 et 78) : envoyez quand même, on vous dira si c\'est possible.', ok ? 'ok' : 'out');
+    note(cpNote, ok ? '✓ Dans notre zone : on vient chercher votre moto.' : 'Hors de notre zone habituelle (92 et 78) : envoyez quand même, on vous dira si c\'est possible.', ok ? 'ok' : 'out');
     return ok;
   };
   cp.addEventListener('input', () => { cp.value = cp.value.replace(/\D/g, '').slice(0, 5); checkCp(); });
@@ -123,9 +123,9 @@
     navigator.geolocation.getCurrentPosition(p => {
       geo = { lat: +p.coords.latitude.toFixed(6), lng: +p.coords.longitude.toFixed(6), accuracy: Math.round(p.coords.accuracy) };
       err.hidden = true;
-      if (geoOk()) note(geoNote, '✓ Position ajoutée (à ' + geo.accuracy + ' m près) : l\'adresse devient facultative.', 'ok');
-      else note(geoNote, 'Position ajoutée, mais peu précise (à ' + geo.accuracy.toLocaleString('fr-FR') + ' m près) : indiquez aussi l\'adresse.');
-    }, () => { geo = null; note(geoNote, 'Position indisponible : indiquez l\'adresse.', 'out'); }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+      if (geoOk()) note(geoNote, '✓ Position ajoutée (à ' + geo.accuracy + ' m près) : l\'adresse devient facultative.', 'ok');
+      else note(geoNote, 'Position ajoutée, mais peu précise (à ' + geo.accuracy.toLocaleString('fr-FR') + ' m près) : indiquez aussi l\'adresse.');
+    }, () => { geo = null; note(geoNote, 'Position indisponible : indiquez l\'adresse.', 'out'); }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
   });
 
   // ---------- Jour et heure : lundi au samedi, 9h–13h et 14h–23h, créneaux de 30 minutes ----------
@@ -134,7 +134,7 @@
   const hm = m => `${Math.floor(m / 60)}h${pad(m % 60)}`;
   const daysBox = $('#dm-days'), hoursBox = $('#dm-hours'), rdvNote = $('#dm-rdv-note');
   const ferie = d => typeof window.m2Ferie === 'function' && window.m2Ferie(d.getFullYear(), d.getMonth() + 1, d.getDate());
-  const NOTE_FERIE = 'Jour férié : votre demande est à confirmer par téléphone.';
+  const NOTE_FERIE = 'Jour férié : votre demande est à confirmer par téléphone.';
   const rdv = { date: '', heure: '', label: '', ferie: false };
   const FULL = new Set();
   let activeDay = null, daysOf = '';
@@ -188,12 +188,14 @@
   document.addEventListener('visibilitychange', () => {
     if (document.hidden || daysOf === new Date().toDateString()) return;
     buildDays(); refreshFull();
-    if (cur > 0 && !root.hidden) { go(1); note(rdvNote, 'Les jours proposés ont changé : choisissez à nouveau un jour et une heure.', 'out'); }
+    if (cur > 0 && !root.hidden) { go(1); note(rdvNote, 'Les jours proposés ont changé : choisissez à nouveau un jour et une heure.', 'out'); }
   });
 
   // ---------- Vérification de chaque étape ----------
   const normTel = s => String(s || '').replace(/[\s.\-()/]/g, '').replace(/^00/, '+').replace(/^\+330/, '+33');
   const telOk = s => /^(?:0[1-9]\d{8}|\+33[1-9]\d{8}|\+(?!33)[1-9]\d{6,14})$/.test(normTel(s));
+  const telJoli = s => { const n = normTel(s); return /^0[1-9]\d{8}$/.test(n) ? n.match(/\d\d/g).join(' ') : /^\+33[1-9]\d{8}$/.test(n) ? '+33 ' + n[3] + ' ' + n.slice(4).match(/\d\d/g).join(' ') : s; }; // 06 12 34 56 78
+  $('#dm-tel').addEventListener('change', e => { e.target.value = telJoli(e.target.value); });
   const err = $('#dm-err');
   const fail = (msg, el) => { err.textContent = msg; err.hidden = false; if (el && !el.hidden) { if (el.matches('input, select, textarea')) el.setAttribute('aria-invalid', 'true'); el.focus(); } return false; };
   const efface = () => { err.hidden = true; $$('[aria-invalid]').forEach(x => x.removeAttribute('aria-invalid')); };
@@ -206,13 +208,13 @@
       if (modele.value === OTHER_MODEL && autre.value.trim().length < 1) return fail('Précisez le modèle.', autre);
       if (/electri|électri/i.test(autre.value)) return fail(`Les scooters électriques ne sont pas pris en charge. Pour une moto électrique, appelez le ${PHONE}.`, autre);
       if (!$('#dm-besoin').value) return fail('Choisissez votre besoin.', $('#dm-besoin'));
-      for (const id of ['#dm-cyl', '#dm-annee', '#dm-km']) { const el = $(id); if (el.value !== '' && !el.checkValidity()) return fail('Vérifiez ce champ : ' + el.labels[0].textContent.trim() + '.', el); }
+      for (const id of ['#dm-cyl', '#dm-annee', '#dm-km']) { const el = $(id); if (el.value !== '' && !el.checkValidity()) return fail('Vérifiez ce champ : ' + el.labels[0].textContent.trim() + '.', el); }
     }
     if (i === 1) {
       const videe = !$('#dm-adresse').value.trim() && !cp.value.trim() && !villeIn.value.trim();
       if (isDom() && !(geoOk() && videe)) {
         if ($('#dm-adresse').value.trim().length < 3) return fail('Indiquez l\'adresse où se trouve la moto.', $('#dm-adresse'));
-        if (!/^\d{5}$/.test(cp.value.trim())) return fail('Code postal : 5 chiffres (ex. 92310).', cp);
+        if (!/^\d{5}$/.test(cp.value.trim())) return fail('Code postal : 5 chiffres (ex. 92310).', cp);
         if (villeIn.value.trim().length < 2) return fail('Indiquez la ville.', villeIn);
       }
       if (!rdv.date) return fail('Choisissez un jour.', daysBox.querySelector('button'));
@@ -222,7 +224,8 @@
       if ($('#dm-nom').value.trim().length < 2) return fail('Indiquez votre nom.', $('#dm-nom'));
       const tel = $('#dm-tel'); tel.value = tel.value.replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u2069\uFEFF]/g, '').trim();
       if (!telOk(tel.value)) return fail('Numéro de téléphone invalide (ex. 06 12 34 56 78).', tel);
-      if (!/^[^\s@<>()",;:\\]+@[^\s@<>()",;:\\]+\.[a-z]{2,}$/i.test($('#dm-email').value.trim())) return fail('Indiquez une adresse e-mail complète (ex. vous@exemple.fr) : vous y recevez le récapitulatif.', $('#dm-email'));
+      tel.value = telJoli(tel.value);
+      if (!/^[^\s@<>()",;:\\]+@[^\s@<>()",;:\\]+\.[a-z]{2,}$/i.test($('#dm-email').value.trim())) return fail('Indiquez une adresse e-mail complète (ex. vous@exemple.fr) : vous y recevez le récapitulatif.', $('#dm-email'));
       if (!$('#dm-ok').checked) return fail('Cochez la case pour accepter le traitement de votre demande.', $('#dm-ok'));
     }
     return true;
@@ -302,7 +305,7 @@
     e.preventDefault();
     if (cur < N - 1) return $('#dm-next').click();
     if (!valid(cur)) return;
-    if (daysOf !== new Date().toDateString()) { buildDays(); refreshFull(); go(1); return fail('Les jours proposés ont changé : choisissez à nouveau un jour et une heure.'); }
+    if (daysOf !== new Date().toDateString()) { buildDays(); refreshFull(); go(1); return fail('Les jours proposés ont changé : choisissez à nouveau un jour et une heure.'); }
     if (!ep) return viaApp();
     send.disabled = $('#dm-prev').disabled = true; send.textContent = 'Envoi en cours…';
     // Formulaire rempli très vite (saisie automatique) : on attend la durée minimale au lieu d'écarter la demande
@@ -322,8 +325,8 @@
       if (r.status === 409) {
         FULL.add(`${rdv.date} ${rdv.heure}`); rdv.heure = ''; go(1); if (activeDay) activeDay.click(); refreshFull();
         note(rdvNote, 'Ce créneau vient d\'être pris. Choisissez une autre heure.', 'out');
-      } else fail(j.msg || (r.status === 429 ? `Trop de demandes en ce moment : appelez le ${PHONE}.` : `L'envoi n'a pas abouti. Réessayez ou appelez le ${PHONE}.`));
-    } catch (x) { fail(x.name === 'AbortError' ? `La réponse tarde : votre demande est peut-être déjà arrivée. Renvoyez-la sans rien changer, ou appelez le ${PHONE}.` : `Pas de connexion. Réessayez ou appelez le ${PHONE}.`); }
+      } else fail(j.msg || (r.status === 429 ? `Trop de demandes en ce moment : appelez le ${PHONE}.` : `L'envoi n'a pas abouti. Réessayez ou appelez le ${PHONE}.`));
+    } catch (x) { fail(x.name === 'AbortError' ? `La réponse tarde : votre demande est peut-être déjà arrivée. Renvoyez-la sans rien changer, ou appelez le ${PHONE}.` : `Pas de connexion. Réessayez ou appelez le ${PHONE}.`); }
     finally { clearTimeout(timer); send.disabled = $('#dm-prev').disabled = false; send.textContent = 'Envoyer ma demande'; }
   });
   document.getElementById('dm-again').addEventListener('click', () => {
