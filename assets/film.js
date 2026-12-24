@@ -29,7 +29,9 @@
     etat(); document.body.appendChild(f); requestAnimationFrame(() => requestAnimationFrame(() => f.classList.add('la')));
     if (!CALME) lit();
   }
-  // après l'intro (elle se retire d'elle-même) ; tout de suite s'il n'y en a pas
-  const attend = () => { if (document.getElementById('intro')) setTimeout(attend, 250); else setTimeout(ouvre, 700); };
+  // après l'intro (elle se retire d'elle-même) ; tout de suite s'il n'y en a pas.
+  // Téléphone : attend aussi la réponse au bandeau cookies (vrai site), jamais deux fenêtres en même temps sur un petit écran
+  const petit = matchMedia('(max-width: 900px)'), occupe = () => document.getElementById('intro') || (petit.matches && document.getElementById('mc-ck'));
+  const attend = () => { if (occupe()) setTimeout(attend, 250); else setTimeout(() => { if (occupe()) attend(); else ouvre(); }, 700); };
   if (document.readyState === 'complete') attend(); else addEventListener('load', attend, { once: true });
 })();
