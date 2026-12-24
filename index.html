@@ -9,7 +9,7 @@
   <!-- Démo : empêche Google d'indexer cette version. À RETIRER pour la mise en ligne finale sur mc2roues.fr -->
   <meta name="robots" content="noindex, nofollow">
   <!-- Sécurité : seules les sources listées peuvent charger des scripts, styles, images ou être contactées -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self'; media-src 'self'; manifest-src 'self'; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests; script-src 'sha256-c6iUx64DX/wCFAYr+4/XQn7y8yZiqtv+SdOvM0RE7E0=' 'sha256-UbYwvxYsk5NpRJCkf+OLwfFqEh7mCROovhBOiggmV5E=' 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://data.geopf.fr https://*.tile.openstreetmap.org https://tile.openstreetmap.org; connect-src 'self' blob: data: https://data.geopf.fr https://api-adresse.data.gouv.fr https://*.workers.dev; worker-src 'self' blob:">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self'; media-src 'self'; manifest-src 'self'; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests; script-src 'sha256-c6iUx64DX/wCFAYr+4/XQn7y8yZiqtv+SdOvM0RE7E0=' 'sha256-frYwGsrljTREOYijm+QS+MSATiMFPKMFlMEP4LqSg7M=' 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://data.geopf.fr https://*.tile.openstreetmap.org https://tile.openstreetmap.org; connect-src 'self' blob: data: https://data.geopf.fr https://api-adresse.data.gouv.fr https://*.workers.dev; worker-src 'self' blob:">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <script>/* Anti-clickjacking (GitHub Pages ne permet pas l'en-tête frame-ancestors) */ if (window.top !== window.self) { document.documentElement.style.display = 'none'; try { window.top.location = window.location.href; } catch (e) {} }</script>
   <link rel="canonical" href="https://mc2roues.fr/">
@@ -274,6 +274,9 @@
     /* étape sans vidéo : photo pleine lumière, zoom lent, et la barre de l'onglet avance toute seule */
     .media.photo img, .step.in .media.photo img { opacity: 1; filter: none; transform: none; }
     .step.in .media.photo img { animation: m2-zoom 9s ease-out both; }
+    /* étape avec vidéo : la première image reste dessous, la vidéo démarre exactement dessus */
+    .step.in .media.clip img { animation: none; }
+    .media.clip video, .step.in .media.clip video { transform: none; filter: none; transition: opacity .25s; }
     @keyframes m2-zoom { from { transform: scale(1.1); } to { transform: scale(1); } }
     .step-tab.auto[aria-selected="true"] i { animation: m2-avance 7s linear forwards; }
     .step-tabs.stop .step-tab i { animation-play-state: paused !important; }
@@ -765,13 +768,13 @@
         <p class="lead">Vous ne vous déplacez pas : on s'occupe de tout, en cinq étapes.</p>
       </div>
       <div class="steps">
-        <article class="step"><div class="media photo"><img src="assets/photos/etape-1.jpg" alt="" width="768" height="960" loading="lazy" decoding="async"><div class="bar"><i></i></div></div>
+        <article class="step"><div class="media photo clip"><img src="assets/videos/etape-1-kling.jpg" alt="" width="768" height="960" loading="lazy" decoding="async"><video muted playsinline preload="none" width="768" height="960" data-src="assets/videos/etape-1-kling.mp4" aria-hidden="true"></video><div class="bar"><i></i></div></div>
           <div><div class="num">I</div><h3>Vous nous appelez</h3><p>Un appel, un SMS ou un message WhatsApp : vous nous décrivez la panne ou l'entretien à faire, et on convient d'un moment.</p><a class="go" href="tel:+33767338897">Appeler maintenant →</a></div></article>
         <article class="step"><div class="media photo"><img src="assets/photos/etape-2.jpg" alt="" width="768" height="960" loading="lazy" decoding="async"><div class="bar"><i></i></div></div>
           <div><div class="num">II</div><h3>On vient la chercher</h3><p>Notre camion équipé d'un hayon récupère votre moto à l'adresse convenue, même si elle ne roule plus.</p></div></article>
         <article class="step"><div class="media photo"><img src="assets/photos/etape-3.jpg" alt="" width="768" height="960" loading="lazy" decoding="async"><div class="bar"><i></i></div></div>
           <div><div class="num">III</div><h3>Le diagnostic</h3><p>On trouve l'origine de la panne et on vous propose un devis. Aucun travail n'est engagé sans votre accord.</p></div></article>
-        <article class="step"><div class="media photo"><img src="assets/photos/etape-4.jpg" alt="" width="768" height="960" loading="lazy" decoding="async"><div class="bar"><i></i></div></div>
+        <article class="step"><div class="media photo clip"><img src="assets/videos/etape-4-kling.jpg" alt="" width="768" height="960" loading="lazy" decoding="async"><video muted playsinline preload="none" width="768" height="960" data-src="assets/videos/etape-4-kling.mp4" aria-hidden="true"></video><div class="bar"><i></i></div></div>
           <div><div class="num">IV</div><h3>La réparation en atelier</h3><p>Entretien, mécanique, freins, pneus : motos et scooters de toutes marques.</p></div></article>
         <article class="step"><div class="media photo"><img src="assets/photos/etape-5.jpg" alt="" width="768" height="960" loading="lazy" decoding="async"><div class="bar"><i></i></div></div>
           <div><div class="num">V</div><h3>On vous la ramène</h3><p>Votre moto réparée vous est restituée à l'adresse convenue avec vous.</p><a class="go" href="tel:+33767338897">On s'en occupe ? Appelez →</a></div></article>
@@ -1099,7 +1102,7 @@
       if (!v) { if (REDUCE) return; tabs[i].classList.add('auto'); tabs[i].querySelector('i').addEventListener('animationend', () => { if (i === cur) go((i + 1) % steps.length); }); return; }
       if (REDUCE) { v.remove(); return; }
       v.addEventListener('timeupdate', () => { if (v.duration && i === cur) tabs[i].querySelector('i').style.width = (v.currentTime / v.duration * 100) + '%'; });
-      v.addEventListener('ended', () => { if (i === cur && visible) go((i + 1) % steps.length); });
+      v.addEventListener('ended', () => setTimeout(() => { if (i === cur && visible && v.ended) go((i + 1) % steps.length); }, 1300));
     });
     go(0);
     if (!('IntersectionObserver' in window)) { visible = true; load(); play(); return; }
