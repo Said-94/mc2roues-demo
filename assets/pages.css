@@ -64,7 +64,7 @@ h3 { font-size: 1.16rem; line-height: 1.35; }
 .carte .t24 { font-size: 24px; }
 .carte .t21 { font-size: 21px; }
 .carte .plaque { fill: var(--or); stroke: #ffe2a4; stroke-width: 2; }
-.carte .rep { fill: #fff; paint-order: stroke; stroke: #2d0b19; stroke-width: 4px; stroke-linejoin: round; }
+.carte .rep { fill: #fff; stroke: #2d0b19; stroke-width: 4px; stroke-linejoin: round; }
 .carte .fort { font-weight: 700; font-size: 20px; }
 .carte .point { fill: #fff; stroke: #220712; stroke-width: 2; }
 .carte .halo { fill: none; stroke: #fff; stroke-width: 2; opacity: .6; }
@@ -116,8 +116,8 @@ main section p, main section li { color: var(--doux); }
 .legal h3 { margin: 26px 0 8px; }
 .legal p, .legal li, .legal dd, .legal td { color: var(--doux); }
 .legal p + p, .legal ul + p, .legal p + ul, .legal .table-wrap + p { margin-top: 12px; }
-.legal ul { padding-left: 22px; }
-.legal li + li { margin-top: 6px; }
+.legal ul:not(.links) { padding-left: 22px; }
+.legal ul:not(.links) li + li { margin-top: 6px; }
 .legal li::marker { color: var(--or); }
 .legal dl { display: grid; grid-template-columns: minmax(150px, 230px) minmax(0, 1fr); gap: 10px 24px; padding: 22px 24px; border: 1px solid var(--ligne); border-radius: 18px; background: var(--carte); }
 .legal dt { font-weight: 700; }

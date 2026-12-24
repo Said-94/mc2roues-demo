@@ -36,12 +36,16 @@ function mc2FondAnime(canvas, dossier, v) {
 
   function tuiles(im, x, y, h) { const w = im.width * h / im.height; const p = Math.floor(w); for (let a = -mod(x, p); a < W; a += p) g.drawImage(im, a, y, p + 1.5, h); }
 
-  let cout = 0, saute = false; // temps de dessin moyen (ms)
+  let cout = 0; // temps de dessin moyen (ms)
+  // entre deux images, le téléphone dort vraiment (minuterie), au lieu d'être réveillé à chaque rafraîchissement de l'écran
+  function suite(ms) { if (ms > 12) setTimeout(() => requestAnimationFrame(boucle), ms - 8); else requestAnimationFrame(boucle); }
   function boucle(now) {
     if (!actif || pause) { tourne = false; return; }
-    // appareil lent, ou bas de page (fond presque caché) : une image sur deux, pour la batterie
-    if ((cout > 8 || scrollY > H) && (saute = !saute)) { requestAnimationFrame(boucle); return; }
-    const dt = Math.min(.05, (now - last) / 1000), a = performance.now(); last = now; dessine(dt); cout += (performance.now() - a - cout) * .05; requestAnimationFrame(boucle);
+    // Batterie : 30 images par seconde sur téléphone, 60 sur ordinateur (même sur un écran 120 ou 240 Hz) ;
+    // deux fois moins sur un appareil lent ou plus bas dans la page, où le fond est presque caché
+    const tel = W < 700, pas = (tel ? 1000 / 30 : 1000 / 60) * (cout > (tel ? 14 : 8) || scrollY > H ? 2 : 1);
+    if (now - last < pas - 2) { suite(pas - (now - last)); return; }
+    const dt = Math.min(.1, (now - last) / 1000), a = performance.now(); last = now; dessine(dt); const c = performance.now() - a; cout += (c - cout) * .05; suite(pas - c);
   }
   function dessine(dt) {
     const mobile = W < 700, sol = H * .8, cw = mobile ? Math.min(W * 1.06, H * .62) : Math.min(W * .45, H * .82), e = cw / 1672;

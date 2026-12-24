@@ -107,10 +107,11 @@
   };
   cp.addEventListener('input', () => { cp.value = cp.value.replace(/\D/g, '').slice(0, 5); checkCp(); });
   // La carte « Zone » vient de confirmer une ville : on la reprend
+  let repris = ['', '']; // ville et code postal posés par la carte : remplacés si on change de ville, jamais ce que le client a tapé
   document.addEventListener('m2:zone', e => {
-    const v = String((e.detail && e.detail.ville) || ''), c = (v.match(/\b\d{5}\b/) || [''])[0];
-    if (v && !villeIn.value) villeIn.value = v.replace(/\b\d{5}\b/, '').trim();
-    if (c && !cp.value) { cp.value = c; checkCp(); }
+    const v = String((e.detail && e.detail.ville) || ''), c = (v.match(/\b\d{5}\b/) || [''])[0], n = v.replace(/\b\d{5}\b/, '').trim();
+    if (!v || (villeIn.value && villeIn.value !== repris[0]) || (cp.value && cp.value !== repris[1])) return;
+    villeIn.value = n; cp.value = c; repris = [n, c]; checkCp();
   });
   // « Me localiser » : la position GPS part avec la demande (lien carte dans l'e-mail), rien d'autre n'est envoyé
   // Position précise (200 m au plus) : l'adresse devient facultative, utile pour une panne au bord de la route

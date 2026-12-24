@@ -8,7 +8,7 @@
   <!-- Démo : empêche Google d'indexer cette version. À RETIRER pour la mise en ligne finale sur mc2roues.fr -->
   <meta name="robots" content="noindex, nofollow">
   <!-- Sécurité : seules les sources listées peuvent charger des scripts, styles, images ou être contactées -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self'; media-src 'self'; manifest-src 'self'; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests; script-src 'sha256-c6iUx64DX/wCFAYr+4/XQn7y8yZiqtv+SdOvM0RE7E0=' 'sha256-t05A67/1TLCVSRhEPGIdxMKoP0bg5TQhNB5DX4SEYSo=' 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self'; media-src 'self'; manifest-src 'self'; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests; script-src 'sha256-c6iUx64DX/wCFAYr+4/XQn7y8yZiqtv+SdOvM0RE7E0=' 'sha256-8qPJvVOvnz/05vQhSD1q67u8BwDD0+P3Pm3S1p65S2Q=' 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <script>/* Anti-clickjacking (GitHub Pages ne permet pas l'en-tête frame-ancestors) */ if (window.top !== window.self) { document.documentElement.style.display = 'none'; try { window.top.location = window.location.href; } catch (e) {} }</script>
   <link rel="canonical" href="https://mc2roues.fr/">
@@ -221,8 +221,8 @@
     .logo { display: flex; align-items: center; gap: 10px; text-decoration: none; font: 900 21px 'Playfair Display', Georgia, serif; color: var(--cream); white-space: nowrap; }
     .logo-img { width: 46px; height: 46px; padding: 2px; border-radius: 50%; background: #fff6e6; box-shadow: 0 0 0 2px var(--gold); }
     .logo .r { color: var(--gold2); font-style: italic; }
-    .morse { width: 7px; height: 7px; border-radius: 50%; background: rgba(204,156,64,.3); display: inline-block; margin-left: 2px; transition: background .05s, box-shadow .05s; }
-    .morse.on { background: var(--gold2); box-shadow: 0 0 10px var(--gold2); }
+    .morse { width: 7px; height: 7px; border-radius: 50%; background: var(--gold2); box-shadow: 0 0 10px var(--gold2); opacity: .3; display: inline-block; margin-left: 2px; transition: opacity .05s; }
+    .morse.on { opacity: 1; }
     #menu { list-style: none; display: flex; gap: 22px; margin-left: auto; }
     #menu a { text-decoration: none; color: var(--muted); font-weight: 600; font-size: 15px; }
     #menu a:hover { color: var(--gold2); }
@@ -299,7 +299,6 @@
     .steps.tabs > .step.cur { opacity: 1; visibility: visible; }
     .steps.tabs .step:nth-child(even) .media { order: 0; }
     .steps.tabs .media { height: min(56vh, 560px); aspect-ratio: 4 / 5; }
-    .ia-note { margin-top: 26px; text-align: center; font-size: 13px; color: var(--muted); }
     .steps-sec.has-tabs { padding-top: 64px; }
     .steps-sec.has-tabs .head { margin-bottom: 8px; }
     .steps.tabs .media .bar { display: none; }
@@ -320,32 +319,50 @@
     /* ---------- zone ---------- */
     .mapbox { position: relative; margin-top: 34px; border-radius: 28px; overflow: hidden; background: radial-gradient(90% 80% at 50% 40%, #3a1230, #1a0714); border: 1px solid var(--line); aspect-ratio: 16/9; min-height: 420px; }
     .mapbox > svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-    .mapbox .dep { fill: #5e1d47; stroke: #e8c477; stroke-width: 1.4; vector-effect: non-scaling-stroke; }
-    .mapbox .other { fill: #2a0d22; stroke: #55304a; stroke-width: .8; vector-effect: non-scaling-stroke; }
-    .mapbox .com { fill: none; stroke: rgba(204,156,64,.28); stroke-width: .5; vector-effect: non-scaling-stroke; }
-    .mapbox .hit { fill: #cc9c40; stroke: #fff3d0; stroke-width: 1.6; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 8px rgba(232,196,119,.9)); }
+    .mapbox .dep { fill: #5e1d47; stroke: #e8c477; stroke-width: 1.4; }
+    .mapbox .other { fill: #2a0d22; stroke: #55304a; stroke-width: .8; }
+    .mapbox:focus { outline: 0; }
+    .mapbox .com { fill: rgba(232,196,119,0); stroke: rgba(204,156,64,.28); stroke-width: .5; cursor: pointer; transition: fill .2s; }
+    .mapbox.pres .com { stroke: rgba(232,196,119,.42); stroke-width: 1; }
+    .mapbox .hors { fill: none; stroke: rgba(247,236,229,.16); stroke-width: 1; }
+    .mapbox .lueur { fill: none; stroke: #e8c477; stroke-width: 12; stroke-opacity: .28; stroke-linejoin: round; }
+    .mapbox .hit { fill: #cc9c40; stroke: #fff3d0; stroke-width: 1.8; stroke-linejoin: round; }
     .mapbox .hit.out { fill: #7a3a52; }
-    .mapbox .lbl { font: 900 22px 'Playfair Display', Georgia, serif; fill: rgba(247,236,229,.4); }
-    .mapbox .pin { fill: #ffe2a0; }
-    .mapbox .pulse { fill: none; stroke: #ffe2a0; stroke-width: 2; vector-effect: non-scaling-stroke; animation: pulse 2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+    .mapbox .lbl { font-family: 'Playfair Display', Georgia, serif; font-weight: 900; fill: rgba(247,236,229,.4); pointer-events: none; transition: opacity .3s; }
+    .mapbox .noms { font-family: 'Outfit', system-ui, sans-serif; font-weight: 600; fill: rgba(247,236,229,.86); pointer-events: none; opacity: 0; transition: opacity .3s; }
+    .mapbox.pres .noms { opacity: 1; transition: opacity .6s .35s; }
+    .mapbox.pres .lbl { opacity: 0; }
+    .mapbox .noms .loin { fill: rgba(247,236,229,.5); }
+    .mapbox .noms .moi { font-family: 'Playfair Display', Georgia, serif; font-weight: 900; fill: #2a0a17; stroke: #cc9c40; stroke-width: .22em; stroke-linejoin: round; }
+    .mapbox .noms .moi.out { fill: #fff; stroke: #7a3a52; }
+    .mapbox .pin { fill: #fff3d0; stroke: #2a0a17; stroke-width: 2; }
+    .mapbox .pulse { fill: none; stroke: #ffe2a0; stroke-width: 2; animation: pulse 2s ease-out 6; transform-box: fill-box; transform-origin: center; }
     @keyframes pulse { 0% { transform: scale(.6); opacity: 1; } 100% { transform: scale(3); opacity: 0; } }
-    .mapui { position: absolute; left: 20px; top: 20px; right: 20px; display: flex; flex-direction: column; gap: 12px; max-width: 480px; z-index: 2; }
+    .mapui { position: absolute; left: 20px; top: 20px; right: 20px; display: flex; flex-direction: column; gap: 12px; max-width: 420px; z-index: 2; }
     .zform { display: flex; gap: 6px; background: rgba(22,6,15,.8); border: 1px solid rgba(204,156,64,.55); border-radius: 999px; padding: 5px; backdrop-filter: blur(8px); }
     .zform input { flex: 1; min-width: 0; background: transparent; border: 0; outline: 0; color: var(--cream); font: 600 16px 'Outfit', system-ui, sans-serif; padding: 9px 14px; }
     .zform:focus-within { border-color: var(--gold2); box-shadow: 0 0 0 3px rgba(232,196,119,.35); }
     .zform input::placeholder { color: rgba(247,236,229,.6); }
     .zform .btn { padding: 11px 18px; font-size: 15px; }
-    .zres { display: none; align-items: center; gap: 14px; flex-wrap: wrap; background: rgba(22,6,15,.88); border: 1px solid rgba(204,156,64,.5); border-radius: 20px; padding: 14px 16px; backdrop-filter: blur(8px); }
+    .zres { display: none; align-items: center; gap: 12px 10px; flex-wrap: wrap; background: rgba(22,6,15,.88); border: 1px solid rgba(204,156,64,.5); border-radius: 20px; padding: 14px 16px; backdrop-filter: blur(8px); }
     .zres.show { display: flex; }
-    .zres .ok { flex: 1; min-width: 180px; font-size: 16px; }
+    .zres .ok { flex: 1 1 100%; font-size: 16px; }
     .zres .ok b { display: block; font: 800 17px 'Outfit', system-ui, sans-serif; color: var(--ok); }
     .zres.out .ok b { color: var(--warn); }
-    .zres .btn { padding: 12px 18px; font-size: 15px; }
+    .zone-page { display: block; width: fit-content; margin-top: 6px; padding: 4px 0; font-size: 15px; font-weight: 600; color: var(--gold2); }
+    .zone-choix { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .zone-choix button, .zone-tout { font: 600 15px 'Outfit', system-ui, sans-serif; color: var(--cream); background: rgba(22,6,15,.85); border: 1px solid rgba(204,156,64,.55); border-radius: 999px; padding: 9px 14px; min-height: 44px; cursor: pointer; }
+    .zone-choix button:hover, .zone-tout:hover { color: var(--gold2); border-color: var(--gold2); }
+    .zone-tout { position: absolute; left: 18px; bottom: 14px; z-index: 2; }
+    .zone-tout[hidden] { display: none; }
+    .zres .btn { flex: 1 1 auto; justify-content: center; padding: 12px 14px; font-size: 15px; }
     .legend { position: absolute; right: 18px; bottom: 16px; font: 600 13px 'Outfit', system-ui, sans-serif; color: var(--muted); text-align: right; z-index: 2; }
     .warn { margin-top: 18px; display: flex; gap: 10px; align-items: flex-start; font-size: 16px; color: #ffd9b8; background: rgba(122,58,82,.35); border: 1px solid rgba(255,179,138,.4); border-radius: 14px; padding: 12px 16px; max-width: 640px; }
     .cities { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; list-style: none; }
     .cities a { display: inline-block; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line); text-decoration: none; font-size: 15px; font-weight: 600; color: var(--muted); background: rgba(22,6,15,.4); }
     .cities a:hover { color: var(--gold2); border-color: var(--gold); }
+    .cities a[aria-current] { background: var(--gold); border-color: var(--gold2); color: var(--ink); }
+    @media (hover: hover) { .mapbox .com:hover { fill: rgba(232,196,119,.18); } }
 
     /* ---------- services ---------- */
     .svc { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 16px; margin-top: 34px; }
@@ -385,7 +402,8 @@
     .marquee { margin-top: 30px; overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
     .avis-list { display: flex; gap: 16px; list-style: none; width: max-content; animation: defile 60s linear infinite; }
     .marquee:hover .avis-list { animation-play-state: paused; }
-    .m2-pause .avis-list, .m2-pause .medal::after, .m2-pause .mapbox .pulse, .m2-pause .step-tab i { animation-play-state: paused !important; }
+    .m2-pause .avis-list, .m2-pause .medal::after, .m2-pause .mapbox .pulse, .m2-pause .step-tab i, .dort .avis-list, .medal.dort::after { animation-play-state: paused !important; }
+    .mapbox.dort .pulse { animation: none; } /* 6 ondes à chaque arrivée sur la carte, puis repos */
     @keyframes defile { to { transform: translateX(-50%); } }
     .avis-card { width: 340px; flex: none; padding: 22px; border-radius: 20px; background: rgba(34,9,26,.75); border: 1px solid var(--line); }
     .avis-card blockquote { margin: 10px 0; font-size: 16px; color: var(--cream); }
@@ -499,6 +517,7 @@
       .mapui { position: relative; left: auto; top: auto; right: auto; padding: 16px 16px 0; max-width: none; }
       .mapbox > svg { position: relative; height: auto; aspect-ratio: 1/1; }
       .legend { position: static; padding: 0 16px 14px; }
+      .zone-tout { left: 12px; top: 12px; bottom: auto; }
       .foot-links { grid-template-columns: 1fr; }
       .faq-side { position: static; }
       .card { padding: 24px; }
@@ -705,13 +724,14 @@
     <div class="wrap">
       <span class="kicker">Zone d'intervention</span>
       <h2 id="depannage-title">Hauts-de-Seine <em>et Yvelines.</em></h2>
-      <p class="lead">Tapez votre ville : la carte vous dit tout de suite si on peut venir.</p>
+      <p class="lead">Tapez votre ville, choisissez-la dans la liste ou touchez la carte : on vous dit tout de suite si on peut venir.</p>
       <div class="mapbox" id="map">
-        <svg id="mapsvg" viewBox="0 0 1000 562" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Carte de la zone d'intervention : Hauts-de-Seine et Yvelines"></svg>
+        <svg id="mapsvg" viewBox="0 0 1000 562" preserveAspectRatio="xMidYMid meet" data-dep="assets/departements-idf.json" data-com="assets/communes-idf.json" role="img" aria-label="Carte de la zone d'intervention : Hauts-de-Seine et Yvelines"></svg>
         <div class="mapui">
           <form class="zform" id="zone-form" autocomplete="off"><label class="sr-only" for="zone-q">Votre ville</label><input id="zone-q" placeholder="Votre ville (ex. Rueil-Malmaison)" list="zone-list" maxlength="80"><datalist id="zone-list"></datalist><button class="btn btn-gold" type="submit">Vérifier</button></form>
           <div class="zres" id="zone-res" aria-live="polite"><div class="ok" id="zone-ok"></div><a class="btn btn-gold" href="tel:+33767338897"><svg aria-hidden="true"><use href="#i-phone"/></svg>Appeler</a><a class="btn btn-ghost" id="zone-demande" href="#prise-en-charge" hidden>Demander une prise en charge</a></div>
         </div>
+        <button class="zone-tout" id="zone-tout" type="button" hidden>Voir toute la zone</button>
         <div class="legend">● Point de réception : Sèvres</div>
       </div>
       <p class="warn" role="note"><span aria-hidden="true">⚠</span><span>Les scooters électriques ne sont pas pris en charge.</span></p>
@@ -781,18 +801,17 @@
         <p class="lead">Vous ne vous déplacez pas : on s'occupe de tout, en cinq étapes.</p>
       </div>
       <div class="steps">
-        <article class="step"><div class="media photo clip"><img src="assets/videos/etape-1-kling.jpg" alt="Un motard appelle depuis la rue, à côté de sa moto" width="768" height="960" loading="lazy" decoding="async"><video muted playsinline preload="none" disablepictureinpicture disableremoteplayback width="768" height="960" data-src="assets/videos/etape-1-kling.mp4" aria-hidden="true"></video><div class="bar"><i></i></div></div>
+        <article class="step"><div class="media photo clip"><img src="assets/videos/etape-1-kling.jpg" alt="Un motard appelle depuis la rue, à côté de sa moto" width="768" height="960" loading="lazy" decoding="async"><video muted playsinline preload="none" width="768" height="960" data-src="assets/videos/etape-1-kling.mp4" aria-hidden="true"></video><div class="bar"><i></i></div></div>
           <div><div class="num">I</div><h3>Vous nous appelez</h3><p>Un appel, un SMS ou un message WhatsApp : vous nous décrivez la panne ou l'entretien à faire, et on convient d'un moment.</p><a class="go" href="tel:+33767338897">Appeler maintenant →</a></div></article>
-        <article class="step"><div class="media photo clip"><img src="assets/videos/etape-2-kling.jpg" alt="La moto est chargée dans le camion par le hayon" width="768" height="960" loading="lazy" decoding="async"><video muted playsinline preload="none" disablepictureinpicture disableremoteplayback width="768" height="960" data-src="assets/videos/etape-2-kling.mp4" aria-hidden="true"></video><div class="bar"><i></i></div></div>
+        <article class="step"><div class="media photo clip"><img src="assets/videos/etape-2-kling.jpg" alt="La moto est chargée dans le camion par le hayon" width="768" height="960" loading="lazy" decoding="async"><video muted playsinline preload="none" width="768" height="960" data-src="assets/videos/etape-2-kling.mp4" aria-hidden="true"></video><div class="bar"><i></i></div></div>
           <div><div class="num">II</div><h3>On vient la chercher</h3><p>Notre camion équipé d'un hayon récupère votre moto à l'adresse convenue, même si elle ne roule plus.</p></div></article>
-        <article class="step"><div class="media photo clip"><img src="assets/videos/etape-3-kling.jpg" alt="La moto à l'atelier pendant le diagnostic" width="768" height="960" loading="lazy" decoding="async"><video muted playsinline preload="none" disablepictureinpicture disableremoteplayback width="768" height="960" data-src="assets/videos/etape-3-kling.mp4" aria-hidden="true"></video><div class="bar"><i></i></div></div>
+        <article class="step"><div class="media photo clip"><img src="assets/videos/etape-3-kling.jpg" alt="La moto à l'atelier pendant le diagnostic" width="768" height="960" loading="lazy" decoding="async"><video muted playsinline preload="none" width="768" height="960" data-src="assets/videos/etape-3-kling.mp4" aria-hidden="true"></video><div class="bar"><i></i></div></div>
           <div><div class="num">III</div><h3>Le diagnostic</h3><p>On trouve l'origine de la panne et on vous propose un devis. Aucun travail n'est engagé sans votre accord.</p></div></article>
-        <article class="step"><div class="media photo clip"><img src="assets/videos/etape-4-kling.jpg" alt="Serrage du frein avant à l'atelier" width="768" height="960" loading="lazy" decoding="async"><video muted playsinline preload="none" disablepictureinpicture disableremoteplayback width="768" height="960" data-src="assets/videos/etape-4-kling.mp4" aria-hidden="true"></video><div class="bar"><i></i></div></div>
+        <article class="step"><div class="media photo clip"><img src="assets/videos/etape-4-kling.jpg" alt="Serrage du frein avant à l'atelier" width="768" height="960" loading="lazy" decoding="async"><video muted playsinline preload="none" width="768" height="960" data-src="assets/videos/etape-4-kling.mp4" aria-hidden="true"></video><div class="bar"><i></i></div></div>
           <div><div class="num">IV</div><h3>La réparation en atelier</h3><p>Entretien, mécanique, freins, pneus : motos et scooters de toutes marques.</p></div></article>
-        <article class="step"><div class="media photo clip"><img src="assets/videos/etape-5-kling.jpg" alt="La moto réparée est rendue à son propriétaire" width="768" height="960" loading="lazy" decoding="async"><video muted playsinline preload="none" disablepictureinpicture disableremoteplayback width="768" height="960" data-src="assets/videos/etape-5-kling.mp4" aria-hidden="true"></video><div class="bar"><i></i></div></div>
+        <article class="step"><div class="media photo clip"><img src="assets/videos/etape-5-kling.jpg" alt="La moto réparée est rendue à son propriétaire" width="768" height="960" loading="lazy" decoding="async"><video muted playsinline preload="none" width="768" height="960" data-src="assets/videos/etape-5-kling.mp4" aria-hidden="true"></video><div class="bar"><i></i></div></div>
           <div><div class="num">V</div><h3>On vous la ramène</h3><p>Votre moto réparée vous est restituée à l'adresse convenue avec vous.</p><a class="go" href="tel:+33767338897">On s'en occupe ? Appelez →</a></div></article>
       </div>
-      <p class="ia-note">Vidéos et images d'illustration créées avec l'IA.</p>
     </div>
   </section>
 
@@ -1050,6 +1069,8 @@
     const header = $('#top');
     const solid = () => header.classList.toggle('solid', scrollY > 40);
     addEventListener('scroll', solid, { passive: true }); solid();
+    // Décorations hors de l'écran : endormies (batterie des téléphones)
+    if ('IntersectionObserver' in window) { const veille = new IntersectionObserver(es => es.forEach(e => e.target.classList.toggle('dort', !e.isIntersecting)), { rootMargin: '120px 0px' }); document.querySelectorAll('.medal, #map, #avis-marquee').forEach(e => veille.observe(e)); }
     const dot = document.getElementById('morse'); if (dot && !REDUCE) setTimeout(() => m2Morse(dot, 160, true), 6000);
     const menu = $('#menu'), burger = $('#burger');
     burger.addEventListener('click', () => burger.setAttribute('aria-expanded', menu.classList.toggle('open')));
@@ -1118,6 +1139,7 @@
       steps.forEach((st, j) => { const on = j === i; st.classList.toggle('cur', on); st.classList.toggle('in', on); tabs[j].setAttribute('aria-selected', on ? 'true' : 'false'); tabs[j].tabIndex = on ? 0 : -1; tabs[j].querySelector('i').style.width = '0'; const v = vid(j); if (v && !on) v.pause(); });
       cur = i; if (user && innerWidth <= 900) tabs[i].scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' }); play(user);
     }
+    steps.forEach((st, i) => { const w = vid(i); if (w) { w.disablePictureInPicture = true; w.disableRemotePlayback = true; } });
     steps.forEach((st, i) => {
       const v = vid(i);
       if (!v) { if (REDUCE) return; tabs[i].classList.add('auto'); tabs[i].querySelector('i').addEventListener('animationend', () => { if (i === cur) go((i + 1) % steps.length); }); return; }
@@ -1130,69 +1152,6 @@
     if (!('IntersectionObserver' in window)) { visible = true; load(); play(); return; }
     new IntersectionObserver(es => { if (es[0].isIntersecting) load(); }, { rootMargin: '600px 0px' }).observe(box);
     bar.classList.add('stop'); new IntersectionObserver(es => { visible = es[0].isIntersecting; bar.classList.toggle('stop', !visible); if (visible) play(); else { const v = vid(cur); if (v) v.pause(); } }, { threshold: 0.35 }).observe(box);
-  });
-
-  // ---------- Zone d'intervention : carte 92 / 78 (contours chargés à l'approche) et vérification par ville ----------
-  document.addEventListener('DOMContentLoaded', () => {
-    const svg = document.getElementById('mapsvg'); if (!svg) return;
-    const NS = 'http://www.w3.org/2000/svg', COS = Math.cos(48.83 * Math.PI / 180);
-    let box = null, COMS = [], hit = null, loading = null;
-    const P = ([lon, lat]) => [(lon * COS - box.x0) * box.k + box.ox, (box.y1 - lat) * box.k + box.oy];
-    const rings = g => g.type === 'Polygon' ? [g.coordinates[0]] : g.coordinates.map(p => p[0]);
-    const path = rs => rs.map(r => 'M' + r.map(c => P(c).map(v => v.toFixed(1)).join(',')).join('L') + 'Z').join('');
-    const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
-    const nrm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[-'’]/g, ' ').replace(/\bst\b/g, 'saint').replace(/\bste\b/g, 'sainte').replace(/\s+/g, ' ').trim().replace(/^(les|le|la|l) /, '');
-    const draw = () => loading || (loading = Promise.all([fetch('assets/departements-idf.json').then(r => r.json()), fetch('assets/communes-idf.json').then(r => r.json())]).then(([dep, com]) => {
-      let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9;
-      dep.features.filter(f => ['92', '78'].includes(f.properties.code)).forEach(f => rings(f.geometry).forEach(r => r.forEach(([lon, lat]) => { const x = lon * COS; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, lat); y1 = Math.max(y1, lat); })));
-      // ordinateur : carte à droite du formulaire ; téléphone : carte carrée sous le formulaire
-      const mob = matchMedia('(max-width: 900px)').matches;
-      const R = mob ? { x: 0, y: 0, w: 1000, h: 1000 } : { x: 440, y: 12, w: 540, h: 538 };
-      if (mob) svg.setAttribute('viewBox', '0 0 1000 1000');
-      const pad = 0.04, k = Math.min(R.w / ((x1 - x0) * (1 + pad * 2)), R.h / ((y1 - y0) * (1 + pad * 2)));
-      box = { x0, y1, k, ox: R.x + (R.w - (x1 - x0) * k) / 2, oy: R.y + (R.h - (y1 - y0) * k) / 2 };
-      dep.features.forEach(f => svg.appendChild(el('path', { d: path(rings(f.geometry)), class: ['92', '78'].includes(f.properties.code) ? 'dep' : 'other' })));
-      const cg = el('g', {}); svg.appendChild(cg);
-      const dl = document.getElementById('zone-list');
-      com.features.forEach(f => { const c = f.properties, ours = /^(92|78)/.test(c.code); COMS.push({ nom: c.nom, code: c.code, n: [c.nom].concat(c.aussi || []).map(nrm), g: f.geometry });
-        if (ours) { cg.appendChild(el('path', { d: path(rings(f.geometry)), class: 'com' })); if (dl) { const o = document.createElement('option'); o.value = c.nom; dl.appendChild(o); } } });
-      [['92', 2.235, 48.86], ['78', 1.86, 48.8]].forEach(([t, lon, lat]) => { const [x, y] = P([lon, lat]); const tx = el('text', { x, y, class: 'lbl', 'text-anchor': 'middle' }); tx.textContent = t; svg.appendChild(tx); });
-      const [sx, sy] = P([2.205963, 48.825741]);
-      svg.appendChild(el('circle', { cx: sx, cy: sy, r: 6, class: 'pulse' })); svg.appendChild(el('circle', { cx: sx, cy: sy, r: 5, class: 'pin' }));
-      hit = el('path', { class: 'hit', d: '' }); svg.appendChild(hit);
-    }).catch(() => { loading = null; }));
-    if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { draw(); io.disconnect(); } }, { rootMargin: '700px 0px' }); io.observe(svg); } else draw();
-    const q = document.getElementById('zone-q'); if (q) q.addEventListener('focus', draw, { once: true });
-    $('#zone-form').addEventListener('submit', async e => {
-      e.preventDefault();
-      const raw = (q && q.value || '').trim(); if (!raw) return;
-      await draw();
-      const res = $('#zone-res'), ok = $('#zone-ok'); res.classList.add('show');
-      const set = (b, t) => { ok.replaceChildren(); const x = document.createElement('b'); x.textContent = b; ok.append(x, t); };
-      if (!COMS.length) { res.classList.add('out'); set('Carte indisponible', 'Appelez-nous, on vous répond tout de suite.'); return; }
-      const zd = document.getElementById('zone-demande'); if (zd) zd.hidden = true;
-      // « 92310 », « Sèvres », « Sèvres 92310 » ou « Paris 15 » : le code postal d'abord, sinon le nom sans les chiffres
-      const cp = (raw.replace(/\s/g, '').match(/\d{5}/) || [''])[0], s = nrm(raw.replace(/\d+(er|e|eme|ème)?(?![a-z])/gi, ' '));
-      const ici = x => /^(92|78)/.test(x.code), debut = x => x.n.some(n => n.startsWith(s)), proches = s.length < 3 ? [] : COMS.filter(debut).concat(COMS.filter(x => !debut(x) && x.n.some(n => n.includes(s))));
-      const choix = proches.filter(ici).length ? proches.filter(ici) : proches, exact = COMS.find(x => x.n.includes(s) && (!cp || ici(x) === /^(92|78)/.test(cp)));
-      const c = exact || (choix.length === 1 ? choix[0] : null);
-      const ourCp = /^(92|78)\d{3}$/.test(cp);
-      // plusieurs villes possibles : celles qui ont leur page (zone la plus proche) d'abord
-      const nos = new Set([...document.querySelectorAll('.cities a')].map(a => nrm(a.textContent))); choix.sort((a, b) => nos.has(b.n[0]) - nos.has(a.n[0]));
-      if (!c) {
-        if (cp) { res.classList.toggle('out', !ourCp); if (hit) hit.setAttribute('d', ''); set(ourCp ? "✓ Vous êtes en zone d'intervention" : 'Hors de notre zone habituelle', ourCp ? `Code postal ${cp} : on vient chercher votre moto.` : `Code postal ${cp} : appelez-nous pour vérifier.`); if (ourCp) { if (zd) zd.hidden = false; document.dispatchEvent(new CustomEvent('m2:zone', { detail: { ville: cp } })); } return; }
-        if (choix.length > 1) { res.classList.add('out'); if (hit) hit.setAttribute('d', ''); set('Quelle ville ?', choix.slice(0, 4).map(x => x.nom).join(', ') + (choix.length > 4 ? '…' : '') + ' : tapez le nom complet.'); return; }
-        if (s.length < 3 && !cp) { res.classList.add('out'); if (hit) hit.setAttribute('d', ''); set('Quelle ville ?', 'Tapez le nom de la ville ou son code postal.'); return; }
-        res.classList.add('out'); if (hit) hit.setAttribute('d', ''); set('Ville introuvable', 'Vérifiez l\'orthographe, ou appelez-nous : on vous répond tout de suite.'); return;
-      }
-      const ours = /^(92|78)/.test(c.code);
-      res.classList.toggle('out', !ours);
-      if (hit) { hit.setAttribute('d', path(rings(c.g))); hit.classList.toggle('out', !ours); }
-      set(ours ? "✓ Vous êtes en zone d'intervention" : 'Hors de notre zone habituelle', ours ? `${c.nom} : on vient chercher votre moto.` : `${c.nom} : appelez-nous pour vérifier.`);
-      if (window.m2Track) window.m2Track('zone', ours ? 'in' : 'out');
-      if (zd) zd.hidden = !ours;
-      if (ours) document.dispatchEvent(new CustomEvent('m2:zone', { detail: { ville: c.nom + (ourCp ? ' ' + cp : '') } }));
-    });
   });
 
   // ---------- Avant / après (photos réelles) ----------
@@ -1297,6 +1256,7 @@
   });
   </script>
   <script src="assets/demande.js" defer></script>
+  <script src="assets/carte.js" defer></script>
   <script src="assets/fond-anime.js" defer></script>
 </body>
 </html>
