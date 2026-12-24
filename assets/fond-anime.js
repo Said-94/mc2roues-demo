@@ -1,18 +1,18 @@
 /* Fond animé MC2 Roues Paris (motion design, de jour) : le Ducato roule dans Paris.
    Chaque élément bouge pour de vrai : roues, rue, route, nuages, oiseaux, feuilles, gyrophares. Sans fin, donc sans coupure de boucle. */
-function mc2FondAnime(canvas, dossier, logo, v) {
+function mc2FondAnime(canvas, dossier, v) {
   const g = canvas.getContext('2d');
   // image fixe si le visiteur réduit les animations ou économise ses données ; bouton Pause (choix gardé pendant la visite)
   const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData);
   let pause = false; try { pause = sessionStorage.getItem('m2fond') === 'pause'; } catch (e) {}
-  const img = {}, noms = ['camion', 'roue-ar', 'roue-av', 'rue', 'nuages', 'paris', 'logo'];
+  const img = {}, noms = ['camion-noir', 'roue-ar', 'roue-av', 'rue', 'nuages', 'paris'];
   let W = 0, H = 0, prets = 0, t = 0, dist = 0, last = performance.now(), actif = true;
   const taille = () => {
     const d = Math.min(devicePixelRatio || 1, 1.5);
     W = canvas.clientWidth; H = canvas.clientHeight; canvas.width = W * d; canvas.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
   };
   let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { taille(); if ((REDUCE || pause) && prets === noms.length) dessine(0); }, 150); }); taille();
-  noms.forEach(n => { const i = new Image(); i.onload = () => { if (++prets === noms.length) { (document.fonts ? Promise.all(['800 20px "Playfair Display"', 'italic 800 20px "Playfair Display"'].map(f => document.fonts.load(f))).catch(() => {}) : Promise.resolve()).then(() => { dessine(0); relance(); }); } }; i.src = (n === 'logo' ? logo : dossier + n + '.webp') + v; img[n] = i; });
+  noms.forEach(n => { const i = new Image(); i.onload = () => { if (++prets === noms.length) { dessine(0); relance(); } }; i.src = dossier + n + '.webp' + v; img[n] = i; });
   let tourne = false, defile = 0;
   addEventListener('scroll', () => { if (!(REDUCE || pause) || defile || prets < noms.length) return; defile = requestAnimationFrame(() => { defile = 0; dessine(0); }); }, { passive: true });
   function relance() { if (tourne || pause || REDUCE || !actif || prets < noms.length) return; tourne = true; last = performance.now(); requestAnimationFrame(boucle); }
@@ -39,7 +39,7 @@ function mc2FondAnime(canvas, dossier, logo, v) {
     const dt = Math.min(.05, (now - last) / 1000); last = now; dessine(dt); requestAnimationFrame(boucle);
   }
   function dessine(dt) {
-    const mobile = W < 700, sol = H * .8, cw = mobile ? Math.max(W * 1.25, H * .5) : Math.min(W * .45, H * .82), e = cw / 1672;
+    const mobile = W < 700, sol = H * .8, cw = mobile ? Math.min(W * 1.06, H * .62) : Math.min(W * .45, H * .82), e = cw / 1672;
     // vitesse vivante : il accélère et ralentit doucement
     const v = cw * (.52 + .1 * Math.sin(t * .45)), acc = Math.cos(t * .45);
     t += dt; dist += v * dt;
@@ -70,18 +70,19 @@ function mc2FondAnime(canvas, dossier, logo, v) {
     const yl = sol + hs * .82, pas = cw * .5, lg = cw * .24; g.fillStyle = 'rgba(245,238,225,.85)';
     for (let x = -mod(dist * 1.45, pas); x < W; x += pas) { g.beginPath(); g.moveTo(x, yl); g.lineTo(x + lg, yl); g.lineTo(x + lg - hs * .04, yl + hs * .07); g.lineTo(x - hs * .04, yl + hs * .07); g.fill(); }
 
+    // voile bordeaux sur le décor : les textes du site restent lisibles
+    gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, 'rgba(26,6,18,.42)'); gr.addColorStop(.35, 'rgba(26,6,18,.38)'); gr.addColorStop(.75, 'rgba(26,6,18,.36)'); gr.addColorStop(1, 'rgba(26,6,18,.5)'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+
     // camion
-    const cx = W * (mobile ? .5 : .34) + Math.sin(t * .45) * W * .035, x0 = cx - cw / 2, bas = sol + hs * .5, y0 = bas - 834 * e;
+    const cx = W * (mobile ? .5 : .315) + Math.sin(t * .45) * W * (mobile ? .012 : .035), x0 = cx - cw / 2, bas = sol + hs * (mobile ? .5 : .6), y0 = bas - 834 * e;
     g.save(); g.translate(cx, bas - 5 * e); g.scale(1, .03); // ombre
     gr = g.createRadialGradient(0, 0, cw * .1, 0, 0, cw * .55); gr.addColorStop(0, 'rgba(10,5,10,.75)'); gr.addColorStop(.75, 'rgba(10,5,10,.5)'); gr.addColorStop(1, 'rgba(10,5,10,0)'); g.fillStyle = gr; g.fillRect(-cw * .6, -cw * .6, cw * 1.2, cw * 1.2); g.restore();
     const saut = (Math.sin(t * 13) * 1.1 + Math.sin(t * 7.3) * 1.6) * e, pique = -acc * .0035;
     g.save(); g.translate(x0 + 940 * e, y0 + 744 * e + saut); g.rotate(pique); g.scale(e, e); g.translate(-940, -744);
-    g.drawImage(img.camion, 0, 0);
-    // logo et nom sur la caisse
-    g.drawImage(img.logo, 895, 225, 230, 230);
+    g.drawImage(img['camion-noir'], 0, 0); // noir, logo de MC2 Roues Paris sur toute la caisse
     // reflet qui glisse sur la caisse
     const rf = mod(t * 260, 2600) - 500; g.save(); g.beginPath(); g.rect(110, 184, 1034, 430); g.clip();
-    gr = g.createLinearGradient(rf, 0, rf + 380, 120); gr.addColorStop(0, 'rgba(255,240,205,0)'); gr.addColorStop(.5, 'rgba(255,240,205,.55)'); gr.addColorStop(1, 'rgba(255,240,205,0)'); g.fillStyle = gr; g.fillRect(110, 184, 1034, 430); g.restore();
+    gr = g.createLinearGradient(rf, 0, rf + 380, 120); gr.addColorStop(0, 'rgba(255,240,205,0)'); gr.addColorStop(.5, 'rgba(255,240,205,.16)'); gr.addColorStop(1, 'rgba(255,240,205,0)'); g.fillStyle = gr; g.fillRect(110, 184, 1034, 430); g.restore();
     // gyrophares qui tournent + phare
     g.globalCompositeOperation = 'lighter';
     [[1220, 278, 0], [1261, 290, 2.4]].forEach(([x, y, p]) => { const f = Math.pow(Math.max(0, Math.sin(t * 6.5 + p)), 3), r = 60 + f * 190; const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, `rgba(255,190,70,${.25 + f * .75})`); q.addColorStop(.3, `rgba(255,140,20,${f * .45})`); q.addColorStop(1, 'rgba(255,120,0,0)'); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); });
@@ -100,11 +101,11 @@ function mc2FondAnime(canvas, dossier, logo, v) {
     const pl = Math.max(W * 1.7, 1500), xl = W * 1.15 - mod(dist * 2.1, pl), ll = H * .018;
     if (xl > -W * .2) { gr = g.createLinearGradient(xl - ll * 2, 0, xl + ll * 2, 0); gr.addColorStop(0, 'rgba(25,14,22,0)'); gr.addColorStop(.35, 'rgba(25,14,22,.42)'); gr.addColorStop(.65, 'rgba(25,14,22,.42)'); gr.addColorStop(1, 'rgba(25,14,22,0)'); g.fillStyle = gr; g.fillRect(xl - ll * 2, 0, ll * 4, H); }
 
-    // voile bordeaux : les textes du site restent lisibles
-    gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, 'rgba(26,6,18,.46)'); gr.addColorStop(.35, 'rgba(26,6,18,.42)'); gr.addColorStop(.75, 'rgba(26,6,18,.42)'); gr.addColorStop(1, 'rgba(26,6,18,.56)'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
+    // voile léger sur l'ensemble
+    g.fillStyle = 'rgba(26,6,18,.08)'; g.fillRect(0, 0, W, H);
     // plus bas dans la page, beaucoup de textes : le fond s'assombrit quand on descend
-    const bas2 = Math.min(1, scrollY / (H * .6)); if (bas2 > 0) { g.fillStyle = 'rgba(26,6,18,' + (.5 * bas2).toFixed(3) + ')'; g.fillRect(0, 0, W, H); }
+    const bas2 = Math.min(1, scrollY / (H * .45)); if (bas2 > 0) { g.fillStyle = 'rgba(26,6,18,' + (.66 * bas2).toFixed(3) + ')'; g.fillRect(0, 0, W, H); }
   }
 }
 
-{ const c = document.getElementById('storm'), s = document.currentScript; if (c) { const base = new URL('.', s.src).pathname, v = new URL(s.src).search; mc2FondAnime(c, base + 'fond/', base + 'icons/logo-480.webp', v); } }
+{ const c = document.getElementById('storm'), s = document.currentScript; if (c) { const base = new URL('.', s.src).pathname, v = new URL(s.src).search; mc2FondAnime(c, base + 'fond/', v); } }
