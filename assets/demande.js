@@ -88,7 +88,7 @@
     if (!v) return 'Indiquez la plaque d\'immatriculation.';
     const n = normPlate(v);
     if (n) { plaque.value = n; note(plaqueNote, ''); return ''; }
-    if (/^[A-Z0-9][A-Z0-9 .\-]{2,11}$/i.test(v)) { plaque.value = v.toUpperCase(); note(plaqueNote, 'Format inhabituel : nous vérifierons.'); return ''; }
+    if (/^[A-Z0-9][A-Z0-9 .-]{2,11}$/i.test(v)) { plaque.value = v.toUpperCase(); note(plaqueNote, 'Format inhabituel : nous vérifierons.'); return ''; }
     return 'Plaque : format attendu AA-123-AA (ou 123-ABC-75).';
   };
   plaque.addEventListener('blur', () => { if (plaque.value.trim()) { const e = checkPlate(); if (e) note(plaqueNote, e, 'out'); } });

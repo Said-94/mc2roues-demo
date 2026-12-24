@@ -12,7 +12,9 @@ function mc2FondAnime(canvas, dossier, v) {
     W = canvas.clientWidth; H = canvas.clientHeight; canvas.width = W * d; canvas.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
   };
   let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { taille(); if ((REDUCE || pause) && prets === noms.length) dessine(0); }, 150); }); taille();
-  noms.forEach(n => { const i = new Image(); i.onload = () => { if (++prets === noms.length) { dessine(0); relance(); } }; i.src = dossier + n + '.webp' + v; img[n] = i; });
+  // Téléphone : images deux fois plus petites (fond/tel, quatre fois moins à télécharger et à garder en mémoire) ; préparées hors de la page (decode), qui reste fluide
+  if (Math.min(screen.width, screen.height) < 700) dossier += 'tel/';
+  noms.forEach(n => { const i = new Image(), pret = () => { if (++prets === noms.length) { dessine(0); relance(); } }; i.onload = () => { i.decode ? i.decode().then(pret, pret) : pret(); }; i.src = dossier + n + '.webp' + v; img[n] = i; });
   let tourne = false, defile = 0;
   addEventListener('scroll', () => { if (!(REDUCE || pause) || defile || prets < noms.length) return; defile = requestAnimationFrame(() => { defile = 0; dessine(0); }); }, { passive: true });
   function relance() { if (tourne || pause || REDUCE || !actif || prets < noms.length) return; tourne = true; last = performance.now(); requestAnimationFrame(boucle); }
@@ -29,8 +31,9 @@ function mc2FondAnime(canvas, dossier, v) {
   const mod = (a, n) => ((a % n) + n) % n;
   // texture de bitume, qui se répète horizontalement
   const bitume = document.createElement('canvas'); bitume.width = 1024; bitume.height = 128;
-  { const k = bitume.getContext('2d'); k.fillStyle = '#5a5558'; k.fillRect(0, 0, 1024, 128);
-    for (let i = 0; i < 5200; i++) { const c = Math.random() > .5 ? 255 : 0; k.fillStyle = `rgba(${c},${c},${c},${Math.random() * .1})`; k.fillRect(Math.random() * 1010, Math.random() * 128, 2 + Math.random() * 12, 1); } }
+  { const px = new ImageData(1024, 128), d = px.data; for (let i = 0; i < d.length; i += 4) { d[i] = 90; d[i + 1] = 85; d[i + 2] = 88; d[i + 3] = 255; }
+    for (let i = 0; i < 5200; i++) { const c = Math.random() > .5 ? 255 : 0, a = Math.random() * .1, q = (Math.floor(Math.random() * 128) * 1024 + Math.floor(Math.random() * 1010)) * 4, f = q + (2 + Math.floor(Math.random() * 12)) * 4; for (let j = q; j < f; j++) if (j % 4 !== 3) d[j] += (c - d[j]) * a; }
+    bitume.getContext('2d').putImageData(px, 0, 0); }
   const feuilles = Array.from({ length: 16 }, () => ({ x: Math.random(), y: .55 + Math.random() * .4, v: .7 + Math.random() * .7, p: Math.random() * 6, r: 3 + Math.random() * 4, c: ['#d9a441', '#b8c04a', '#c9772f'][Math.random() * 3 | 0] }));
   const oiseaux = Array.from({ length: 6 }, (_, i) => ({ x: i * .035 + (i % 2) * .015, y: .13 + (i % 3) * .022, p: i * 1.3 }));
 
@@ -60,7 +63,7 @@ function mc2FondAnime(canvas, dossier, v) {
     const hp = H * .74, wp = img.paris.width * hp / img.paris.height, xp = (mobile ? W * .5 : W * .3) - wp * .403 - Math.sin(t * .05) * W * .015;
     for (const x of [xp - wp + 1, xp, xp + wp - 1]) if (x < W && x + wp > 0) {
       if (x === xp) g.drawImage(img.paris, x, 0, wp, hp);
-      else g.drawImage(img.paris, 0, 780, 1672, 161, x, hp * .829, wp, hp * .171); // toits seuls sur les côtés
+      else { const k = img.paris.width / 1672; g.drawImage(img.paris, 0, 780 * k, 1672 * k, 161 * k, x, hp * .829, wp, hp * .171); } // toits seuls sur les côtés
     }
     // oiseaux
     g.strokeStyle = 'rgba(40,30,40,.7)'; g.lineWidth = Math.max(1.2, H * .002); g.lineCap = 'round';
@@ -88,7 +91,7 @@ function mc2FondAnime(canvas, dossier, v) {
     gr = g.createRadialGradient(0, 0, cw * .1, 0, 0, cw * .55); gr.addColorStop(0, 'rgba(10,5,10,.75)'); gr.addColorStop(.75, 'rgba(10,5,10,.5)'); gr.addColorStop(1, 'rgba(10,5,10,0)'); g.fillStyle = gr; g.fillRect(-cw * .6, -cw * .6, cw * 1.2, cw * 1.2); g.restore();
     const saut = (Math.sin(t * 13) * 1.1 + Math.sin(t * 7.3) * 1.6) * e, pique = -acc * .0035;
     g.save(); g.translate(x0 + 940 * e, y0 + 744 * e + saut); g.rotate(pique); g.scale(e, e); g.translate(-940, -744);
-    g.drawImage(img['camion-noir'], 0, 0); // noir, logo de MC2 Roues Paris sur toute la caisse
+    g.drawImage(img['camion-noir'], 0, 0, 1672, 941); // noir, logo de MC2 Roues Paris sur toute la caisse
     // reflet qui glisse sur la caisse
     const rf = mod(t * 260, 2600) - 500; g.save(); g.beginPath(); g.rect(110, 184, 1034, 430); g.clip();
     gr = g.createLinearGradient(rf, 0, rf + 380, 120); gr.addColorStop(0, 'rgba(255,240,205,0)'); gr.addColorStop(.5, 'rgba(255,240,205,.16)'); gr.addColorStop(1, 'rgba(255,240,205,0)'); g.fillStyle = gr; g.fillRect(110, 184, 1034, 430); g.restore();
@@ -100,7 +103,7 @@ function mc2FondAnime(canvas, dossier, v) {
     // roues : elles tournent à la vraie vitesse de la route et restent collées au sol
     const rot = dist / (89 * e);
     for (const [k, x, y] of [['roue-ar', 434, 744], ['roue-av', 1447, 740]]) { g.save(); g.translate(x0 + x * e, y0 + y * e); g.scale(e, e);
-      [1, .5, .33].forEach((a, i) => { g.save(); g.globalAlpha = a; g.rotate(rot - i * .07); g.drawImage(img[k], -90, -90); g.restore(); });
+      [1, .5, .33].forEach((a, i) => { g.save(); g.globalAlpha = a; g.rotate(rot - i * .07); g.drawImage(img[k], -90, -90, 180, 180); g.restore(); });
       g.restore(); }
 
     // feuilles emportées par le vent

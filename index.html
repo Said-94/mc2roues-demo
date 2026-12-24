@@ -8,11 +8,12 @@
   <!-- Démo : empêche Google d'indexer cette version. À RETIRER pour la mise en ligne finale sur mc2roues.fr -->
   <meta name="robots" content="noindex, nofollow">
   <!-- Sécurité : seules les sources listées peuvent charger des scripts, styles, images ou être contactées -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self'; media-src 'self'; manifest-src 'self'; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests; script-src 'sha256-c6iUx64DX/wCFAYr+4/XQn7y8yZiqtv+SdOvM0RE7E0=' 'sha256-8qPJvVOvnz/05vQhSD1q67u8BwDD0+P3Pm3S1p65S2Q=' 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self'; media-src 'self'; manifest-src 'self'; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests; script-src 'sha256-c6iUx64DX/wCFAYr+4/XQn7y8yZiqtv+SdOvM0RE7E0=' 'sha256-G4v9gIjBRQtq6IT5YppZdnhMi7Y8ubMtwg0r/C3iXC0=' 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <script>/* Anti-clickjacking (GitHub Pages ne permet pas l'en-tête frame-ancestors) */ if (window.top !== window.self) { document.documentElement.style.display = 'none'; try { window.top.location = window.location.href; } catch (e) {} }</script>
   <link rel="canonical" href="https://mc2roues.fr/">
   <meta name="theme-color" content="#3a101e">
+  <link rel="icon" href="assets/icons/favicon.ico" sizes="32x32">
   <link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="assets/icons/icon-192.png" type="image/png" sizes="192x192">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
@@ -23,21 +24,23 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="MC2 Roues Paris">
-  <meta property="og:url" content="https://mc2roues.fr/">
+  <meta property="og:url" content="https://said-94.github.io/mc2roues-demo/">
   <meta property="og:title" content="MC2 Roues Paris – On vient chercher votre moto, on la répare">
-  <meta property="og:description" content="Récupération, entretien et réparation de motos et scooters dans le 92 et le 78 : nous venons chercher votre moto et vous la ramenons réparée.">
-  <meta property="og:image" content="https://mc2roues.fr/assets/og-image.jpg">
+  <meta property="og:description" content="On vient chercher votre moto ou scooter en panne dans le 92 et le 78, on le répare et on vous le ramène. 07 67 33 88 97.">
+  <meta property="og:image" content="https://said-94.github.io/mc2roues-demo/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="MC2 Roues Paris – Récupération et réparation moto – 07 67 33 88 97">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="MC2 Roues Paris – On vient chercher votre moto, on la répare">
   <meta name="twitter:description" content="Récupération, entretien et réparation de motos et scooters dans le 92 et le 78. Devis validé avant toute intervention.">
-  <meta name="twitter:image" content="https://mc2roues.fr/assets/og-image.jpg">
+  <meta name="twitter:image" content="https://said-94.github.io/mc2roues-demo/assets/og-image.jpg">
   <meta name="twitter:image:alt" content="MC2 Roues Paris – Récupération et réparation moto – 07 67 33 88 97">
 
   <!-- Polices auto-hébergées (assets/fonts) : aucune requête vers Google -->
-  <link rel="preload" href="assets/fonts/playfair-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/playfair-display-latin-900-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/playfair-display-latin-800-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/outfit-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/outfit-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <!-- Logo du haut de page : demandé en priorité -->
   <link rel="preload" href="assets/icons/logo-480.webp" as="image" type="image/webp" fetchpriority="high">
@@ -140,8 +143,8 @@
     .btn-gold:hover { background: var(--gold2); transform: translateY(-2px); }
     .btn-ghost { color: var(--cream); border-color: rgba(247,236,229,.35); background: rgba(22,6,15,.35); }
     .btn-ghost:hover { border-color: var(--gold2); }
-    .btn-wa { background: #1f9d55; color: #fff; }
-    .btn-wa:hover { background: #17864a; }
+    .btn-wa { background: #198245; color: #fff; }
+    .btn-wa:hover { background: #146c39; }
     [data-wa][hidden], [data-sms][hidden] { display: none !important; }
 
     /* ---------- intro (≈2,8 s, une fois par visite) : voile prune posé sur le fond Ducato qui tourne déjà derrière ----------
@@ -167,7 +170,7 @@
     /* logo : trait doré tracé, puis le logo apparaît */
     #intro .lw { position: relative; width: min(42vw, 190px); aspect-ratio: 1; transition: transform .7s cubic-bezier(.7,0,.2,1); }
     #intro .trace { position: absolute; inset: -7%; width: 114%; height: 114%; overflow: visible; transform: rotate(-90deg); transition: opacity .4s; }
-    #intro .trace circle { fill: none; stroke: var(--gold2); stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: 100; }
+    #intro .trace circle { fill: none; stroke: var(--gold2); stroke-width: 1.4; stroke-linecap: round; stroke-dasharray: 305; stroke-dashoffset: 305; } /* 305 = tour du cercle */
     #intro.lit .trace circle { animation: m2-trace .8s .6s cubic-bezier(.65,0,.35,1) forwards; }
     @keyframes m2-trace { to { stroke-dashoffset: 0; } }
     #intro .lw::before { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle, #fff6e6 60%, #ecd3a4); opacity: 0; transition: opacity .5s; }
@@ -444,6 +447,7 @@
     .hours tr.today td, .hours tr.today th { font-weight: 800; color: var(--cream); }
     .addr { margin-top: 18px; color: var(--muted); font-size: 15.5px; }
     .addr b { color: var(--cream); }
+    .addr address { font-style: normal; }
     .addr a { color: var(--gold2); }
 
     /* ---------- pied de page ---------- */
@@ -466,7 +470,7 @@
     .chat-open .chat-btn { display: none; }
     body:has(#intro:not(.gone)) .chat-btn { visibility: hidden; }
     .wa-zone { position: fixed; right: 18px; bottom: 80px; z-index: 45; }
-    .wa { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #1f9d55; color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+    .wa { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #198245; color: #fff; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
     .wa svg { width: 28px; height: 28px; }
     .sos-bar { display: none; }
 
@@ -530,7 +534,7 @@
       .sos-bar svg { width: 20px; height: 20px; }
       .sos-call { background: var(--gold); color: var(--ink); }
       .sos-sms { background: rgba(22,6,15,.92); color: var(--cream); border: 1.5px solid rgba(247,236,229,.35); }
-      .sos-wa { background: #1f9d55; color: #fff; flex: 0 0 54px !important; }
+      .sos-wa { background: #198245; color: #fff; flex: 0 0 54px !important; }
     }
     @media (prefers-reduced-motion: reduce) {
       .medal::after, .mapbox .pulse, .avis-list { animation: none; }
@@ -564,7 +568,7 @@
   <div id="intro">
     <div class="veil" aria-hidden="true"></div>
     <div class="lights" aria-hidden="true"><i class="hl l"></i><i class="hl r"></i></div>
-    <div class="lw" aria-hidden="true"><svg class="trace" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48.5" pathLength="100"/></svg><img class="logo" src="assets/icons/logo-480.webp" alt="" width="190" height="190"></div>
+    <div class="lw" aria-hidden="true"><svg class="trace" viewBox="0 0 100 100"><circle cx="50" cy="50" r="48.5"/></svg><img class="logo" src="assets/icons/logo-480.webp" alt="" width="190" height="190"></div>
     <div class="words" aria-hidden="true">
       <div class="name" id="intro-name"><span><i>MC2</i></span> <span><i>Roues</i></span> <span><i><b>Paris</b></i></span></div>
       <div class="sub">Récupération à domicile · Réparation en atelier · 92 &amp; 78</div>
@@ -771,7 +775,7 @@
             <a class="btn btn-wa" data-wa href="#contact" target="_blank" rel="noopener" hidden><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
           </div>
           <div class="status" id="status-contact" style="margin-top:20px"><span class="dot"></span><span id="status-contact-txt">Horaires</span></div>
-          <p class="addr"><b>Point de réception (sur appel)</b><br><address style="font-style:normal;display:inline">51 rue de Ville d'Avray, 92310 Sèvres</address><br>Ce n'est pas un atelier ouvert au public : appelez avant de venir. <a href="https://www.google.com/maps/dir/?api=1&amp;destination=51+rue+de+Ville+d%27Avray+92310+S%C3%A8vres" target="_blank" rel="noopener">Itinéraire</a></p>
+          <div class="addr"><b>Point de réception (sur appel)</b><br><address>51 rue de Ville d'Avray, 92310 Sèvres</address>Ce n'est pas un atelier ouvert au public : appelez avant de venir. <a href="https://www.google.com/maps/dir/?api=1&amp;destination=51+rue+de+Ville+d%27Avray+92310+S%C3%A8vres" target="_blank" rel="noopener">Itinéraire</a></div>
         </div>
         <div class="card">
           <span class="kicker">Horaires</span>
@@ -801,16 +805,16 @@
         <p class="lead">Vous ne vous déplacez pas : on s'occupe de tout, en cinq étapes.</p>
       </div>
       <div class="steps">
-        <article class="step"><div class="media photo clip"><img src="assets/videos/etape-1-kling.jpg" alt="Un motard appelle depuis la rue, à côté de sa moto" width="768" height="960" loading="lazy" decoding="async"><video muted playsinline preload="none" width="768" height="960" data-src="assets/videos/etape-1-kling.mp4" aria-hidden="true"></video><div class="bar"><i></i></div></div>
-          <div><div class="num">I</div><h3>Vous nous appelez</h3><p>Un appel, un SMS ou un message WhatsApp : vous nous décrivez la panne ou l'entretien à faire, et on convient d'un moment.</p><a class="go" href="tel:+33767338897">Appeler maintenant →</a></div></article>
-        <article class="step"><div class="media photo clip"><img src="assets/videos/etape-2-kling.jpg" alt="La moto est chargée dans le camion par le hayon" width="768" height="960" loading="lazy" decoding="async"><video muted playsinline preload="none" width="768" height="960" data-src="assets/videos/etape-2-kling.mp4" aria-hidden="true"></video><div class="bar"><i></i></div></div>
-          <div><div class="num">II</div><h3>On vient la chercher</h3><p>Notre camion équipé d'un hayon récupère votre moto à l'adresse convenue, même si elle ne roule plus.</p></div></article>
-        <article class="step"><div class="media photo clip"><img src="assets/videos/etape-3-kling.jpg" alt="La moto à l'atelier pendant le diagnostic" width="768" height="960" loading="lazy" decoding="async"><video muted playsinline preload="none" width="768" height="960" data-src="assets/videos/etape-3-kling.mp4" aria-hidden="true"></video><div class="bar"><i></i></div></div>
-          <div><div class="num">III</div><h3>Le diagnostic</h3><p>On trouve l'origine de la panne et on vous propose un devis. Aucun travail n'est engagé sans votre accord.</p></div></article>
-        <article class="step"><div class="media photo clip"><img src="assets/videos/etape-4-kling.jpg" alt="Serrage du frein avant à l'atelier" width="768" height="960" loading="lazy" decoding="async"><video muted playsinline preload="none" width="768" height="960" data-src="assets/videos/etape-4-kling.mp4" aria-hidden="true"></video><div class="bar"><i></i></div></div>
-          <div><div class="num">IV</div><h3>La réparation en atelier</h3><p>Entretien, mécanique, freins, pneus : motos et scooters de toutes marques.</p></div></article>
-        <article class="step"><div class="media photo clip"><img src="assets/videos/etape-5-kling.jpg" alt="La moto réparée est rendue à son propriétaire" width="768" height="960" loading="lazy" decoding="async"><video muted playsinline preload="none" width="768" height="960" data-src="assets/videos/etape-5-kling.mp4" aria-hidden="true"></video><div class="bar"><i></i></div></div>
-          <div><div class="num">V</div><h3>On vous la ramène</h3><p>Votre moto réparée vous est restituée à l'adresse convenue avec vous.</p><a class="go" href="tel:+33767338897">On s'en occupe ? Appelez →</a></div></article>
+        <div class="step"><div class="media photo clip"><img src="assets/videos/etape-1-kling.jpg" alt="Un motard appelle depuis la rue, à côté de sa moto" width="768" height="960" loading="lazy" decoding="async"><video muted playsinline preload="none" width="768" height="960" data-src="assets/videos/etape-1-kling.mp4" aria-hidden="true"></video><div class="bar"><i></i></div></div>
+          <div><div class="num">I</div><h3>Vous nous appelez</h3><p>Un appel, un SMS ou un message WhatsApp : vous nous décrivez la panne ou l'entretien à faire, et on convient d'un moment.</p><a class="go" href="tel:+33767338897">Appeler maintenant →</a></div></div>
+        <div class="step"><div class="media photo clip"><img src="assets/videos/etape-2-kling.jpg" alt="La moto est chargée dans le camion par le hayon" width="768" height="960" loading="lazy" decoding="async"><video muted playsinline preload="none" width="768" height="960" data-src="assets/videos/etape-2-kling.mp4" aria-hidden="true"></video><div class="bar"><i></i></div></div>
+          <div><div class="num">II</div><h3>On vient la chercher</h3><p>Notre camion équipé d'un hayon récupère votre moto à l'adresse convenue, même si elle ne roule plus.</p></div></div>
+        <div class="step"><div class="media photo clip"><img src="assets/videos/etape-3-kling.jpg" alt="La moto à l'atelier pendant le diagnostic" width="768" height="960" loading="lazy" decoding="async"><video muted playsinline preload="none" width="768" height="960" data-src="assets/videos/etape-3-kling.mp4" aria-hidden="true"></video><div class="bar"><i></i></div></div>
+          <div><div class="num">III</div><h3>Le diagnostic</h3><p>On trouve l'origine de la panne et on vous propose un devis. Aucun travail n'est engagé sans votre accord.</p></div></div>
+        <div class="step"><div class="media photo clip"><img src="assets/videos/etape-4-kling.jpg" alt="Serrage du frein avant à l'atelier" width="768" height="960" loading="lazy" decoding="async"><video muted playsinline preload="none" width="768" height="960" data-src="assets/videos/etape-4-kling.mp4" aria-hidden="true"></video><div class="bar"><i></i></div></div>
+          <div><div class="num">IV</div><h3>La réparation en atelier</h3><p>Entretien, mécanique, freins, pneus : motos et scooters de toutes marques.</p></div></div>
+        <div class="step"><div class="media photo clip"><img src="assets/videos/etape-5-kling.jpg" alt="La moto réparée est rendue à son propriétaire" width="768" height="960" loading="lazy" decoding="async"><video muted playsinline preload="none" width="768" height="960" data-src="assets/videos/etape-5-kling.mp4" aria-hidden="true"></video><div class="bar"><i></i></div></div>
+          <div><div class="num">V</div><h3>On vous la ramène</h3><p>Votre moto réparée vous est restituée à l'adresse convenue avec vous.</p><a class="go" href="tel:+33767338897">On s'en occupe ? Appelez →</a></div></div>
       </div>
     </div>
   </section>
@@ -1016,7 +1020,6 @@
   };
   const BRANDS = ['Honda', 'Yamaha', 'Kawasaki', 'Suzuki', 'BMW', 'Ducati', 'Triumph', 'KTM', 'Piaggio', 'Vespa'];
   const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const NARROW = matchMedia('(max-width: 900px)').matches;
   // Bloc retiré de la page (Elementor) : élément remplaçant hors de la page, pour que le reste du site continue de fonctionner
   const m2Stubs = {};
   const $ = s => document.querySelector(s) || m2Stubs[s] || (m2Stubs[s] = document.createElement(/(form|ask)$/.test(s) ? 'form' : /-q$|input/.test(s) ? 'input' : 'div'));
@@ -1064,7 +1067,6 @@
 
   // ---------- Fond animé, en-tête, morse du logo ----------
   document.addEventListener('DOMContentLoaded', () => {
-    const cv = document.getElementById('storm');
     /* fond animé : assets/fond-anime.js */
     const header = $('#top');
     const solid = () => header.classList.toggle('solid', scrollY > 40);

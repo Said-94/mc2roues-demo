@@ -16,7 +16,6 @@
   const BRANDS = MC.BRANDS || [];
   const PHONE = SITE.phone, TEL = SITE.tel;
   const ADDRESS = "51 rue de Ville d'Avray, 92310 Sèvres";
-  const MAPS = 'https://www.google.com/maps/dir/?api=1&destination=51+rue+de+Ville+d%27Avray+92310+S%C3%A8vres';
 
   // ---------- Styles (injectés ici pour ne rien charger avant l'ouverture) ----------
   const css = `
