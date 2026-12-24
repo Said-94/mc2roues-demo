@@ -6,9 +6,10 @@ function mc2FondAnime(canvas, dossier, v) {
   const REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches || !!(navigator.connection && navigator.connection.saveData);
   let pause = false; try { pause = sessionStorage.getItem('m2fond') === 'pause'; } catch (e) {}
   const img = {}, noms = ['camion-noir', 'roue-ar', 'roue-av', 'rue', 'nuages', 'paris'];
-  let W = 0, H = 0, prets = 0, t = 0, dist = 0, last = performance.now(), actif = true;
+  let W = 0, H = 0, lent = 0, prets = 0, t = 0, dist = 0, last = performance.now(), actif = true;
   const taille = () => {
-    const d = Math.min(devicePixelRatio || 1, 1.5);
+    // appareil lent : dessin moins fin (téléphone d'abord, ordinateur en dernier)
+    const d = Math.min(devicePixelRatio || 1, 1.5) * (lent > (canvas.clientWidth < 700 ? 0 : 1) ? .67 : 1);
     W = canvas.clientWidth; H = canvas.clientHeight; canvas.width = W * d; canvas.height = H * d; g.setTransform(d, 0, 0, d, 0, 0);
   };
   let rt = 0; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => { taille(); if ((REDUCE || pause) && prets === noms.length) dessine(0); }, 150); }); taille();
@@ -39,16 +40,23 @@ function mc2FondAnime(canvas, dossier, v) {
 
   function tuiles(im, x, y, h) { const w = im.width * h / im.height; const p = Math.floor(w); for (let a = -mod(x, p); a < W; a += p) g.drawImage(im, a, y, p + 1.5, h); }
 
-  let cout = 0; // temps de dessin moyen (ms)
+  // Vrai coût d'une image, affichage compris (sans carte graphique, c'est l'affichage qui prend tout le temps) : le message arrive quand l'image est à l'écran.
+  // Si 5 images sur 9 dépassent 13 ms : dessin moins fin, puis deux fois moins d'images (ordinateur : l'inverse)
+  const couts = [], canal = new MessageChannel(); let debut = 0;
+  canal.port1.onmessage = () => {
+    if (lent > 1 || couts.push(performance.now() - debut) < 9) return;
+    const c = couts.sort((a, b) => a - b)[4]; couts.length = 0;
+    if (c > 13) { lent++; taille(); dessine(0); }
+  };
   // entre deux images, le téléphone dort vraiment (minuterie), au lieu d'être réveillé à chaque rafraîchissement de l'écran
   function suite(ms) { if (ms > 12) setTimeout(() => requestAnimationFrame(boucle), ms - 8); else requestAnimationFrame(boucle); }
   function boucle(now) {
     if (!actif || pause) { tourne = false; return; }
     // Batterie : 30 images par seconde sur téléphone, 60 sur ordinateur (même sur un écran 120 ou 240 Hz) ;
-    // deux fois moins sur un appareil lent ou plus bas dans la page, où le fond est presque caché
-    const tel = W < 700, pas = (tel ? 1000 / 30 : 1000 / 60) * (cout > (tel ? 14 : 8) || scrollY > H ? 2 : 1);
+    // deux fois moins sur un appareil lent, derrière l'intro ou plus bas dans la page, où le fond est presque caché
+    const tel = W < 700, pas = (tel ? 1000 / 30 : 1000 / 60) * (lent > (tel ? 1 : 0) || scrollY > H || document.documentElement.classList.contains('m2-intro') ? 2 : 1);
     if (now - last < pas - 2) { suite(pas - (now - last)); return; }
-    const dt = Math.min(.1, (now - last) / 1000), a = performance.now(); last = now; dessine(dt); const c = performance.now() - a; cout += (c - cout) * .05; suite(pas - c);
+    const dt = Math.min(.1, (now - last) / 1000), a = performance.now(); last = now; debut = a; dessine(dt); canal.port2.postMessage(0); suite(pas - (performance.now() - a));
   }
   function dessine(dt) {
     const couche = W > H && W <= 900 && H < 500, mobile = W < 700 && !couche, sol = H * .8, cw = mobile ? Math.min(W * 1.06, H * .62) : Math.min(W * .45, H * .82), e = cw / 1672;
