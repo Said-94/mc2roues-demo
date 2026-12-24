@@ -1,16 +1,5 @@
-/* MC2 Roues Paris — demande de prise en charge (fiche « route » avec camion qui avance) */
+/* MC2 Roues Paris — demande de récupération (fiche « route » avec camion qui avance) */
 #demande [hidden] { display: none !important; }
-/* le formulaire est dans le haut de page (colonne de droite) : pas de fond propre, la photo de Paris reste visible */
-.dm-wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: start; }
-.dm-intro h2 { margin-bottom: 14px; }
-.dm-rail { list-style: none; margin: 30px 0 22px; display: grid; gap: 0; counter-reset: none; }
-.dm-rail li { position: relative; display: flex; align-items: center; gap: 14px; padding: 10px 0; color: var(--muted); font-weight: 600; }
-.dm-rail li + li::before { content: ''; position: absolute; left: 17px; top: -10px; height: 20px; border-left: 2px dashed rgba(204,156,64,.35); }
-.dm-rail span { width: 36px; height: 36px; flex: none; display: grid; place-items: center; border-radius: 50%; border: 2px solid rgba(204,156,64,.45); font: 800 15px 'Outfit'; color: var(--gold2); background: var(--night); transition: background .3s, color .3s, transform .3s; }
-.dm-rail li.now { color: var(--cream); }
-.dm-rail li.now span { background: var(--gold); color: var(--ink); border-color: var(--gold); transform: scale(1.08); box-shadow: 0 0 0 6px rgba(204,156,64,.18); }
-.dm-rail li.done span { background: rgba(204,156,64,.2); color: var(--gold2); }
-.dm-rail li.done span::after { content: '✓'; position: absolute; font-size: 0; }
 .dm-small { font-size: 14px; color: var(--muted); margin-top: 8px; }
 .dm-card { position: relative; background: linear-gradient(160deg, rgba(74,24,56,.92), rgba(34,9,26,.96)); border: 1px solid var(--line); border-radius: 22px; padding: 46px 34px 30px; box-shadow: 0 30px 80px rgba(0,0,0,.45); }
 .dm-road { position: absolute; left: 34px; right: 34px; top: 20px; height: 4px; border-radius: 4px; background: repeating-linear-gradient(90deg, rgba(247,236,229,.18) 0 14px, transparent 14px 24px); }
@@ -19,12 +8,13 @@
 .dm-step { border: 0; min-width: 0; animation: dmIn .35s ease both; }
 @keyframes dmIn { from { opacity: 0; transform: translateX(14px); } to { opacity: 1; transform: none; } }
 @media (prefers-reduced-motion: reduce) { .dm-step { animation: none; } .dm-road i, .dm-road svg { transition: none; } }
-.dm-step legend { font: 800 clamp(22px, 2.6vw, 28px)/1.2 'Playfair Display', serif; color: var(--cream); margin-bottom: 20px; outline: none; }
+.dm-step legend { font: 800 clamp(22px, 2.6vw, 28px)/1.2 'Playfair Display', Georgia, serif; color: var(--cream); margin-bottom: 20px; outline: none; }
 .dm-lab { display: block; font-weight: 600; font-size: 15px; margin: 16px 0 6px; color: var(--cream); }
 .dm-lab span { font-weight: 400; color: var(--muted); }
-.dm-in { width: 100%; min-height: 50px; padding: 12px 16px; border-radius: 12px; border: 1.5px solid rgba(247,236,229,.25); background: rgba(22,6,15,.6); color: var(--cream); font: 400 17px 'Outfit'; }
+.dm-in { width: 100%; min-height: 50px; padding: 12px 16px; border-radius: 12px; border: 1.5px solid rgba(247,236,229,.25); background: rgba(22,6,15,.6); color: var(--cream); font: 400 17px 'Outfit', system-ui, sans-serif; }
 textarea.dm-in { resize: vertical; min-height: 64px; }
 .dm-in::placeholder { color: rgba(217,195,201,.7); }
+.dm-in[aria-invalid] { border-color: var(--warn); }
 .dm-in:focus { outline: none; border-color: var(--gold2); box-shadow: 0 0 0 3px rgba(232,196,119,.25); }
 .dm-note { min-height: 1.4em; margin-top: 8px; font-size: 15px; color: var(--muted); }
 .dm-note.ok { color: var(--ok); } .dm-note.out { color: var(--warn); }
@@ -54,7 +44,7 @@ select.dm-in option { background: #2a0d1f; color: var(--cream); }
 .dm-day, .dm-hour { font: inherit; color: var(--cream); background: rgba(22,6,15,.45); border: 1.5px solid rgba(247,236,229,.25); cursor: pointer; transition: background .2s, border-color .2s, color .2s; }
 .dm-day { display: grid; justify-items: center; gap: 2px; padding: 9px 4px; border-radius: 14px; }
 .dm-day small { font-size: 12px; line-height: 1.2; text-align: center; }
-.dm-day b { font: 800 21px/1.1 "Outfit"; }
+.dm-day b { font: 800 21px/1.1 'Outfit', system-ui, sans-serif; }
 .dm-hours { display: flex; flex-wrap: wrap; gap: 8px; }
 .dm-hours:empty::before { content: "Choisissez d\0027abord un jour"; color: var(--muted); font-size: 14px; }
 .dm-hour { min-width: 68px; min-height: 42px; padding: 8px 12px; border-radius: 999px; font-weight: 700; font-size: 15px; }
@@ -79,16 +69,9 @@ p.dm-lab { margin-top: 18px; }
 .dm-alt { display: block; margin-top: 14px; text-align: right; color: var(--gold2); font-size: 15px; }
 .dm-done { text-align: center; padding: 48px 30px; outline: none; }
 .dm-done > svg { width: 56px; height: 56px; margin: 0 auto 12px; color: var(--gold2); }
-.dm-done h3 { font: 800 30px 'Playfair Display', serif; margin-bottom: 10px; }
+.dm-done h3 { font: 800 30px 'Playfair Display', Georgia, serif; margin-bottom: 10px; }
 .dm-done p { color: var(--muted); max-width: 46ch; margin: 0 auto; }
 .dm-done .dm-nav { justify-content: center; }
-@media (max-width: 900px) {
-
-  .dm-wrap { grid-template-columns: 1fr; gap: 26px; }
-  .dm-rail { display: flex; justify-content: space-between; margin: 20px 0 8px; }
-  .dm-rail li { flex-direction: column; gap: 6px; font-size: 12px; text-align: center; padding: 0; flex: 1; }
-  .dm-rail li + li::before { left: -50%; right: 50%; top: 17px; height: 0; border-left: 0; border-top: 2px dashed rgba(204,156,64,.35); width: 100%; z-index: -1; }
-}
 @media (max-width: 560px) {
   .dm-card { padding: 42px 18px 22px; border-radius: 18px; }
   .dm-road { left: 18px; right: 18px; }

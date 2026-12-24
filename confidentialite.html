@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta name="robots" content="noindex, nofollow">
   <meta charset="UTF-8">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self'; media-src 'self'; manifest-src 'self'; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests; script-src 'sha256-Jej8wkvAsF+XYFGoVIOupX8qOn7uURhGzKoKTC0VLTE=' 'self' ; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Politique de confidentialité – MC2 Roues Paris</title>
-  <meta name="description" content="Politique de confidentialité du site MC2 Roues Paris : données traitées, durées de conservation, vos droits, cookies et publicité Google.">
+  <title>Politique de confidentialité | MC2 Roues Paris</title>
+  <meta name="description" content="Politique de confidentialité du site MC2 Roues Paris : données utilisées, durées de conservation, vos droits, cookies et publicité Google.">
   <!-- Démo : empêche Google d'indexer cette version. À RETIRER pour la mise en ligne finale sur mc2roues.fr -->
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://mc2roues.fr/confidentialite.html">
@@ -19,158 +18,191 @@
   <meta property="og:locale" content="fr_FR">
   <meta property="og:site_name" content="MC2 Roues Paris">
   <meta property="og:url" content="https://mc2roues.fr/confidentialite.html">
-  <meta property="og:title" content="Politique de confidentialité – MC2 Roues Paris">
-  <meta property="og:description" content="Politique de confidentialité du site MC2 Roues Paris : données traitées, durées de conservation, vos droits, cookies et publicité Google.">
+  <meta property="og:title" content="Politique de confidentialité | MC2 Roues Paris">
+  <meta property="og:description" content="Politique de confidentialité du site MC2 Roues Paris : données utilisées, durées de conservation, vos droits, cookies et publicité Google.">
   <meta property="og:image" content="https://mc2roues.fr/assets/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="MC2 Roues Paris – Récupération et réparation moto – 07 67 33 88 97">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Politique de confidentialité | MC2 Roues Paris">
+  <meta name="twitter:description" content="Politique de confidentialité du site MC2 Roues Paris : données utilisées, durées de conservation, vos droits, cookies et publicité Google.">
   <meta name="twitter:image" content="https://mc2roues.fr/assets/og-image.jpg">
   <meta name="twitter:image:alt" content="MC2 Roues Paris – Récupération et réparation moto – 07 67 33 88 97">
-  <!-- Polices auto-hébergées : aucune requête vers Google -->
+  <link rel="preload" href="assets/fonts/playfair-display-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/outfit-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <style>
-    :root { --red: #cc9c40; --bg: #3a101e; --bg-2: #4a1628; --line: #74405a; --text: #f7ece5; --muted: #e3cfd3; }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'Outfit', system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.7; }
-    a { color: var(--text); }
-    .wrap { max-width: 860px; margin: 0 auto; padding: 0 20px; }
-    header { border-bottom: 1px solid var(--line); }
-    header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 16px; height: 72px; }
-    .logo { font-family: 'Playfair Display', Georgia, serif; font-weight: 900; font-size: 1.25rem; text-decoration: none; }
-    .r { color: #e2bd6c; }
-    .back { color: var(--muted); font-weight: 700; font-size: .95rem; }
-    main { padding: 60px 0 80px; }
-    .kicker { font-family: 'Playfair Display', Georgia, serif; color: #e2bd6c; font-size: .75rem; letter-spacing: .3em; text-transform: uppercase; }
-    h1 { font-size: clamp(1.9rem, 6vw, 2.8rem); line-height: 1.15; margin: 10px 0 12px; }
-    h2 { font-size: 1.3rem; margin: 40px 0 12px; padding-top: 18px; border-top: 1px solid var(--line); scroll-margin-top: 20px; }
-    h3 { font-size: 1.05rem; margin: 20px 0 6px; }
-    p, li { color: var(--muted); }
-    p + p { margin-top: 10px; }
-    ul { margin: 8px 0 0 20px; }
-    .box { background: var(--bg-2); border: 1px solid var(--line); border-radius: 14px; padding: 20px; margin-top: 12px; }
-    .table-wrap { overflow-x: auto; margin-top: 12px; }
-    table { width: 100%; border-collapse: collapse; min-width: 480px; }
-    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
-    th { font-size: .9rem; }
-    td { color: var(--muted); }
-    .todo { color: #ffb84d; font-weight: 800; }
-    footer { border-top: 1px solid var(--line); padding: 26px 0 40px; color: var(--muted); font-size: .9rem; }
-    footer ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0; }
-    body::before { content: ""; position: fixed; right: -40px; bottom: 0; z-index: -1; width: min(48vw, 640px); aspect-ratio: 1; opacity: .05; background: url(assets/icons/logo-480.webp) no-repeat center / contain; opacity: .22; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 52%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 52%, #000 55%, transparent 100%); pointer-events: none; }
-    body::after { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20115'%3E%3Cfilter%20id%3D'g'%3E%3CfeGaussianBlur%20stdDeviation%3D'2.2'%2F%3E%3C%2Ffilter%3E%3Cpath%20d%3D'M50%204%2096%2030.5v54L50%20111%204%2084.5v-54z'%20fill%3D'none'%20stroke%3D'%23fff'%20stroke-width%3D'3'%20opacity%3D'.55'%20filter%3D'url(%23g)'%2F%3E%3Cpath%20d%3D'M50%204%2096%2030.5v54L50%20111%204%2084.5v-54z'%20fill%3D'none'%20stroke%3D'%23fff'%20stroke-width%3D'1.6'%20opacity%3D'.5'%2F%3E%3C%2Fsvg%3E") 6% 22% / 46px auto no-repeat, url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20115'%3E%3Cfilter%20id%3D'g'%3E%3CfeGaussianBlur%20stdDeviation%3D'2.2'%2F%3E%3C%2Ffilter%3E%3Cpath%20d%3D'M50%204%2096%2030.5v54L50%20111%204%2084.5v-54z'%20fill%3D'none'%20stroke%3D'%23fff'%20stroke-width%3D'3'%20opacity%3D'.55'%20filter%3D'url(%23g)'%2F%3E%3Cpath%20d%3D'M50%204%2096%2030.5v54L50%20111%204%2084.5v-54z'%20fill%3D'none'%20stroke%3D'%23fff'%20stroke-width%3D'1.6'%20opacity%3D'.5'%2F%3E%3C%2Fsvg%3E") 88% 14% / 34px auto no-repeat; opacity: .55; }
-  </style>
+  <link rel="stylesheet" href="assets/pages.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://mc2roues.fr/"},{"@type":"ListItem","position":2,"name":"Politique de confidentialité","item":"https://mc2roues.fr/confidentialite.html"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"MotorcycleRepair","@id":"https://mc2roues.fr/#entreprise","name":"MC2 Roues Paris","url":"https://mc2roues.fr/","telephone":"+33767338897","image":"https://mc2roues.fr/assets/og-image.jpg","logo":"https://mc2roues.fr/assets/icons/logo-480.webp","address":{"@type":"PostalAddress","streetAddress":"51 rue de Ville d'Avray","postalCode":"92310","addressLocality":"Sèvres","addressCountry":"FR"},"areaServed":[{"@type":"AdministrativeArea","name":"Hauts-de-Seine (92)"},{"@type":"AdministrativeArea","name":"Yvelines (78)"}],"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"09:00","closes":"13:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"14:00","closes":"23:00"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"WebPage","@id":"https://mc2roues.fr/confidentialite.html","url":"https://mc2roues.fr/confidentialite.html","name":"Politique de confidentialité | MC2 Roues Paris","description":"Politique de confidentialité du site MC2 Roues Paris : données utilisées, durées de conservation, vos droits, cookies et publicité Google.","inLanguage":"fr-FR","dateModified":"2026-12-24","about":{"@id":"https://mc2roues.fr/#entreprise"},"isPartOf":{"@type":"WebSite","@id":"https://mc2roues.fr/#site","url":"https://mc2roues.fr/","name":"MC2 Roues Paris"}}
+  </script>
 </head>
 <body>
-  <header>
+  <header class="site-head">
     <div class="wrap">
-      <a class="logo" href="index.html"><img src="assets/icons/logo-160.webp" alt="" width="36" height="36" style="display:inline-block;vertical-align:middle;width:36px;height:36px;border-radius:50%;background:#fff;padding:2px;box-shadow:0 0 0 2px #cc9c40;margin-right:8px">MC2 Roues <span class="r">Paris</span></a>
-      <a class="back" href="index.html">← Retour au site</a>
+      <a class="logo" href="index.html" aria-label="MC2 Roues Paris, accueil"><img class="logo-img" src="assets/icons/logo-160.webp" alt="" width="44" height="44"><span>MC2 Roues <span class="r">Paris</span></span></a>
+      <nav aria-label="Navigation principale"><ul id="menu">
+        <li><a href="index.html#zone">Zone</a></li>
+        <li><a href="index.html#comment-ca-se-passe">Comment ça se passe</a></li>
+        <li><a href="index.html#services">Services</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+        <li><a href="index.html#contact">Contact</a></li>
+      </ul></nav>
+      <a class="btn btn-red" href="tel:+33767338897" aria-label="Appeler le 07 67 33 88 97"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg><span>07 67 33 88 97</span></a>
+      <button class="burger" id="burger" type="button" aria-label="Menu" aria-controls="menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button>
     </div>
   </header>
 
-  <main class="wrap">
-    <span class="kicker">RGPD</span>
+  <main class="wrap legal">
     <h1>Politique de confidentialité</h1>
-    <p>MC2 Roues Paris attache une grande importance à la protection de vos données personnelles. Cette page explique quelles données sont collectées sur ce site, pourquoi, combien de temps elles sont conservées et comment exercer vos droits, conformément au Règlement (UE) 2016/679 (RGPD) et à la loi « Informatique et Libertés » du 6 janvier 1978 modifiée.</p>
+    <p>Cette page explique quelles données ce site utilise, pourquoi, combien de temps elles sont gardées et comment exercer vos droits, conformément au Règlement (UE) 2016/679 (RGPD) et à la loi « Informatique et Libertés » du 6 janvier 1978 modifiée.</p>
 
     <h2>Responsable du traitement</h2>
-    <div class="box">
-      <p>MC2 Roues (MC2 Roues Paris), entreprise individuelle Rachid El Arras-Pierquin, SIRET 834 962 615 00029, 51 rue de Ville d'Avray, 92310 Sèvres.<br>
-      Téléphone : <a href="tel:+33767338897">07 67 33 88 97</a><br>
-      Représentant : Rachid El Arras-Pierquin</p>
-    </div>
+    <p>MC2 Roues (MC2 Roues Paris), entreprise individuelle Rachid El Arras-Pierquin, SIRET 834 962 615 00029, 51 rue de Ville d'Avray, 92310 Sèvres. Téléphone : <a href="tel:+33767338897">07 67 33 88 97</a>.</p>
 
-    <h2>Données collectées</h2>
-    <p id="demande"><b>Formulaire « Demande de récupération ».</b> Si vous l'utilisez, vous nous transmettez : le type de véhicule, sa plaque d'immatriculation, sa marque et son modèle, votre besoin, et si vous le souhaitez sa cylindrée, son année et son kilométrage ; l'adresse de récupération (ou votre choix de déposer le véhicule au point de réception) et, si vous appuyez sur « Me localiser », votre position GPS ; le jour et l'heure souhaités ; votre nom, votre numéro de téléphone, votre adresse e-mail et votre message éventuel. Ces informations nous sont envoyées par e-mail, et un e-mail de confirmation vous est envoyé. Le site enregistre seulement le jour et l'heure du créneau choisi (sans votre nom ni vos coordonnées), pour afficher ce créneau comme déjà pris aux autres visiteurs ; cet enregistrement est effacé deux jours après la date du créneau. Vos informations servent uniquement à vous recontacter et à organiser la récupération de votre véhicule. Pour limiter les envois abusifs, le site garde pendant une heure au plus une empreinte chiffrée de votre adresse IP (jamais l'adresse elle-même), et pendant 24 heures une empreinte chiffrée de votre adresse e-mail (pour ne pas vous envoyer plusieurs confirmations en série). Les champs autres que la cylindrée, l'année, le kilométrage, la position et le message sont nécessaires pour traiter la demande ; sans eux, la demande ne peut pas être envoyée. Si le formulaire n'est pas disponible, il vous propose d'envoyer la même demande par WhatsApp ou SMS, depuis votre téléphone.</p>
-    <p>Vous pouvez aussi nous appeler, nous envoyer un SMS ou un message WhatsApp : ces échanges se font avec votre téléphone, en dehors du site. Les informations que vous nous donnez alors (nom, téléphone, adresse de récupération, marque et modèle du véhicule, panne ou travaux à faire) servent uniquement à traiter votre demande.</p>
-    <p>Le vérificateur de zone d'intervention fonctionne entièrement dans votre navigateur : la ville ou le code postal saisi n'est ni envoyé ni enregistré.</p>
+    <h2 id="demande">Demande de récupération</h2>
+    <p>Quand vous utilisez le formulaire, vous nous transmettez :</p>
+    <ul>
+      <li>votre véhicule : type, plaque d'immatriculation, marque, modèle, et si vous le souhaitez la cylindrée, l'année et le kilométrage ;</li>
+      <li>votre besoin, le jour et l'heure souhaités ;</li>
+      <li>l'adresse de récupération, ou votre choix de déposer le véhicule au point de réception ;</li>
+      <li>votre position GPS, seulement si vous appuyez sur « Me localiser » ;</li>
+      <li>votre nom, votre numéro de téléphone, votre adresse e-mail et votre message éventuel.</li>
+    </ul>
+    <p>Ces informations nous sont envoyées par e-mail, et un e-mail récapitulatif vous est adressé. Elles servent uniquement à vous recontacter et à organiser la récupération de votre véhicule. Elles sont nécessaires pour traiter la demande, sauf celles indiquées comme facultatives.</p>
+    <p>Le site garde seulement le jour et l'heure du créneau choisi, sans votre nom ni vos coordonnées, pour afficher ce créneau comme déjà pris. Contre les envois abusifs, il garde aussi une empreinte chiffrée de votre adresse IP (une heure au plus) et de votre adresse e-mail (24 heures), jamais les adresses elles-mêmes.</p>
+    <p>Si le formulaire n'est pas disponible, il vous propose d'envoyer la même demande par WhatsApp ou par SMS, depuis votre téléphone.</p>
 
-    <h3 id="assistant">Assistant « Une question ? »</h3>
-    <p>L'assistant est un outil automatique, sans conseiller humain et sans intelligence artificielle. Il répond uniquement à partir des informations du site : vos messages restent dans votre navigateur et ne sont ni envoyés ni enregistrés. N'y indiquez aucune donnée personnelle ou sensible : pour une demande, utilisez le formulaire de prise en charge ou appelez-nous.</p>
+    <h2>Appels, SMS et WhatsApp</h2>
+    <p>Ces échanges se font avec votre téléphone, en dehors du site. Les informations que vous nous donnez (nom, téléphone, adresse, véhicule, panne ou travaux à faire) servent uniquement à traiter votre demande.</p>
+
+    <h2>Carte de la zone</h2>
+    <p>La vérification de votre ville se fait dans votre navigateur : la ville ou le code postal saisi n'est ni envoyé ni enregistré.</p>
+
+    <h2 id="assistant">Assistant « Une question ? »</h2>
+    <p>L'assistant est un outil automatique, sans conseiller humain et sans intelligence artificielle. Il répond uniquement avec les informations du site : vos messages restent dans votre navigateur et ne sont ni envoyés ni enregistrés. N'y indiquez aucune donnée personnelle ; pour une demande, utilisez le formulaire « Demande de récupération » ou appelez-nous.</p>
 
     <h2>Finalités et bases légales</h2>
-    <div class="table-wrap" tabindex="0" role="region" aria-label="Tableau des finalités (faire défiler)">
+    <div class="table-wrap" tabindex="0" role="region" aria-label="Tableau des finalités">
       <table>
-        <thead><tr><th scope="col">Finalité</th><th scope="col">Base légale (art. 6 RGPD)</th></tr></thead>
+        <thead><tr><th scope="col">Finalité</th><th scope="col">Base légale (article 6 du RGPD)</th></tr></thead>
         <tbody>
-          <tr><td>Traiter votre demande de prise en charge, de récupération ou de devis (formulaire du site, téléphone, SMS ou WhatsApp) et vous recontacter</td><td>Mesures précontractuelles prises à votre demande (art. 6.1.b)</td></tr>
-          <tr><td>Récupérer et restituer le véhicule, réaliser l'intervention, établir le devis et la facture</td><td>Exécution du contrat (art. 6.1.b)</td></tr>
-          <tr><td>Conserver les factures et pièces comptables</td><td>Obligation légale (art. 6.1.c)</td></tr>
-          <tr><td>Limiter les envois abusifs du formulaire (empreinte chiffrée de l'adresse IP, une heure au plus)</td><td>Intérêt légitime : sécurité du site (art. 6.1.f)</td></tr>
-          <tr><td>Mesurer l'efficacité de nos annonces Google (seulement si vous acceptez les cookies de mesure)</td><td>Consentement (art. 6.1.a)</td></tr>
+          <tr><td>Traiter votre demande de récupération ou de devis (formulaire, téléphone, SMS ou WhatsApp) et vous recontacter</td><td>Mesures précontractuelles prises à votre demande (6.1.b)</td></tr>
+          <tr><td>Récupérer et restituer le véhicule, réaliser l'intervention, établir le devis et la facture</td><td>Exécution du contrat (6.1.b)</td></tr>
+          <tr><td>Conserver les factures et les pièces comptables</td><td>Obligation légale (6.1.c)</td></tr>
+          <tr><td>Limiter les envois abusifs du formulaire</td><td>Intérêt légitime : sécurité du site (6.1.f)</td></tr>
+          <tr><td>Mesurer l'efficacité de nos annonces Google, seulement si vous acceptez les cookies de mesure</td><td>Consentement (6.1.a)</td></tr>
         </tbody>
       </table>
     </div>
-    <p>Vos données ne sont jamais vendues. MC2 Roues Paris n'envoie pas de SMS ni d'emails publicitaires.</p>
+    <p>Vos données ne sont jamais vendues. MC2 Roues Paris n'envoie ni SMS ni e-mail publicitaire.</p>
 
     <h2>Durées de conservation</h2>
-    <p>Vos données sont conservées pendant les durées suivantes :</p>
     <ul>
-      <li>Demande restée sans suite (formulaire, appel ou message) : 3 ans à compter du dernier contact ;</li>
-      <li>Empreinte de l'adresse IP (protection du formulaire) : 1 heure au plus ; empreinte de l'adresse e-mail (confirmations) : 24 heures ;</li>
-      <li>Jour et heure d'un créneau choisi (sans donnée personnelle) : 2 jours après la date du créneau ;</li>
-      <li>Données clients (intervention réalisée) : durée de la relation commerciale puis 3 ans ;</li>
-      <li>Factures et pièces comptables : 10 ans (article L.123-22 du Code de commerce) ;</li>
-      <li>Cookies de mesure publicitaire : 13 mois au plus ; votre choix sur les cookies : 6 mois.</li>
+      <li>Demande restée sans suite (formulaire, appel ou message) : 3 ans après le dernier contact ;</li>
+      <li>Client (intervention réalisée) : durée de la relation commerciale, puis 3 ans ;</li>
+      <li>Factures et pièces comptables : 10 ans (article L.123-22 du Code de commerce) ;</li>
+      <li>Jour et heure d'un créneau choisi, sans donnée personnelle : 2 jours après la date du créneau ;</li>
+      <li>Empreinte de l'adresse IP : 1 heure au plus ; empreinte de l'adresse e-mail : 24 heures ;</li>
+      <li>Cookies de mesure publicitaire : 13 mois au plus ; votre choix sur les cookies : 6 mois.</li>
     </ul>
 
     <h2>Destinataires</h2>
     <ul>
-      <li>MC2 Roues Paris, seul destinataire de vos demandes ;</li>
-      <li>L'hébergeur du site et de la messagerie (indiqué dans les <a href="mentions-legales.html">mentions légales</a>), qui stocke techniquement les emails sans les utiliser ;</li>
-      <li>L'expert-comptable de l'entreprise, pour les seules pièces comptables (factures) ;</li>
-      <li>Google (Google Ads et Google Analytics), uniquement si vous acceptez les cookies de mesure publicitaire (voir ci-dessous) ;</li>
-      <li>Le cas échéant, les autorités habilitées, sur réquisition légale.</li>
+      <li>MC2 Roues Paris, qui traite vos demandes ;</li>
+      <li>l'hébergeur du site et le service de messagerie de l'entreprise (Google), qui stockent techniquement les données et les e-mails ;</li>
+      <li>l'expert-comptable de l'entreprise, pour les seules pièces comptables ;</li>
+      <li>Google (Google Ads et Google Analytics), uniquement si vous acceptez les cookies de mesure publicitaire ;</li>
+      <li>le cas échéant, les autorités habilitées, sur réquisition légale.</li>
     </ul>
-    <p>Transfert hors de l'Union européenne : aucun pour vos demandes. Si vous acceptez les cookies de mesure publicitaire, Google peut traiter des données aux États-Unis, dans le cadre du « Data Privacy Framework » UE – États-Unis.</p>
+    <p>Google peut traiter des données aux États-Unis, dans le cadre du « Data Privacy Framework » entre l'Union européenne et les États-Unis.</p>
 
     <h2>Sécurité</h2>
-    <p>MC2 Roues Paris met en œuvre des mesures techniques et organisationnelles adaptées (accès restreint, connexion chiffrée HTTPS) pour protéger vos données contre la perte, l'accès non autorisé ou la divulgation.</p>
+    <p>Le site utilise une connexion chiffrée (HTTPS) et un accès restreint, pour protéger vos données contre la perte, l'accès non autorisé ou la divulgation.</p>
 
     <h2>Vos droits</h2>
-    <p>Vous disposez d'un droit d'accès, de rectification, d'effacement, de limitation du traitement, d'opposition et de portabilité de vos données, ainsi que du droit de définir des directives relatives à leur sort après votre décès. Vous pouvez retirer à tout moment votre accord aux cookies de mesure publicitaire.</p>
-    <p>Pour les exercer, contactez-nous par téléphone au <a href="tel:+33767338897">07 67 33 88 97</a>, par e-mail à <span class="mail" data-u="contact" data-d="mc2roues.fr">contact (arobase) mc2roues.fr</span> ou par courrier au 51 rue de Ville d'Avray, 92310 Sèvres, en précisant votre demande. Une réponse vous sera apportée dans un délai d'un mois.</p>
-    <p>Si vous estimez, après nous avoir contactés, que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la <b>CNIL</b> : 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07 – <a href="https://www.cnil.fr" rel="noopener">www.cnil.fr</a>.</p>
+    <p>Vous pouvez demander l'accès à vos données, leur rectification, leur effacement, la limitation de leur traitement ou leur portabilité, vous opposer à leur traitement et donner des directives sur leur sort après votre décès. Vous pouvez aussi retirer à tout moment votre accord aux cookies de mesure publicitaire.</p>
+    <p>Pour exercer ces droits, contactez-nous par téléphone au <a href="tel:+33767338897">07 67 33 88 97</a>, par e-mail à <span class="mail" data-u="contact" data-d="mc2roues.fr">contact (arobase) mc2roues.fr</span> ou par courrier au 51 rue de Ville d'Avray, 92310 Sèvres. Nous vous répondons dans un délai d'un mois.</p>
+    <p>Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL, 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07 (<a href="https://www.cnil.fr" rel="noopener">www.cnil.fr</a>).</p>
 
-    <h2 id="cookies">Cookies et traceurs</h2>
-    <p><b>Sans votre accord, ce site ne dépose aucun cookie publicitaire, de mesure d'audience ou de réseau social.</b> À votre première visite, un bandeau vous laisse le choix : <b>Tout accepter</b>, <b>Tout refuser</b> (aussi simple que d'accepter) ou <b>Personnaliser</b>. Refuser ne change rien à l'utilisation du site.</p>
-    <h3>Cookies de mesure publicitaire (seulement si vous les acceptez)</h3>
-    <p>MC2 Roues Paris diffuse des annonces sur Google. Si vous les acceptez, les outils <b>Google Ads</b> et <b>Google Analytics</b> (Google Ireland Limited) déposent des cookies et reçoivent des informations de navigation (pages vues, provenance de la visite depuis une annonce, clic sur le numéro de téléphone, sur un bouton SMS ou WhatsApp — <b>jamais le contenu de vos échanges</b>), ainsi que votre adresse IP et des informations techniques sur votre appareil. Finalité : savoir quelles annonces amènent réellement des clients et adapter nos publicités. Ces cookies sont conservés au plus 13 mois. Avant votre accord, aucun outil Google n'est chargé (mode « consentement » de Google en version de base). Pour en savoir plus sur l'utilisation des données par Google : <a href="https://policies.google.com/technologies/partner-sites?hl=fr" rel="noopener">policies.google.com</a>.</p>
-    <p>Votre choix est conservé 6 mois dans votre navigateur (stockage local, sans cookie), puis la question vous est reposée.</p>
-    <p>Un stockage strictement technique peut aussi intervenir, nécessaire au fonctionnement du site : la mise en cache habituelle des fichiers par votre navigateur, l'enregistrement de votre choix sur les cookies, et une mention indiquant que l'animation d'ouverture a déjà été vue pendant votre visite (effacée à la fermeture de l'onglet). Il ne contient aucune donnée personnelle et est exempté de consentement (article 82 de la loi Informatique et Libertés).</p>
-    <h3>Ressources externes</h3>
-    <p>Les polices de caractères, les animations, les vidéos et la carte de la zone d'intervention sont hébergées sur le site lui-même : aucune requête n'est faite vers Google ni vers un réseau de diffusion tiers. Seules quelques fonctions font appel à des services tiers, qui reçoivent à cette occasion votre adresse IP, comme pour toute page web :</p>
+    <h2 id="cookies">Cookies</h2>
+    <p>Sans votre accord, ce site ne dépose aucun cookie publicitaire, de mesure d'audience ou de réseau social. À votre première visite, un bandeau vous laisse le choix : « Tout accepter », « Tout refuser » ou « Personnaliser ». Refuser ne change rien à l'utilisation du site.</p>
+    <h3>Cookies de mesure publicitaire, seulement si vous les acceptez</h3>
+    <p>MC2 Roues Paris diffuse des annonces sur Google. Avec votre accord, Google Ads et Google Analytics (Google Ireland Limited) déposent des cookies et reçoivent des informations de navigation : pages vues, visite venue d'une annonce, clic sur le numéro de téléphone, sur SMS ou sur WhatsApp, demande envoyée. Ils reçoivent aussi votre adresse IP et des informations techniques sur votre appareil, jamais le contenu de vos échanges.</p>
+    <p>Ces cookies servent à savoir quelles annonces nous amènent des clients. Ils sont conservés 13 mois au plus. Avant votre accord, aucun outil Google n'est chargé. Pour en savoir plus : <a href="https://policies.google.com/technologies/partner-sites?hl=fr" rel="noopener">utilisation des données par Google</a>.</p>
+    <h3>Stockage technique, sans accord nécessaire</h3>
+    <p>Votre navigateur garde aussi, sans aucune donnée personnelle : les fichiers du site en cache, votre choix sur les cookies (6 mois), le fait que l'animation d'ouverture a déjà été vue et votre choix de mettre le fond en pause (effacés à la fermeture de l'onglet). Ce stockage est exempté de consentement (article 82 de la loi Informatique et Libertés).</p>
+    <h3>Changer d'avis</h3>
+    <p>Cliquez sur « Gestion des cookies » en bas de chaque page : retirer votre accord arrête aussitôt la mesure. Vous pouvez aussi effacer les données du site dans les réglages de votre navigateur.</p>
+
+    <h2>Services extérieurs</h2>
+    <p>Les polices, les animations, les vidéos et les cartes sont hébergées sur le site lui-même. Quelques fonctions font appel à d'autres services, qui reçoivent alors votre adresse IP :</p>
     <ul>
-      <li>les liens « Itinéraire », « Avis Google » et WhatsApp ouvrent les sites ou applications de Google et de WhatsApp, seulement si vous cliquez dessus ;</li>
-      <li>vidéos YouTube ou TikTok de la partie « Vidéos », si elle est utilisée : rien n'est chargé depuis ces plateformes tant que vous ne cliquez pas sur la vidéo (YouTube est alors lu en mode « confidentialité renforcée ») ;</li>
-      <li>uniquement si vous acceptez les cookies de mesure publicitaire : Google (Google Ads et Google Analytics, voir ci-dessus).</li>
+      <li>les liens « Itinéraire », « Avis Google » et WhatsApp ouvrent Google ou WhatsApp, seulement si vous cliquez dessus ;</li>
+      <li>les vidéos YouTube ou TikTok, s'il y en a, ne sont chargées qu'au clic (YouTube en mode « confidentialité renforcée ») ;</li>
+      <li>Google Ads et Google Analytics, uniquement si vous acceptez les cookies de mesure publicitaire.</li>
     </ul>
-    <h3>Gestion des cookies</h3>
-    <p>Vous pouvez changer d'avis à tout moment, aussi facilement que vous avez fait votre choix : cliquez sur <b>« Gestion des cookies »</b> en bas de chaque page. Retirer votre accord arrête aussitôt la mesure. Vous pouvez aussi supprimer les données stockées par votre navigateur depuis ses paramètres (rubrique « Confidentialité » ou « Cookies et données de site »).</p>
 
     <h2>Mise à jour</h2>
-    <p>Cette politique peut évoluer. Dernière mise à jour : 14 décembre 2026.</p>
+    <p>Cette politique peut évoluer. Dernière mise à jour : 24 décembre 2026.</p>
   </main>
 
-  <footer>
+  <footer class="site-foot">
     <div class="wrap">
-      <ul>
-        <li><a href="index.html">Accueil</a></li>
-        <li><a href="services/recuperation.html">Récupération et restitution</a></li>
-        <li><a href="zones/sevres.html">Sèvres</a></li>
-        <li><a href="mentions-legales.html">Mentions légales</a></li>
-        <li><a href="confidentialite.html" aria-current="page">Politique de confidentialité</a></li>
-        <li><a href="#cookies">Gestion des cookies</a></li>
-      </ul>
+      <div class="foot-grid">
+        <div>
+          <a class="logo" href="index.html"><span>MC2 Roues <span class="r">Paris</span></span></a>
+          <address>Point de réception (sur appel)<br>51 rue de Ville d'Avray<br>92310 Sèvres<br><a href="tel:+33767338897">07 67 33 88 97</a><br>Lundi au samedi<br>9h00–13h00 et 14h00–23h00</address>
+        </div>
+        <nav aria-label="Zones d'intervention"><h2>Zones d'intervention</h2><ul>
+          <li><a href="zones/sevres.html">Sèvres</a></li>
+          <li><a href="zones/meudon.html">Meudon</a></li>
+          <li><a href="zones/boulogne-billancourt.html">Boulogne-Billancourt</a></li>
+          <li><a href="zones/issy-les-moulineaux.html">Issy-les-Moulineaux</a></li>
+          <li><a href="zones/saint-cloud.html">Saint-Cloud</a></li>
+          <li><a href="zones/ville-d-avray.html">Ville-d'Avray</a></li>
+          <li><a href="zones/chaville.html">Chaville</a></li>
+          <li><a href="zones/versailles.html">Versailles</a></li>
+          <li><a href="zones/rueil-malmaison.html">Rueil-Malmaison</a></li>
+          <li><a href="zones/nanterre.html">Nanterre</a></li>
+          <li><a href="zones/suresnes.html">Suresnes</a></li>
+          <li><a href="zones/puteaux.html">Puteaux</a></li>
+          <li><a href="zones/courbevoie.html">Courbevoie</a></li>
+          <li><a href="zones/garches.html">Garches</a></li>
+          <li><a href="zones/clamart.html">Clamart</a></li>
+          <li><a href="zones/velizy-villacoublay.html">Vélizy-Villacoublay</a></li>
+          <li><a href="zones/viroflay.html">Viroflay</a></li>
+          <li><a href="zones/saint-germain-en-laye.html">Saint-Germain-en-Laye</a></li>
+          <li><a href="zones/le-chesnay-rocquencourt.html">Le Chesnay-Rocquencourt</a></li>
+        </ul></nav>
+        <nav aria-label="Nos services"><h2>Nos services</h2><ul>
+          <li><a href="services/recuperation.html">Récupération et restitution</a></li>
+          <li><a href="services/entretien.html">Entretien et révision</a></li>
+          <li><a href="services/reparation.html">Réparation mécanique</a></li>
+          <li><a href="services/freinage-pneus.html">Freinage et pneus</a></li>
+          <li><a href="services/scooters.html">Scooters</a></li>
+        </ul></nav>
+        <nav aria-label="Informations légales"><h2>Informations</h2><ul>
+          <li><a href="index.html#contact">Nous contacter</a></li>
+          <li><a href="mentions-legales.html">Mentions légales</a></li>
+          <li><a href="confidentialite.html" aria-current="page">Politique de confidentialité</a></li>
+          <li><a href="confidentialite.html#cookies">Gestion des cookies</a></li>
+        </ul></nav>
+      </div>
+      <p class="foot-bottom">© <span data-year>2026</span> MC2 Roues Paris · Récupération et réparation de motos dans l'ouest parisien</p>
     </div>
   </footer>
-  <script>
-    // Email reconstitué à l'affichage (protection contre les robots qui collectent les adresses)
-    document.querySelectorAll('.mail').forEach(function (m) { var a = document.createElement('a'), e = m.dataset.u + '@' + m.dataset.d; a.href = 'mailto:' + e; a.textContent = e; m.replaceChildren(a); });
-  </script>
+  <nav class="barre" aria-label="Nous joindre">
+    <a class="or" href="tel:+33767338897"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C10.6 21 3 13.4 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>Appeler</a>
+    <a href="sms:+33767338897"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm3 5v2h10V9H7z"/></svg>SMS</a>
+    <a href="https://wa.me/33767338897" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.6.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3a.5.5 0 0 0 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 2.9 2.9 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.4 3.9c1.6.7 2.3.8 3.1.6a2.7 2.7 0 0 0 1.7-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3z"/></svg>WhatsApp</a>
+  </nav>
+  <script src="assets/pages.js" defer></script>
 </body>
 </html>

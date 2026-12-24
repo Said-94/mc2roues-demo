@@ -3,7 +3,7 @@
  *  - Avant l'accord : aucun outil Google n'est chargé, aucun cookie (mode « consentement » de Google, version de base).
  *  - « Tout refuser » (ou « Continuer sans accepter », en haut) est aussi simple que « Tout accepter » ; « Personnaliser » permet de choisir ; « Gestion des cookies »
  *    (bas de page) rouvre le choix. Choix gardé 6 mois dans le navigateur (stockage local), puis redemandé.
- *  - Mesures envoyées (accord donné) : clic sur un numéro de téléphone, clic WhatsApp, demande de rendez-vous envoyée.
+ *  - Mesures envoyées (accord donné) : clic sur un numéro de téléphone, clic SMS ou WhatsApp, demande de récupération envoyée.
  * Réglages (codes Google) : WordPress → Réglages → MC2 Roues Paris, transmis par les attributs data-* de ce script.
  */
 (function () {
@@ -41,7 +41,7 @@
     document.head.appendChild(s);
     gtag('js', new Date());
     if (cfg.aw) gtag('config', cfg.aw);
-    if (cfg.ga) gtag('config', cfg.ga);
+    if (cfg.ga) gtag('config', cfg.ga, { cookie_expires: 33696000, cookie_update: false }); // 390 jours, jamais prolongés (Google : 24 mois par défaut)
   }
   function revoke() {
     granted = false;
@@ -70,7 +70,7 @@
     else if (/^sms:/i.test(h)) track('contact', 'sms');
     else if (/(^whatsapp:|\/\/(wa\.me|api\.whatsapp\.com|web\.whatsapp\.com)\/)/i.test(h)) track('contact', 'whatsapp');
   }, true);
-  // Demande de rendez-vous réellement acceptée par le site (réponse « ok » du service /m2-rdv)
+  // Demande de récupération réellement acceptée par le site (réponse « ok » du service /m2-demande)
   if (window.fetch) {
     var f0 = window.fetch;
     window.fetch = function (input, init) {
@@ -117,7 +117,7 @@
     box = document.createElement('div');
     box.id = 'mc-ck'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'false'); box.setAttribute('aria-labelledby', 'mc-ck-t');
     box.innerHTML = '<div class="mc-ck-h"><h2 id="mc-ck-t">Cookies</h2><button type="button" class="mc-ck-c" data-a="0">Continuer sans accepter →</button></div>'
-      + '<p>Avec votre accord, nous utilisons des cookies Google (Google Ads, Google Analytics) pour savoir si nos annonces vous ont amené jusqu\'à nous (appel, WhatsApp, demande de rendez-vous). Refuser ne change rien au site. <a href="' + cfg.pol.replace(/"/g, '') + '">En savoir plus</a></p>'
+      + '<p>Avec votre accord, nous utilisons des cookies Google (Google Ads, Google Analytics) pour savoir si nos annonces vous ont amené jusqu\'à nous (appel, SMS, WhatsApp, demande de récupération). Refuser ne change rien au site. <a href="' + cfg.pol.replace(/"/g, '') + '">En savoir plus</a></p>'
       + '<div class="mc-ck-p"' + (open ? '' : ' hidden') + '><label><input type="checkbox" id="mc-ck-ads"' + (c && c.ads ? ' checked' : '') + '><span>Mesure de l\'efficacité de nos publicités'
       + '<span class="mc-ck-s">Google Ads et Google Analytics (Google Ireland). Cookies conservés 13 mois au plus.</span></span></label>'
       + '<label><input type="checkbox" checked disabled><span>Fonctionnement du site<span class="mc-ck-s">Indispensable, sans cookie de suivi (toujours actif).</span></span></label></div>'

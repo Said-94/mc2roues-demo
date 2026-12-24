@@ -1,4 +1,4 @@
-/* Fond animé MC2 Roues Paris (motion design, de jour) : le Ducato roule dans Paris.
+/* Fond animé MC2 Roues Paris (motion design, de jour) : le camion noir roule dans Paris.
    Chaque élément bouge pour de vrai : roues, rue, route, nuages, oiseaux, feuilles, gyrophares. Sans fin, donc sans coupure de boucle. */
 function mc2FondAnime(canvas, dossier, v) {
   const g = canvas.getContext('2d');
@@ -17,11 +17,13 @@ function mc2FondAnime(canvas, dossier, v) {
   addEventListener('scroll', () => { if (!(REDUCE || pause) || defile || prets < noms.length) return; defile = requestAnimationFrame(() => { defile = 0; dessine(0); }); }, { passive: true });
   function relance() { if (tourne || pause || REDUCE || !actif || prets < noms.length) return; tourne = true; last = performance.now(); requestAnimationFrame(boucle); }
   document.addEventListener('visibilitychange', () => { actif = !document.hidden; relance(); });
+  // Bouton Pause : arrête aussi les vidéos des étapes, les avis qui défilent et les points lumineux (index.html, « m2-pause »)
+  const dire = () => { document.documentElement.classList.toggle('m2-pause', pause); document.dispatchEvent(new CustomEvent('m2:pause')); };
   if (!REDUCE) {
     const b = document.createElement('button'), ic = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">'; b.type = 'button'; b.className = 'bg-pause';
-    const etat = () => { b.setAttribute('aria-label', pause ? "Relancer l'animation du fond" : "Mettre l'animation du fond en pause"); b.innerHTML = ic + (pause ? '<path d="M8 5v14l11-7z"/>' : '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>') + '</svg>'; };
-    b.addEventListener('click', () => { pause = !pause; try { if (pause) sessionStorage.setItem('m2fond', 'pause'); else sessionStorage.removeItem('m2fond'); } catch (e) {} etat(); relance(); });
-    etat(); document.body.appendChild(b);
+    const etat = () => { b.setAttribute('aria-label', pause ? 'Relancer les animations' : 'Mettre les animations en pause'); b.innerHTML = ic + (pause ? '<path d="M8 5v14l11-7z"/>' : '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>') + '</svg>'; };
+    b.addEventListener('click', () => { pause = !pause; try { if (pause) sessionStorage.setItem('m2fond', 'pause'); else sessionStorage.removeItem('m2fond'); } catch (e) {} etat(); dire(); relance(); });
+    etat(); dire(); document.body.appendChild(b);
   }
 
   const mod = (a, n) => ((a % n) + n) % n;
@@ -34,9 +36,12 @@ function mc2FondAnime(canvas, dossier, v) {
 
   function tuiles(im, x, y, h) { const w = im.width * h / im.height; const p = Math.floor(w); for (let a = -mod(x, p); a < W; a += p) g.drawImage(im, a, y, p + 1.5, h); }
 
+  let cout = 0, saute = false; // temps de dessin moyen (ms)
   function boucle(now) {
     if (!actif || pause) { tourne = false; return; }
-    const dt = Math.min(.05, (now - last) / 1000); last = now; dessine(dt); requestAnimationFrame(boucle);
+    // appareil lent, ou bas de page (fond presque caché) : une image sur deux, pour la batterie
+    if ((cout > 8 || scrollY > H) && (saute = !saute)) { requestAnimationFrame(boucle); return; }
+    const dt = Math.min(.05, (now - last) / 1000), a = performance.now(); last = now; dessine(dt); cout += (performance.now() - a - cout) * .05; requestAnimationFrame(boucle);
   }
   function dessine(dt) {
     const mobile = W < 700, sol = H * .8, cw = mobile ? Math.min(W * 1.06, H * .62) : Math.min(W * .45, H * .82), e = cw / 1672;

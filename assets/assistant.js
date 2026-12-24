@@ -1,11 +1,8 @@
 /*
  * Assistant MC2 Roues Paris — chargé seulement au premier clic sur « Une question ? ».
  *
- * Deux modes :
- *  1. Assistant intégré (par défaut) : répond à partir des informations du site, sans IA
- *     et sans rien envoyer à un serveur. Il n'invente ni prix, ni délai, ni promotion.
- *  2. Mode IA : si SITE.aiEndpoint est renseigné (voir ai-proxy/README.md), les messages
- *     sont envoyés au proxy. En cas d'erreur, l'assistant intégré prend le relais.
+ * Il répond à partir des informations du site, sans IA et sans rien envoyer à un serveur.
+ * Il n'invente ni prix, ni délai, ni promotion.
  *
  * Objectif : amener le client à appeler (ou à envoyer un SMS / WhatsApp), pas l'aider à
  * réparer lui-même. Chaque réponse se termine par des actions concrètes.
@@ -14,14 +11,12 @@
   'use strict';
   if (window.MCAssistant) return;
   const MC = window.MC || {};
-  const SITE = MC.SITE || { phone: '07 67 33 88 97', tel: '+33767338897', aiEndpoint: '' };
-  const ZONE = MC.ZONE || {};
+  const SITE = MC.SITE || { phone: '07 67 33 88 97', tel: '+33767338897' };
   const HOURS = MC.HOURS || [];
   const BRANDS = MC.BRANDS || [];
   const PHONE = SITE.phone, TEL = SITE.tel;
   const ADDRESS = "51 rue de Ville d'Avray, 92310 Sèvres";
   const MAPS = 'https://www.google.com/maps/dir/?api=1&destination=51+rue+de+Ville+d%27Avray+92310+S%C3%A8vres';
-  const AI = /^https:\/\//.test(SITE.aiEndpoint || '');
 
   // ---------- Styles (injectés ici pour ne rien charger avant l'ouverture) ----------
   const css = `
@@ -31,31 +26,29 @@
   .mc-chat[hidden] { display: none; }
   .mc-head { display: flex; align-items: center; gap: 12px; padding: 14px 14px 12px 18px; border-bottom: 1px solid #74405a; background: #3a101e; }
   .mc-head h2 { font-size: 1rem; line-height: 1.2; font-weight: 800; }
-  .mc-head h2 b { font-family: 'Playfair Display', sans-serif; color: #e2bd6c; font-weight: 900; }
+  .mc-head h2 b { font-family: 'Playfair Display', Georgia, serif; color: #e2bd6c; font-weight: 900; }
   .mc-head p { font-size: .76rem; color: #d9c3c9; margin-top: 2px; }
   .mc-head > div { flex: 1; min-width: 0; }
-  .mc-x { width: 38px; height: 38px; border-radius: 50%; border: 1px solid #74405a; background: transparent; color: #f7ece5; font-size: 1.3rem; line-height: 1; cursor: pointer; flex-shrink: 0; }
+  .mc-x { width: 44px; height: 44px; border-radius: 50%; border: 1px solid #74405a; background: transparent; color: #f7ece5; font-size: 1.3rem; line-height: 1; cursor: pointer; flex-shrink: 0; }
   .mc-x:hover { border-color: #cc9c40; }
   .mc-log { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; overscroll-behavior: contain; }
   .mc-msg { max-width: 88%; padding: 11px 14px; border-radius: 16px; font-size: .94rem; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
   .mc-bot { align-self: flex-start; background: #4a1628; border-bottom-left-radius: 6px; }
   .mc-user { align-self: flex-end; background: #cc9c40; color: #2a0a17; border-bottom-right-radius: 6px; }
   .mc-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-  .mc-act { display: inline-flex; align-items: center; padding: 7px 13px; border-radius: 999px; font: inherit; font-size: .84rem; font-weight: 800; cursor: pointer;
+  .mc-act { display: inline-flex; align-items: center; min-height: 44px; padding: 7px 15px; border-radius: 999px; font: inherit; font-size: .84rem; font-weight: 800; cursor: pointer;
     border: 1px solid #5a1d33; background: transparent; color: #f7ece5; text-decoration: none; }
   .mc-act:hover { border-color: #cc9c40; }
   .mc-act.primary { background: #cc9c40; border-color: #cc9c40; color: #2a0a17; }
   .mc-act.primary:hover { background: #b0852f; }
   .mc-chips { display: flex; gap: 8px; padding: 0 16px 10px; overflow-x: auto; scrollbar-width: none; }
-  .mc-chips button { flex-shrink: 0; padding: 7px 12px; border-radius: 999px; border: 1px solid #74405a; background: #3a101e; color: #ead9dd; font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; }
+  .mc-chips button { flex-shrink: 0; min-height: 44px; padding: 7px 14px; border-radius: 999px; border: 1px solid #74405a; background: #3a101e; color: #ead9dd; font: inherit; font-size: .82rem; font-weight: 700; cursor: pointer; }
   .mc-chips button:hover { border-color: #cc9c40; color: #fff; }
   .mc-form { display: flex; gap: 8px; padding: 12px; border-top: 1px solid #74405a; background: #3a101e; }
   .mc-form input { flex: 1; min-width: 0; font: inherit; color: #f7ece5; background: #2a0b16; border: 1px solid #74405a; border-radius: 999px; padding: 11px 16px; }
   .mc-form input:focus { outline: none; border-color: #cc9c40; }
   .mc-form button { border: 0; border-radius: 999px; background: #cc9c40; color: #2a0a17; font: inherit; font-weight: 800; padding: 0 18px; cursor: pointer; }
-  .mc-form button:disabled { opacity: .6; cursor: wait; }
   .mc-note { font-size: .72rem; color: #c9adb5; padding: 0 16px 10px; }
-  .mc-typing { align-self: flex-start; color: #d9c3c9; font-size: .85rem; padding: 4px 6px; }
   .mc-chat :focus-visible { outline: 2px solid #ffd98a; outline-offset: 2px; }
   @media (max-width: 768px) {
     .mc-chat { left: 8px; right: 8px; width: auto; bottom: calc(80px + env(safe-area-inset-bottom)); height: min(560px, calc(100vh - 100px - env(safe-area-inset-bottom)));
@@ -75,23 +68,20 @@
   box.id = 'mc-chat';
   box.hidden = true;
   box.setAttribute('role', 'dialog');
-  box.setAttribute('data-lenis-prevent', ''); // le défilement doux (Lenis) laisse la molette au panneau
-  box.setAttribute('aria-modal', 'true');
+   box.setAttribute('aria-modal', 'true');
   box.setAttribute('aria-labelledby', 'mc-title');
   box.setAttribute('aria-describedby', 'mc-sub');
   box.innerHTML = `
     <div class="mc-head">
       <div>
         <h2 id="mc-title"><b>MC2</b> Roues Paris · Assistant</h2>
-        <p id="mc-sub">Assistant automatique · ${AI ? "messages traités par un fournisseur d'IA" : 'réponses tirées des informations du site'}</p>
+        <p id="mc-sub">Assistant automatique · réponses tirées des informations du site</p>
       </div>
       <button type="button" class="mc-x" aria-label="Fermer l'assistant">×</button>
     </div>
-    <div class="mc-log" data-lenis-prevent role="log" aria-live="polite" aria-relevant="additions"></div>
+    <div class="mc-log" role="log" aria-live="polite" aria-relevant="additions"></div>
     <div class="mc-chips" role="group" aria-label="Questions fréquentes"></div>
-    <p class="mc-note">${AI
-      ? "Vos messages sont transmis à un fournisseur d'IA pour générer la réponse. N'y indiquez aucune donnée sensible. <a href=\"confidentialite.html#assistant\" style=\"color:inherit\">En savoir plus</a>"
-      : "Pour un diagnostic fiable, rien ne remplace l'avis d'un technicien."}</p>
+    <p class="mc-note">Pour un diagnostic fiable, rien ne remplace l'avis d'un technicien.</p>
     <form class="mc-form" autocomplete="off">
       <label for="mc-in" class="sr-only">Votre question</label>
       <input id="mc-in" maxlength="500" placeholder="Posez votre question…" enterkeyhint="send">
@@ -99,11 +89,11 @@
     </form>`;
   document.body.append(box);
   const log = box.querySelector('.mc-log'), chips = box.querySelector('.mc-chips');
-  const formEl = box.querySelector('.mc-form'), input = box.querySelector('#mc-in'), sendBtn = formEl.querySelector('button');
+  const formEl = box.querySelector('.mc-form'), input = box.querySelector('#mc-in');
   const opener = document.getElementById('chat-btn');
 
   // ---------- Normalisation et correspondance approximative ----------
-  const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[’']/g, ' ').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
+  const norm = s => String(s).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[’']/g, ' ').replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
   const lev = (a, b) => {
     if (Math.abs(a.length - b.length) > 1) return 2;
     const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
@@ -122,17 +112,18 @@
   };
 
   // ---------- Faits du site ----------
-  const DAYS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
   function openNow() {
     try {
-      const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
-      const get = t => parts.find(p => p.type === t).value;
-      const day = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(get('weekday'));
-      const mins = (+get('hour') % 24) * 60 + +get('minute');
+      const parts = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Paris', year: 'numeric', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }).formatToParts(new Date());
+      const get = t => +parts.find(p => p.type === t).value;
+      const day = new Date(Date.UTC(get('year'), get('month') - 1, get('day'))).getUTCDay();
+      const mins = (get('hour') % 24) * 60 + get('minute');
       const h = HOURS[day] || [];
-      return { open: h.some(([o, c]) => mins >= o && mins < c), day };
+      return { open: h.some(([o, c]) => mins >= o && mins < c), ferie: !!(h.length && MC.ferie && MC.ferie(get('year'), get('month'), get('day'))) };
     } catch (e) { return null; }
   }
+  // Phrase « en ce moment » : ouvert, fermé ou jour férié (horaires non promis)
+  const now = (o, ouvert, ferme) => !o ? '' : '\n\n' + (o.ferie ? `Aujourd'hui est un jour férié : appelez-nous au ${PHONE} pour savoir si nous sommes disponibles.` : o.open ? ouvert : ferme);
   const REASONS = "Chez MC2 Roues Paris, nous venons chercher votre moto, toutes marques, elle est prise en charge en atelier puis nous vous la ramenons. Le prix est fixé après un diagnostic, avec un devis que vous validez.";
   const HOURS_TXT = 'du lundi au samedi de 9h00 à 13h00 et de 14h00 à 23h00';
   const ZONE_TXT = MC.ZONE_TXT || 'les Hauts-de-Seine (92) et les Yvelines (78)';
@@ -164,7 +155,7 @@
     { kw: ['voyant', 'temoin', 'allume', 'tableau de bord', 'code erreur'], causes: 'un capteur, l\'injection, la charge de la batterie ou un entretien à faire', inter: 'Diagnostic' },
     { kw: ['embrayage', 'patine', 'broute', 'vitesse', 'boite', 'passe mal', 'point mort'], causes: 'embrayage, câble ou commande, ou boîte de vitesses', inter: 'Réparation' },
     { kw: ['chaine', 'kit chaine', 'couronne', 'pignon', 'saute'], causes: 'chaîne détendue ou usée, pignon ou couronne', inter: 'Entretien' },
-    { kw: ['pneu', 'crevaison', 'creve', 'creve', 'degonfle', 'a plat', 'roue'], causes: 'crevaison, valve, pneu usé ou abîmé', inter: 'Pneus' },
+    { kw: ['pneu', 'crevaison', 'creve', 'degonfle', 'a plat', 'roue'], causes: 'crevaison, valve, pneu usé ou abîmé', inter: 'Pneus' },
     { kw: ['puissance', 'baisse de regime', 'accelere mal', 'trou a l acceleration', 'n avance', 'perd de la', 'courroie', 'variateur'], causes: 'alimentation, filtre à air, bougies ou, sur un scooter, la transmission (courroie, variateur)', inter: 'Diagnostic' },
     { kw: ['electrique', 'phare', 'feu avant', 'feu arriere', 'feu stop', 'feu de', 'feux', 'mon feu', 'feu ne', 'feu grille', 'feu casse', 'feu est grille', 'feu est casse', 'clignotant', 'klaxon', 'ampoule', 'fusible'], causes: 'ampoule, fusible, faisceau ou régulateur', inter: 'Réparation' }
   ];
@@ -174,6 +165,7 @@
     { id: 'panne', kw: ['panne', 'en panne', 'en rade', 'depanner', 'depannage', 'remorquer', 'remorquage', 'bloque', 'immobilise', 'accident', 'chute', 'suis tombe', 'suis tombee', 'est tombe', 'est tombee', 'tombe de', 'tombee de', 'au bord de la route', 'urgence', 'urgent', 'chez moi', 'a domicile', 'venir chercher'] },
     { id: 'zone', kw: ['zone', 'departement', 'secteur', 'intervenez', 'vous venez', 'jusqu a', 'paris', 'essonne', 'seine et marne', 'val de marne', 'hauts de seine', 'seine saint denis', 'yvelines', 'val d oise'] },
     { id: 'prix', kw: ['prix', 'tarif', 'cout', 'coute', 'combien', 'cher', 'devis', 'estimation', 'promo', 'promotion', 'reduction', 'remise'] },
+    { id: 'delai', kw: ['combien de temps', 'combien de jours', 'delai', 'delais', 'duree', 'quand sera', 'quand est ce que ma', 'temps de reparation'] },
     { id: 'paiement', kw: ['paiement', 'payer', 'carte bancaire', 'carte bleue', 'cb', 'en liquide', 'en especes', 'especes', 'cheque', 'paypal', 'plusieurs fois', 'revolut', 'virement', 'sans contact', 'credit'] },
     { id: 'garantie', kw: ['garantie', 'garanti', 'garanties', 'sav'] },
     { id: 'horaires', kw: ['horaire', 'horaires', 'heure', 'ouvert', 'ouverture', 'ferme', 'fermeture', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi', 'dimanche', 'aujourd hui', 'demain', 'quand'] },
@@ -195,7 +187,9 @@
     const text = norm(raw).replace(/\bchutes? de (regime|puissance|tension|pression|compression)\b/g, 'baisse de $1');
     const words = text.split(' ');
     // Véhicules électriques : non pris en charge (avant toute autre réponse, sinon « électrique » serait compris comme une panne électrique)
-    if (/\b(scooters?|motos?|trottinettes?|velos?|deux roues) electriques?\b|\btrottinettes?\b/.test(text)) return { text: `Les scooters, motos et trottinettes électriques ne sont pas pris en charge. Nous intervenons sur les motos et scooters thermiques, de toutes marques.`, actions: [A.call()] };
+    if (/\b(scooters?|motos?|trottinettes?|velos?|deux roues) electriques?\b|\btrottinettes?\b/.test(text)) return { text: `Les scooters électriques ne sont pas pris en charge. Nous intervenons sur les motos et scooters thermiques, de toutes marques. Pour un autre véhicule électrique, appelez-nous.`, actions: [A.call()] };
+    // Contrôle technique : fait par un centre agréé, jamais par un réparateur
+    if (/\bcontroles? techniques?\b/.test(text)) return { text: `Le contrôle technique se passe dans un centre agréé, pas chez un réparateur. Nous pouvons en revanche entretenir ou réparer votre moto avant le passage, ou corriger les défauts relevés : appelez-nous pour en parler.`, actions: [A.call(), A.book(''), A.wa()].filter(Boolean) };
     // Code postal : 5 chiffres plausibles (01 à 95, 97, 98) et pas un kilométrage (« 12000 km », « 25000 bornes »)
     const cpm = text.match(/\b(\d{5})\b(?!\s*(km|kms|kilometre|borne))/);
     const cp = cpm && /^(0[1-9]|[1-8]\d|9[0-5]|97|98)/.test(cpm[1]) ? cpm[1] : null;
@@ -224,7 +218,7 @@
     // 3. Symptôme décrit : écoute, causes générales, sécurité, puis récupération
     // Question sur un service (« vous faites les pneus ? ») : ce n'est pas un symptôme décrit
     const service = /\b(vous faites|faites vous|vous reparez|reparez vous|vous changez|changez vous|vous montez|montez vous|vous remplacez|remplacez vous|vous proposez|proposez vous|faire monter|faire changer|monter des)\b/.test(text);
-    if (sym.length && !(service && !safety) && !(score.prix && !safety) && !(score.panne && !safety)) {
+    if (sym.length && !(service && !safety) && !(score.prix && !safety) && !(score.delai && !safety) && !(score.panne && !safety)) {
       const s = sym[0];
       const intro = safety
         ? `${urgent}Merci de nous avoir décrit le problème. Par sécurité, ne roulez pas avec la moto dans cet état : mettez-vous à l'abri de la circulation. Appelez-nous : nous venons chercher la moto avec notre camion à hayon, dans ${ZONE_TXT}.`
@@ -236,7 +230,7 @@
     // Question sur un service (« vous faites les pneus ? ») : réponse générale, sans prix
     if (service && !score.prix && !score.panne && !['adresse', 'horaires', 'sansrdv', 'rdv', 'paiement', 'garantie', 'contact', 'zone'].some(k => score[k]) && (sym.length || !Object.values(score).some(v => v > 0))) return { text: `Nous entretenons et réparons les motos et scooters toutes marques : entretien, freinage, pneus, réparation mécanique et diagnostic. Nous venons chercher la moto, elle est prise en charge en atelier, puis nous vous la ramenons. Pour votre cas précis, appelez-nous ou faites une demande : le prix est fixé après diagnostic, sur un devis que vous validez.`, actions: ctas(sym[0] && sym[0].inter, [A.visit()]) };
     // « sans rendez-vous » est plus précis que « rendez-vous » ou « venir » : il passe en premier
-    const best = score.sansrdv && !score.panne ? ['sansrdv', score.sansrdv] : Object.entries(score).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1])[0];
+    const best = score.sansrdv && !score.panne ? ['sansrdv', score.sansrdv] : score.delai && !score.panne ? ['delai', score.delai] : Object.entries(score).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1])[0];
     const id = best ? best[0] : null;
     const o = openNow();
     switch (id) {
@@ -247,18 +241,20 @@
       case 'prix':
         // Règle : aucun prix, fourchette, estimation ou « à partir de », pour quoi que ce soit.
         return { text: `Pour le prix, on voit ça ensemble : chaque moto est différente, donc nous ne donnons aucun tarif à l'avance, même approximatif. Le prix est fixé après un diagnostic en atelier, sur un devis que vous validez. Aucun travail n'est engagé sans votre accord.\n\nPour la récupération et la restitution, appelez-nous : nous vous donnerons les conditions selon la distance.`, actions: ctas() };
+      case 'delai':
+        return { text: `Cela dépend de la panne et des pièces nécessaires : je préfère ne pas vous annoncer de délai au hasard. Appelez-nous au ${PHONE} : nous faisons le point avec vous sur votre moto.`, actions: ctas() };
       case 'paiement':
         return { text: `Nous acceptons la carte bancaire (avec ou sans contact), Apple Pay, Google Pay, les espèces et le virement bancaire.`, actions: [A.call(), A.book(prefill)].filter(Boolean) };
       case 'garantie':
         return { text: `Pour toute question sur la garantie d'une intervention, appelez-nous au ${PHONE} : nous vous répondrons directement.`, actions: [A.call(), A.book(prefill)].filter(Boolean) };
       case 'horaires':
-        return { text: `Nous sommes joignables ${HOURS_TXT}. Fermé le dimanche. Les horaires peuvent être modifiés, notamment les jours fériés.${o ? (o.open ? `\n\nNous sommes ouverts en ce moment : vous pouvez appeler.` : `\n\nNous sommes fermés en ce moment : envoyez-nous un SMS, nous vous rappelons à la réouverture.`) : ''}`, actions: [A.call(), A.book(prefill)].filter(Boolean) };
+        return { text: `Nous sommes joignables ${HOURS_TXT}. Fermé le dimanche. Les horaires peuvent être modifiés, notamment les jours fériés.${now(o, 'Nous sommes ouverts en ce moment : vous pouvez appeler.', 'Nous sommes fermés en ce moment : envoyez-nous un SMS, nous vous rappelons à la réouverture.')}`, actions: [A.call(), A.book(prefill)].filter(Boolean) };
       case 'adresse':
         return { text: `Notre point de réception est au ${ADDRESS}. C'est un lieu de réception, pas un atelier ouvert au public : merci de nous appeler avant de vous déplacer. Le plus simple : nous venons chercher votre moto.`, actions: [A.call(), A.book(prefill), A.visit()].filter(Boolean) };
       case 'sansrdv':
         return { text: `Notre adresse de Sèvres n'est pas un atelier ouvert au public : appelez-nous avant de vous déplacer. Le plus simple est de demander une récupération : nous venons chercher la moto.`, actions: [A.call(), A.book(prefill)].filter(Boolean) };
       case 'rdv':
-        return { text: `Pour une récupération, appelez-nous au ${PHONE} : en une minute on convient ensemble de l'adresse, du jour et de l'heure. Vous pouvez aussi remplir la « Demande de prise en charge » (moins d'une minute) ou nous envoyer un SMS avec votre adresse, la marque et le modèle : on vous rappelle.`, actions: [A.call(), A.book(prefill), A.wa()].filter(Boolean) };
+        return { text: `Pour une récupération, appelez-nous au ${PHONE} : en une minute on convient ensemble de l'adresse, du jour et de l'heure. Vous pouvez aussi remplir la « Demande de récupération » en ligne ou nous envoyer un SMS avec votre adresse, la marque et le modèle : on vous rappelle.`, actions: [A.call(), A.book(prefill), A.wa()].filter(Boolean) };
       case 'marques': {
         const named = BRANDS.find(b => text.includes(norm(b)));
         return { text: `${named ? `Oui, nous intervenons sur les ${named}. ` : ''}Nous entretenons et réparons les motos et scooters ${BRANDS.join(', ')} et bien d'autres marques. Pour un modèle particulier, appelez-nous.\n\n${REASONS}`, actions: ctas() };
@@ -266,7 +262,7 @@
       case 'entretien':
         return { text: `Nous faisons l'entretien et la révision selon les préconisations du constructeur : vidange, filtres, kit chaîne, liquides et contrôle de sécurité. Nous venons chercher la moto et nous vous la ramenons. Le prix est fixé après contrôle, sur devis que vous validez.\n\n${REASONS}`, actions: [A.book(prefill, 'Entretien'), A.call()].filter(Boolean) };
       case 'elec':
-        return { text: `Les scooters, motos et trottinettes électriques ne sont pas pris en charge. Nous intervenons sur les motos et scooters thermiques, de toutes marques.`, actions: [A.call()] };
+        return { text: `Les scooters électriques ne sont pas pris en charge. Nous intervenons sur les motos et scooters thermiques, de toutes marques. Pour un autre véhicule électrique, appelez-nous.`, actions: [A.call()] };
       case 'scooter':
         if (/electrique/.test(text)) return { text: `Les scooters électriques ne sont pas pris en charge. Nous intervenons sur les scooters et motos thermiques, du 50 cm³ au maxi-scooter.`, actions: [A.call()] };
         return { text: `Oui, nous entretenons et réparons les scooters de toutes cylindrées, du 50 cm³ au maxi-scooter, avec le même soin que les motos.\n\n${REASONS}`, actions: [A.book(prefill, 'Entretien'), A.call()].filter(Boolean) };
@@ -317,46 +313,12 @@
     log.scrollTop = log.scrollHeight;
   }
 
-  const history = []; // pour le mode IA : [{ role, content }]
-  async function askAI(q) {
-    const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 15000);
-    try {
-      const r = await fetch(SITE.aiEndpoint, {
-        method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctrl.signal,
-        body: JSON.stringify({ messages: history.slice(-10).concat({ role: 'user', content: q }) })
-      });
-      if (!r.ok) throw new Error('http ' + r.status);
-      const data = await r.json();
-      if (!data || typeof data.reply !== 'string' || !data.reply.trim()) throw new Error('empty');
-      return data.reply.trim();
-    } finally { clearTimeout(timer); }
-  }
-
-  let busy = false;
-  async function handle(q) {
+  function handle(q) {
     q = String(q || '').trim().slice(0, 500);
-    if (!q || busy) return;
-    busy = true; sendBtn.disabled = true;
+    if (!q) return;
     addMsg('user', q);
-    const local = answer(q);
-    if (AI) {
-      const typing = document.createElement('div');
-      typing.className = 'mc-typing'; typing.textContent = 'L\'assistant écrit…';
-      log.append(typing); log.scrollTop = log.scrollHeight;
-      try {
-        const reply = await askAI(q);
-        history.push({ role: 'user', content: q }, { role: 'assistant', content: reply });
-        typing.remove();
-        // Les actions (appel, rendez-vous…) restent celles du site : la réponse IA n'est que du texte
-        addMsg('bot', reply, local.actions);
-      } catch (e) {
-        typing.remove();
-        addMsg('bot', local.text, local.actions); // repli sur l'assistant intégré
-      }
-    } else {
-      addMsg('bot', local.text, local.actions);
-    }
-    busy = false; sendBtn.disabled = false;
+    const r = answer(q);
+    addMsg('bot', r.text, r.actions);
   }
 
   [['Je suis en panne', 'Je suis en panne, ma moto ne démarre plus'], ['Horaires', 'Quels sont vos horaires ?'], ['Zone', 'Dans quelle zone intervenez-vous ?'],
@@ -396,7 +358,7 @@
     if (!greeted) {
       greeted = true;
       const o = openNow();
-      addMsg('bot', `Bonjour, je suis l'assistant automatique de MC2 Roues Paris. Décrivez-moi le problème de votre moto ou posez votre question : je vous oriente vers la meilleure solution.${o ? (o.open ? `\n\nNous sommes joignables en ce moment.` : `\n\nNous sommes fermés en ce moment : envoyez-nous un SMS, nous vous rappelons à la réouverture. Blessé ou en danger ? Appelez le 112.`) : ''}`, [A.call(), A.book('')].filter(Boolean));
+      addMsg('bot', `Bonjour, je suis l'assistant automatique de MC2 Roues Paris. Décrivez-moi le problème de votre moto ou posez votre question : je vous oriente vers la meilleure solution.${now(o, 'Nous sommes joignables en ce moment.', 'Nous sommes fermés en ce moment : envoyez-nous un SMS, nous vous rappelons à la réouverture. Blessé ou en danger ? Appelez le 112.')}`, [A.call(), A.book('')].filter(Boolean));
     }
     input.focus();
   }
