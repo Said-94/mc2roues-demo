@@ -647,9 +647,9 @@
           <fieldset class="dm-step" data-step="1">
             <legend><span class="sr-only">Étape 1 sur 3 : </span>Votre véhicule</legend>
             <div class="dm-chips" role="radiogroup" aria-label="Type de véhicule">
-              <label><input type="radio" name="type" value="Moto" checked><span>Moto</span></label>
-              <label><input type="radio" name="type" value="Scooter"><span>Scooter</span></label>
-              <label><input type="radio" name="type" value="Autre"><span>Autre</span></label>
+              <label for="dm-type-moto"><input type="radio" name="type" id="dm-type-moto" value="Moto" checked><span>Moto</span></label>
+              <label for="dm-type-scooter"><input type="radio" name="type" id="dm-type-scooter" value="Scooter"><span>Scooter</span></label>
+              <label for="dm-type-autre"><input type="radio" name="type" id="dm-type-autre" value="Autre"><span>Autre</span></label>
             </div>
             <p class="dm-small" id="dm-elec" hidden>Scooters thermiques seulement : les scooters électriques ne sont pas pris en charge.</p>
             <div class="dm-two">
@@ -686,8 +686,8 @@
           <fieldset class="dm-step" data-step="2" hidden>
             <legend><span class="sr-only">Étape 2 sur 3 : </span>Récupération : où et quand ?</legend>
             <div class="dm-chips" role="radiogroup" aria-label="Prise en charge">
-              <label><input type="radio" name="lieu" value="domicile" checked><span>On vient chercher la moto</span></label>
-              <label><input type="radio" name="lieu" value="reception"><span>Je la dépose à Sèvres</span></label>
+              <label for="dm-lieu-domicile"><input type="radio" name="lieu" id="dm-lieu-domicile" value="domicile" checked><span>On vient chercher la moto</span></label>
+              <label for="dm-lieu-reception"><input type="radio" name="lieu" id="dm-lieu-reception" value="reception"><span>Je la dépose à Sèvres</span></label>
             </div>
             <div id="dm-addr">
               <label class="dm-lab" for="dm-adresse">Adresse de récupération</label>
@@ -717,7 +717,7 @@
             <input class="dm-in" id="dm-email" name="email" type="email" maxlength="120" autocomplete="email" placeholder="vous@exemple.fr">
             <label class="dm-lab" for="dm-msg">Message <span>(facultatif)</span></label>
             <textarea class="dm-in" id="dm-msg" name="message" maxlength="1000" rows="2" placeholder="Ex. ne démarre plus, garée au sous-sol, accès par…"></textarea>
-            <label class="dm-check"><input type="checkbox" id="dm-ok"><span>J'accepte que MC2 Roues Paris utilise ces informations pour traiter ma demande, selon la <a href="confidentialite.html#demande">politique de confidentialité</a>.</span></label>
+            <label class="dm-check" for="dm-ok"><input type="checkbox" id="dm-ok"><span>J'accepte que MC2 Roues Paris utilise ces informations pour traiter ma demande, selon la <a href="confidentialite.html#demande">politique de confidentialité</a>.</span></label>
             <div class="dm-hp" aria-hidden="true"><label for="dm-site">Ne pas remplir</label><input id="dm-site" name="site" tabindex="-1" autocomplete="off"></div>
           </fieldset>
           <p class="dm-err" id="dm-err" role="alert" hidden></p>
