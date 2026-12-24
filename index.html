@@ -612,8 +612,8 @@
         <li><a href="#contact">Contact</a></li>
       </ul>
       <a href="tel:+33767338897" class="btn btn-gold" aria-label="Appeler le 07 67 33 88 97"><svg aria-hidden="true"><use href="#i-phone"/></svg><span>07 67 33 88 97</span></a>
-      <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-controls="menu" aria-expanded="false">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+      <button class="burger" id="burger" type="button" aria-controls="menu" aria-expanded="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg><span class="sr-only">Menu</span>
       </button>
     </nav>
   </header>
@@ -719,7 +719,7 @@
             <input class="dm-in" id="dm-email" name="email" type="email" maxlength="120" autocomplete="email" placeholder="vous@exemple.fr">
             <label class="dm-lab" for="dm-msg">Message <span>(facultatif)</span></label>
             <textarea class="dm-in" id="dm-msg" name="message" maxlength="1000" rows="2" placeholder="Ex. ne démarre plus, garée au sous-sol, accès par…"></textarea>
-            <label class="dm-check" for="dm-ok"><input type="checkbox" id="dm-ok"><span>J'accepte que MC2 Roues Paris utilise ces informations pour traiter ma demande, selon la <a href="confidentialite.html#demande">politique de confidentialité</a>.</span></label>
+            <label class="dm-check" for="dm-ok"><input type="checkbox" id="dm-ok"><span>J'accepte que MC2 Roues Paris utilise ces informations pour traiter ma demande, selon <a href="confidentialite.html#demande">sa politique de confidentialité</a>.</span></label>
             <div class="dm-hp" aria-hidden="true"><label for="dm-site">Ne pas remplir</label><input id="dm-site" name="site" tabindex="-1" autocomplete="off"></div>
           </fieldset>
           <p class="dm-err" id="dm-err" role="alert" hidden></p>
@@ -996,7 +996,7 @@
   <nav class="sos-bar" aria-label="Actions rapides">
     <a href="tel:+33767338897" class="sos-call"><svg aria-hidden="true"><use href="#i-phone"/></svg>Appeler</a>
     <a href="sms:+33767338897" class="sos-sms" data-sms><svg aria-hidden="true"><use href="#i-chat"/></svg>SMS</a>
-    <a href="#contact" class="sos-wa" data-wa target="_blank" rel="noopener" aria-label="WhatsApp" hidden><svg aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
+    <a href="#contact" class="sos-wa" data-wa target="_blank" rel="noopener" hidden><svg aria-hidden="true"><use href="#i-whatsapp"/></svg><span class="sr-only">WhatsApp</span></a>
   </nav>
 
   <script>
