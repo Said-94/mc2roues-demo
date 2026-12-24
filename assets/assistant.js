@@ -227,12 +227,12 @@
     if (sym.length && !(service && !safety) && !(score.prix && !safety) && !(score.panne && !safety)) {
       const s = sym[0];
       const intro = safety
-        ? `${urgent}Merci de nous avoir décrit le problème. Par sécurité, ne roulez pas avec la moto dans cet état : mettez-vous à l'abri de la circulation. Appelez-nous : nous venons chercher la moto avec notre camion à rampe, dans ${ZONE_TXT}.`
+        ? `${urgent}Merci de nous avoir décrit le problème. Par sécurité, ne roulez pas avec la moto dans cet état : mettez-vous à l'abri de la circulation. Appelez-nous : nous venons chercher la moto avec notre camion à hayon, dans ${ZONE_TXT}.`
         : `Merci de nous avoir décrit le problème, c'est bien de ne pas le laisser traîner.`;
       return { text: `${intro}\n\nEn général, ce type de symptôme peut venir de plusieurs choses : ${s.causes}. Mais seul un contrôle par un technicien permet de poser un diagnostic fiable.\n\n${REASONS}`, actions: safety ? [A.call('Appeler pour une récupération'), A.book(prefill, 'Dépannage'), A.wa()].filter(Boolean) : ctas(s.inter, [A.visit()]) };
     }
     // Danger sans symptôme reconnu (feu, blessé…) : consignes de sécurité, jamais « je ne comprends pas »
-    if (safety && !score.panne) return { text: `${urgent}${stop}Appelez-nous au ${PHONE} : nous venons chercher la moto avec notre camion à rampe, dans ${ZONE_TXT}.`, actions: [A.call('Appeler pour une récupération'), A.wa()].filter(Boolean) };
+    if (safety && !score.panne) return { text: `${urgent}${stop}Appelez-nous au ${PHONE} : nous venons chercher la moto avec notre camion à hayon, dans ${ZONE_TXT}.`, actions: [A.call('Appeler pour une récupération'), A.wa()].filter(Boolean) };
     // Question sur un service (« vous faites les pneus ? ») : réponse générale, sans prix
     if (service && !score.prix && !score.panne && !['adresse', 'horaires', 'sansrdv', 'rdv', 'paiement', 'garantie', 'contact', 'zone'].some(k => score[k]) && (sym.length || !Object.values(score).some(v => v > 0))) return { text: `Nous entretenons et réparons les motos et scooters toutes marques : entretien, freinage, pneus, réparation mécanique et diagnostic. Nous venons chercher la moto, elle est prise en charge en atelier, puis nous vous la ramenons. Pour votre cas précis, appelez-nous ou faites une demande : le prix est fixé après diagnostic, sur un devis que vous validez.`, actions: ctas(sym[0] && sym[0].inter, [A.visit()]) };
     // « sans rendez-vous » est plus précis que « rendez-vous » ou « venir » : il passe en premier
@@ -241,7 +241,7 @@
     const o = openNow();
     switch (id) {
       case 'panne':
-        return { text: `${urgent}Vous êtes en panne ? Mettez-vous d'abord en sécurité, à l'écart de la circulation. Appelez-nous au ${PHONE} : nous évaluons la situation au téléphone, puis nous venons chercher la moto avec notre camion à rampe. Elle est diagnostiquée en atelier et vous validez le devis.\n\nZone d'intervention : ${ZONE_TXT}. Donnez-moi votre code postal si vous voulez vérifier.`, actions: [A.call('Appeler'), A.zone(), A.wa()].filter(Boolean) };
+        return { text: `${urgent}Vous êtes en panne ? Mettez-vous d'abord en sécurité, à l'écart de la circulation. Appelez-nous au ${PHONE} : nous évaluons la situation au téléphone, puis nous venons chercher la moto avec notre camion à hayon. Elle est diagnostiquée en atelier et vous validez le devis.\n\nZone d'intervention : ${ZONE_TXT}. Donnez-moi votre code postal si vous voulez vérifier.`, actions: [A.call('Appeler'), A.zone(), A.wa()].filter(Boolean) };
       case 'zone':
         return { text: `Nous intervenons essentiellement dans ${ZONE_TXT}, côté ouest parisien. Indiquez-moi votre code postal ou vérifiez votre commune sur la carte.`, actions: [A.call(), A.zone()] };
       case 'prix':
