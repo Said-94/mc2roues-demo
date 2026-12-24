@@ -51,7 +51,7 @@ function mc2FondAnime(canvas, dossier, v) {
     const dt = Math.min(.1, (now - last) / 1000), a = performance.now(); last = now; dessine(dt); const c = performance.now() - a; cout += (c - cout) * .05; suite(pas - c);
   }
   function dessine(dt) {
-    const mobile = W < 700, sol = H * .8, cw = mobile ? Math.min(W * 1.06, H * .62) : Math.min(W * .45, H * .82), e = cw / 1672;
+    const couche = W > H && W <= 900 && H < 500, mobile = W < 700 && !couche, sol = H * .8, cw = mobile ? Math.min(W * 1.06, H * .62) : Math.min(W * .45, H * .82), e = cw / 1672;
     // vitesse vivante : il accélère et ralentit doucement
     const v = cw * (.52 + .1 * Math.sin(t * .45)), acc = Math.cos(t * .45);
     t += dt; dist += v * dt;
@@ -60,7 +60,7 @@ function mc2FondAnime(canvas, dossier, v) {
     const hc = H * .8; tuiles(img.nuages, t * W * .012, 0, hc);
     g.globalAlpha = .35; tuiles(img.nuages, t * W * .03 + 400, -hc * .12, hc); g.globalAlpha = 1;
     // Paris au loin et tour Eiffel
-    const hp = H * .74, wp = img.paris.width * hp / img.paris.height, xp = (mobile ? W * .5 : W * .3) - wp * .403 - Math.sin(t * .05) * W * .015;
+    const hp = H * .74, wp = img.paris.width * hp / img.paris.height, xp = W * (mobile ? .5 : couche ? .62 : .3) - wp * .403 - Math.sin(t * .05) * W * .015;
     for (const x of [xp - wp + 1, xp, xp + wp - 1]) if (x < W && x + wp > 0) {
       if (x === xp) g.drawImage(img.paris, x, 0, wp, hp);
       else { const k = img.paris.width / 1672; g.drawImage(img.paris, 0, 780 * k, 1672 * k, 161 * k, x, hp * .829, wp, hp * .171); } // toits seuls sur les côtés
@@ -86,7 +86,7 @@ function mc2FondAnime(canvas, dossier, v) {
     gr = g.createLinearGradient(0, 0, 0, H); gr.addColorStop(0, 'rgba(26,6,18,.42)'); gr.addColorStop(.35, 'rgba(26,6,18,.38)'); gr.addColorStop(.75, 'rgba(26,6,18,.36)'); gr.addColorStop(1, 'rgba(26,6,18,.5)'); g.fillStyle = gr; g.fillRect(0, 0, W, H);
 
     // camion
-    const cx = W * (mobile ? .5 : .315) + Math.sin(t * .45) * W * (mobile ? .012 : .035), x0 = cx - cw / 2, bas = sol + hs * (mobile ? .5 : .6), y0 = bas - 834 * e;
+    const cx = W * (mobile ? .5 : couche ? .77 : .315) + Math.sin(t * .45) * W * (mobile ? .012 : .035), x0 = cx - cw / 2, bas = sol + hs * (mobile ? .5 : .6), y0 = bas - 834 * e;
     g.save(); g.translate(cx, bas - 5 * e); g.scale(1, .03); // ombre
     gr = g.createRadialGradient(0, 0, cw * .1, 0, 0, cw * .55); gr.addColorStop(0, 'rgba(10,5,10,.75)'); gr.addColorStop(.75, 'rgba(10,5,10,.5)'); gr.addColorStop(1, 'rgba(10,5,10,0)'); g.fillStyle = gr; g.fillRect(-cw * .6, -cw * .6, cw * 1.2, cw * 1.2); g.restore();
     const saut = (Math.sin(t * 13) * 1.1 + Math.sin(t * 7.3) * 1.6) * e, pique = -acc * .0035;
