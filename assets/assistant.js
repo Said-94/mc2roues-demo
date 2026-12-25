@@ -205,7 +205,7 @@
     // Quads : jamais pris en charge, même décrits avec un symptôme, une panne ou un code postal
     if (score.quad) return { text: `${urgent}Pour un quad, appelez-nous au ${PHONE} : nous vous dirons si nous pouvons le prendre en charge. Pour une moto ou un scooter, toutes marques, nous sommes là !`, actions: [A.call(), A.book(prefill)].filter(Boolean) };
     if (score.diy) {
-      return { text: `${urgent}${stop}Je comprends l'envie de vous en occuper vous-même, mais je ne donne pas de procédure de réparation, de références de pièces ni de couples de serrage : une erreur sur une moto peut coûter cher, ou être dangereuse.\n\n${REASONS} Le plus simple est de nous la confier : nous vous dirons précisément ce qu'il faut faire, et combien cela coûte, avant toute intervention.`, actions: ctas(sym[0] && sym[0].inter) };
+      return { text: `${urgent}${stop}Je comprends l'envie de vous en occuper vous-même, mais je ne donne pas de procédure de réparation, de références de pièces ni de couples de serrage : une erreur sur une moto peut coûter cher, ou être dangereuse.\n\n${REASONS} Le plus simple est de nous la confier : nous vous dirons précisément ce qu'il faut faire, puis nous vous présenterons un devis.`, actions: ctas(sym[0] && sym[0].inter) };
     }
     // 2. Code postal : vérification de la zone d'intervention, sauf si le message pose une autre question (horaires, prix…)
     const asks = Object.keys(score).filter(k => score[k] > 0 && !['panne', 'zone', 'adresse', 'bonjour', 'merci'].includes(k) && !(sym.length && (k === 'scooter' || k === 'marques')));
@@ -239,7 +239,7 @@
         return { text: `Nous intervenons essentiellement dans ${ZONE_TXT}, côté ouest parisien. Indiquez-moi votre code postal ou vérifiez votre commune sur la carte.`, actions: [A.call(), A.zone()] };
       case 'prix':
         // Règle : aucun prix, fourchette, estimation ou « à partir de », pour quoi que ce soit.
-        return { text: `Pour le prix, on voit ça ensemble : chaque moto est différente, donc nous ne donnons aucun tarif à l'avance, même approximatif. Le prix est fixé après un diagnostic en atelier, sur un devis que vous validez. Aucun travail n'est engagé sans votre accord.\n\nPour la récupération et la restitution, appelez-nous : nous vous donnerons les conditions selon la distance.`, actions: ctas() };
+        return { text: `Pour le prix, on voit ça ensemble : chaque moto est différente, donc nous ne donnons aucun tarif à l'avance, même approximatif. Le prix est fixé après un diagnostic en atelier, sur un devis que vous validez. Si un autre problème apparaît pendant les travaux, nous vous appelons : le devis est complété avec votre accord.\n\nPour la récupération et la restitution, appelez-nous : nous vous donnerons les conditions selon la distance.`, actions: ctas() };
       case 'delai':
         return { text: `Cela dépend de la panne et des pièces nécessaires : je préfère ne pas vous annoncer de délai au hasard. Appelez-nous au ${PHONE} : nous faisons le point avec vous sur votre moto.`, actions: ctas() };
       case 'paiement':
