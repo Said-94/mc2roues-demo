@@ -15,7 +15,7 @@ h3 { font-size: 1.16rem; line-height: 1.35; }
 .r { color: var(--or-texte); font-style: italic; }
 
 /* liens courts des pages légales : 36 px de haut sous le doigt, sans changer la mise en page */
-dd a, .mail a { padding-block: 8px; }
+dd a, .mail a { padding-block: 10px; }
 
 /* En-tête */
 .site-head { position: sticky; top: 0; z-index: 20; background: rgba(38,9,20,.93); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--ligne); }

@@ -470,6 +470,7 @@
     @media (min-width: 1650px) { .foot > div:last-child { padding-right: 0; } }
     .legal-links { list-style: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 18px; }
     .legal-links a:hover { color: var(--cream); }
+    .socials:empty { display: none; } /* aucun réseau : la place n'est pas gardée */
 
     /* ---------- boutons flottants ---------- */
     .chat-btn { position: fixed; right: 18px; bottom: 18px; z-index: 45; display: flex; align-items: center; gap: 9px; padding: 12px 18px; min-height: 48px; border-radius: 999px; border: 1px solid var(--line); background: rgba(22,6,15,.9); color: var(--cream); font: 700 15px 'Outfit', system-ui, sans-serif; cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
@@ -537,6 +538,7 @@
       .card { padding: 24px; }
       .chat-btn { bottom: calc(84px + env(safe-area-inset-bottom)); }
       .chat-btn span { display: none; }
+      footer { padding-bottom: calc(138px + env(safe-area-inset-bottom)); } /* la dernière ligne reste au-dessus des boutons flottants */
       .bg-pause { left: 8px; bottom: calc(84px + env(safe-area-inset-bottom)); width: 44px; height: 44px; }
       .wa-zone { display: none; }
       .sos-bar { display: flex; position: fixed; z-index: 46; left: 10px; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom)); gap: 8px; }
@@ -992,7 +994,7 @@
         <li><a href="confidentialite.html">Politique de confidentialité</a></li>
         <li><a href="confidentialite.html#cookies">Gestion des cookies</a></li>
       </ul>
-      <div>© <span id="year"></span> MC2 Roues Paris · SIREN 834 962 615</div>
+      <div>© <span id="year"></span> MC2 Roues Paris · SIREN 834 962 615</div>
     </div>
   </footer>
 
