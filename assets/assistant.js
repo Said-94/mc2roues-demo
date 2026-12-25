@@ -83,7 +83,7 @@
     <p class="mc-note">Pour un diagnostic fiable, rien ne remplace l'avis d'un technicien.</p>
     <form class="mc-form" autocomplete="off">
       <label for="mc-in" class="sr-only">Votre question</label>
-      <input id="mc-in" maxlength="500" placeholder="Posez votre question…" enterkeyhint="send">
+      <input id="mc-in" maxlength="500" placeholder="Votre question…" enterkeyhint="send">
       <button type="submit">Envoyer</button>
     </form>`;
   document.body.append(box);

@@ -139,6 +139,7 @@ main section p, main section li { color: var(--doux); }
 .foot-grid nav[aria-label^="Zones"] ul { columns: 2; column-gap: 22px; }
 .foot-grid li { break-inside: avoid; }
 .foot-grid li a, .foot-grid address a { display: inline-block; padding: 5px 0; line-height: 1.4; text-decoration: none; }
+.foot-grid address a { margin: -5px 0; padding: 10px 0; }
 .foot-grid a:hover { color: var(--texte); text-decoration: underline; }
 .foot-grid address { margin-top: 12px; font-style: normal; }
 .foot-bottom { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--ligne); font-size: .9rem; }

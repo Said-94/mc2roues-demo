@@ -7,6 +7,7 @@
   const $ = id => document.getElementById(id);
   const svg = $('mapsvg'), boite = $('map'), form = $('zone-form'), q = $('zone-q'), res = $('zone-res'), ok = $('zone-ok'), tout = $('zone-tout');
   if (!svg || !boite) return;
+  if (q && q.clientWidth > 262) q.placeholder = 'Votre ville (ex. Rueil-Malmaison)'; // l'exemple seulement s'il tient en entier (pas sur un téléphone)
   const ui = boite.querySelector('.mapui'), legende = boite.querySelector('.legend'), demande = $('zone-demande');
   const puces = [...document.querySelectorAll('.cities a')];
   const calme = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('m2-pause');

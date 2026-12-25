@@ -427,15 +427,16 @@
     .faq-list summary::after { content: "+"; color: var(--gold2); font-size: 22px; line-height: 1; }
     .faq-list details[open] summary::after { content: "−"; }
     .faq-list details p { padding: 0 22px 18px; color: var(--muted); }
+    .faq-list details p a { padding-block: 10px; }
     .faq-list a { color: var(--gold2); }
     .faq-side { padding: 26px; border-radius: 22px; background: linear-gradient(160deg, rgba(94,29,71,.6), rgba(34,9,26,.8)); border: 1px solid var(--line); position: sticky; top: 100px; }
     .faq-side h3 { font-size: 26px; margin-bottom: 14px; }
-    .faq-ask { display: flex; gap: 8px; }
-    .faq-ask input { flex: 1; min-width: 0; padding: 12px 16px; border-radius: 999px; border: 1px solid var(--line); background: rgba(22,6,15,.7); color: var(--cream); font: 500 16px 'Outfit', system-ui, sans-serif; }
+    .faq-ask { display: flex; flex-wrap: wrap; gap: 8px; } /* case étroite : le bouton passe dessous, sur toute la largeur */
+    .faq-ask input { flex: 999 1 235px; min-width: 0; padding: 12px 16px; border-radius: 999px; border: 1px solid var(--line); background: rgba(22,6,15,.7); color: var(--cream); font: 500 16px 'Outfit', system-ui, sans-serif; }
     .faq-ask .btn { padding: 11px 18px; font-size: 15px; }
     .faq-side-note { color: var(--muted); font-size: 14px; margin: 10px 0 16px; }
     .faq-side .btn { width: 100%; margin-top: 8px; }
-    .faq-side .faq-ask .btn { width: auto; margin-top: 0; flex: none; }
+    .faq-side .faq-ask .btn { width: auto; margin-top: 0; flex: 1 0 auto; }
 
     /* ---------- contact ---------- */
     .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-top: 34px; }
@@ -462,6 +463,7 @@
     .foot-links ul { list-style: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 18px; }
     .foot-links a { text-decoration: none; }
     .foot-links a, .legal-links a { display: inline-block; padding-block: 4px; } /* 32 px de haut : facile à toucher, même allure */
+    .foot-links a[href^="tel:"] { padding-block: 10px; margin-block: -6px; }
     .foot-links a:hover { color: var(--cream); text-decoration: underline; }
     .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; align-items: center; }
     .foot > div:last-child { padding-right: 64px; } /* le SIREN jamais sous les boutons flottants */
@@ -615,7 +617,7 @@
         <li><a href="#faq">FAQ</a></li>
         <li><a href="#contact">Contact</a></li>
       </ul>
-      <a href="tel:+33767338897" class="btn btn-gold" aria-label="Appeler le 07 67 33 88 97"><svg aria-hidden="true"><use href="#i-phone"/></svg><span>07 67 33 88 97</span></a>
+      <a href="tel:+33767338897" class="btn btn-gold" aria-label="Appeler le 07 67 33 88 97"><svg aria-hidden="true"><use href="#i-phone"/></svg><span>07 67 33 88 97</span></a>
       <button class="burger" id="burger" type="button" aria-controls="menu" aria-expanded="false">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg><span class="sr-only">Menu</span>
       </button>
@@ -632,7 +634,7 @@
         <h1 id="hero-title">Une panne ? <em>On vient chercher votre moto.</em></h1>
         <p class="lead">MC2 Roues Paris récupère votre moto ou votre scooter, le répare en atelier et vous le ramène. Un appel suffit.</p>
         <div class="cta">
-          <a class="btn btn-gold btn-big" href="tel:+33767338897"><svg aria-hidden="true"><use href="#i-phone"/></svg>Appeler le 07 67 33 88 97</a>
+          <a class="btn btn-gold btn-big" href="tel:+33767338897"><svg aria-hidden="true"><use href="#i-phone"/></svg>Appeler le 07 67 33 88 97</a>
           <a class="btn btn-ghost only-tel" href="#prise-en-charge">Demander une prise en charge</a>
           <a class="btn btn-ghost" data-sms href="sms:+33767338897"><svg aria-hidden="true"><use href="#i-chat"/></svg>Envoyer un SMS</a>
           <a class="btn btn-wa" data-wa href="#contact" target="_blank" rel="noopener" hidden><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
@@ -758,7 +760,7 @@
       <div class="mapbox" id="map">
         <svg id="mapsvg" viewBox="0 0 1000 562" preserveAspectRatio="xMidYMid meet" data-dep="assets/departements-idf.json" data-com="assets/communes-idf.json" role="img" aria-label="Carte de la zone d'intervention : Hauts-de-Seine et Yvelines"></svg>
         <div class="mapui">
-          <form class="zform" id="zone-form" autocomplete="off"><label class="sr-only" for="zone-q">Votre ville</label><input id="zone-q" placeholder="Votre ville (ex. Rueil-Malmaison)" list="zone-list" maxlength="80"><datalist id="zone-list"></datalist><button class="btn btn-gold" type="submit">Vérifier</button></form>
+          <form class="zform" id="zone-form" autocomplete="off"><label class="sr-only" for="zone-q">Votre ville</label><input id="zone-q" placeholder="Votre ville" list="zone-list" maxlength="80"><datalist id="zone-list"></datalist><button class="btn btn-gold" type="submit">Vérifier</button></form>
           <div class="zres" id="zone-res" aria-live="polite"><div class="ok" id="zone-ok"></div><a class="btn btn-gold" href="tel:+33767338897"><svg aria-hidden="true"><use href="#i-phone"/></svg>Appeler</a><a class="btn btn-ghost" id="zone-demande" href="#prise-en-charge" hidden>Demander une prise en charge</a></div>
         </div>
         <button class="zone-tout" id="zone-tout" type="button" hidden>Voir toute la zone</button>
@@ -794,7 +796,7 @@
       <h2 id="contact-title">Une panne ? <em>On vous répond.</em></h2>
       <div class="contact-grid">
         <div class="card">
-          <a class="big-tel" href="tel:+33767338897">07 67 33 88 97</a>
+          <a class="big-tel" href="tel:+33767338897">07 67 33 88 97</a>
           <div class="cta">
             <a class="btn btn-gold" href="tel:+33767338897"><svg aria-hidden="true"><use href="#i-phone"/></svg>Appeler</a>
             <a class="btn btn-ghost" data-sms href="sms:+33767338897"><svg aria-hidden="true"><use href="#i-chat"/></svg>SMS</a>
@@ -908,7 +910,7 @@
       <h2 id="faq-title">Vos questions, <em>nos réponses.</em></h2>
       <div class="faq-grid">
         <div class="faq-list">
-          <details><summary>Pouvez-vous venir chercher ma moto ?</summary><p>Oui. Nous récupérons votre véhicule à l'adresse convenue dans notre zone, l'emmenons en atelier puis vous le restituons réparé. <a href="tel:+33767338897">Appeler le 07 67 33 88 97</a></p></details>
+          <details><summary>Pouvez-vous venir chercher ma moto ?</summary><p>Oui. Nous récupérons votre véhicule à l'adresse convenue dans notre zone, l'emmenons en atelier puis vous le restituons réparé. <a href="tel:+33767338897">Appeler le 07 67 33 88 97</a></p></details>
           <details><summary>Où se fait la réparation ?</summary><p>En atelier. Notre adresse de Sèvres est un lieu de réception et non un lieu de réparation : appelez-nous avant de vous déplacer.</p></details>
           <details><summary>Dans quelles zones intervenez-vous ?</summary><p>Essentiellement dans les Hauts-de-Seine (92) et dans les Yvelines (78), côté ouest parisien. Appelez-nous pour confirmer votre adresse. <a href="#zone">Vérifier ma ville sur la carte</a></p></details>
           <details><summary>Intervenez-vous sur toutes les marques ?</summary><p>Oui, motos et scooters de toutes marques. Pour un modèle particulier, appelez-nous.</p></details>
@@ -977,7 +979,7 @@
       <nav aria-label="Contact">
         <h2>Contact</h2>
         <ul>
-          <li><a href="tel:+33767338897">07 67 33 88 97</a></li>
+          <li><a href="tel:+33767338897">07 67 33 88 97</a></li>
           <li>51 rue de Ville d'Avray, 92310 Sèvres</li>
           <li><a href="#contact">Horaires</a></li>
         </ul>
@@ -990,7 +992,7 @@
         <li><a href="confidentialite.html">Politique de confidentialité</a></li>
         <li><a href="confidentialite.html#cookies">Gestion des cookies</a></li>
       </ul>
-      <div>© <span id="year"></span> MC2 Roues Paris · SIREN 834 962 615</div>
+      <div>© <span id="year"></span> MC2 Roues Paris · SIREN 834 962 615</div>
     </div>
   </footer>
 
