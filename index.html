@@ -484,7 +484,7 @@
     .sos-bar { display: none; }
 
     /* ordinateur : WhatsApp est déjà dans la bulle en bas à droite ; petits écrans en hauteur : textes un peu réduits pour laisser voir le camion */
-    @media (min-width: 901px) and (max-width: 1500px) { .hero .cta [data-wa] { display: none; } .hero .perks { font-size: 14px; gap: 6px 14px; } }
+    @media (min-width: 901px) and (max-width: 1500px) { .hero .cta [data-wa] { display: none; } .hero .perks { font-size: 14px; gap: 3px 14px; margin-bottom: -14px; } }
     @media (min-width: 901px) and (max-height: 780px) { .hero { padding-top: 90px; } .hero-grid > div:first-child { zoom: .87; min-height: calc((100svh - 122px) / .87); } .hero .cta { margin-top: 18px; } }
     /* tant que le formulaire est à l'écran, « Une question ? » se réduit à son icône : il ne couvre plus le bouton « Suivant » */
     @media (min-width: 901px) { .form-vue .chat-btn { width: 56px; height: 56px; padding: 0; justify-content: center; } .form-vue .chat-btn span { display: none; } }
@@ -641,7 +641,7 @@
           <a class="btn btn-ghost" data-sms href="sms:+33767338897"><svg aria-hidden="true"><use href="#i-chat"/></svg>Envoyer un SMS</a>
           <a class="btn btn-wa" data-wa href="#contact" target="_blank" rel="noopener" hidden><svg aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
         </div>
-        <ul class="perks"><li>Moto non roulante acceptée</li><li>Toutes marques</li><li>Devis après diagnostic</li><li>Du lundi au samedi</li></ul>
+        <ul class="perks"><li>Moto non roulante acceptée</li><li>Toutes marques</li><li>Établissement d'un devis suite à un diagnostic</li><li>Du lundi au samedi</li></ul>
       </div>
       <div class="hero-side" id="demande">
         <span class="ancre" id="prise-en-charge"></span>
