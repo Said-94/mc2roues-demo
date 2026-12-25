@@ -14,13 +14,16 @@ h2 { font-size: clamp(1.4rem, 2.6vw, 1.95rem); line-height: 1.2; text-wrap: bala
 h3 { font-size: 1.16rem; line-height: 1.35; }
 .r { color: var(--or-texte); font-style: italic; }
 
+/* liens courts des pages légales : 36 px de haut sous le doigt, sans changer la mise en page */
+dd a, .mail a { padding-block: 8px; }
+
 /* En-tête */
 .site-head { position: sticky; top: 0; z-index: 20; background: rgba(38,9,20,.93); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border-bottom: 1px solid var(--ligne); }
-.site-head .wrap { display: flex; align-items: center; gap: 22px; height: 74px; }
+.site-head .wrap { display: flex; align-items: center; gap: 22px; min-height: 74px; }
 .logo { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 800; font-size: 1.28rem; text-decoration: none; white-space: nowrap; }
 .logo-img { width: 44px; height: 44px; border-radius: 50%; background: #fff; padding: 3px; box-shadow: 0 0 0 2px var(--or); }
 .site-head nav { margin-left: auto; }
-.site-head nav ul { display: flex; gap: clamp(14px, 1.8vw, 26px); list-style: none; }
+.site-head nav ul { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 0 clamp(14px, 1.8vw, 26px); list-style: none; }
 .site-head nav a { display: inline-flex; align-items: center; min-height: 44px; color: var(--doux); font-weight: 600; text-decoration: none; }
 .site-head nav a:hover { color: var(--or-texte); }
 .burger { display: none; width: 44px; height: 44px; border: 0; background: none; color: var(--texte); cursor: pointer; }
@@ -148,7 +151,7 @@ main section p, main section li { color: var(--doux); }
   .site-head .wrap { gap: 12px; }
   .burger { display: block; }
   .site-head nav { margin: 0; }
-  .site-head nav ul { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-direction: column; gap: 0; padding: 8px clamp(20px, 3vw, 48px) 18px; background: #260914; border-bottom: 1px solid var(--ligne); }
+  .site-head nav ul { display: none; position: absolute; top: 100%; left: 0; right: 0; flex-flow: column nowrap; justify-content: flex-start; gap: 0; padding: 8px clamp(20px, 3vw, 48px) 18px; background: #260914; border-bottom: 1px solid var(--ligne); }
   .site-head nav ul.ouvert { display: flex; }
   .site-head nav li + li { border-top: 1px solid rgba(116,64,90,.6); }
   .site-head nav a { width: 100%; min-height: 52px; font-size: 1.08rem; }

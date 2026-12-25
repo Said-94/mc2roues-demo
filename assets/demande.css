@@ -66,7 +66,7 @@ p.dm-lab { margin-top: 18px; }
 .dm-err { margin-top: 16px; padding: 10px 14px; border-radius: 10px; background: rgba(255,179,138,.12); border: 1px solid rgba(255,179,138,.45); color: var(--warn); font-size: 15px; }
 .dm-nav { display: flex; flex-wrap: wrap; gap: 12px; justify-content: flex-end; margin-top: 24px; }
 .dm-nav .btn-gold { min-width: 180px; }
-.dm-alt { display: block; margin-top: 14px; text-align: right; color: var(--gold2); font-size: 15px; }
+.dm-alt { display: block; margin: 4px 0 -10px; padding-block: 10px; text-align: right; color: var(--gold2); font-size: 15px; }
 .dm-done { text-align: center; padding: 48px 30px; outline: none; }
 .dm-done > svg { width: 56px; height: 56px; margin: 0 auto 12px; color: var(--gold2); }
 .dm-done h3 { font: 800 30px 'Playfair Display', Georgia, serif; margin-bottom: 10px; }

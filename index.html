@@ -8,7 +8,7 @@
   <!-- Démo : empêche Google d'indexer cette version. À RETIRER pour la mise en ligne finale sur mc2roues.fr -->
   <meta name="robots" content="noindex, nofollow">
   <!-- Sécurité : seules les sources listées peuvent charger des scripts, styles, images ou être contactées -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self'; media-src 'self'; manifest-src 'self'; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests; script-src 'sha256-c6iUx64DX/wCFAYr+4/XQn7y8yZiqtv+SdOvM0RE7E0=' 'sha256-SgP/6K3j/TX4vWWQ8gjW2KtKBWmjSkMvNo1cWFfn4/c=' 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; font-src 'self'; media-src 'self'; manifest-src 'self'; frame-src 'none'; base-uri 'self'; form-action 'self'; object-src 'none'; upgrade-insecure-requests; script-src 'sha256-c6iUx64DX/wCFAYr+4/XQn7y8yZiqtv+SdOvM0RE7E0=' 'sha256-L+ErJ61Z8uL4aj+YDdpP1QOW9KHUCA2qLX2samSjGVo=' 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <script>/* Anti-clickjacking (GitHub Pages ne permet pas l'en-tête frame-ancestors) */ if (window.top !== window.self) { document.documentElement.style.display = 'none'; try { window.top.location = window.location.href; } catch (e) {} }</script>
   <link rel="canonical" href="https://mc2roues.fr/">
@@ -307,7 +307,7 @@
     .steps-sec.has-tabs { padding-top: 64px; }
     .steps-sec.has-tabs .head { margin-bottom: 8px; }
     .steps.tabs .media .bar { display: none; }
-    .step .go { display: inline-block; margin-top: 16px; font: 800 13px 'Outfit', system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--gold2); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+    .step .go { display: inline-block; margin: 2px 0 -14px; padding-block: 14px; font: 800 13px 'Outfit', system-ui, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: var(--gold2); text-decoration-thickness: 1px; text-underline-offset: 4px; }
 
     /* ---------- très grands écrans : tout le site grandit avec l'écran (textes, formulaire, vidéos), sans rester serré au milieu ---------- */
     @media (min-width: 1700px) { :root { --z: 1.12; } }
@@ -451,7 +451,7 @@
     .addr { margin-top: 18px; color: var(--muted); font-size: 15.5px; }
     .addr b { color: var(--cream); }
     .addr address { font-style: normal; }
-    .addr a { color: var(--gold2); }
+    .addr a { color: var(--gold2); padding-block: 10px; }
 
     /* ---------- pied de page ---------- */
     footer { position: relative; z-index: 1; background: rgba(12,3,8,.92); border-top: 1px solid var(--line); padding: 60px 0 110px; color: var(--muted); font-size: 15px; }
@@ -459,11 +459,14 @@
     .foot-brand p { margin-top: 8px; }
     .foot-links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 26px; padding-block: 30px; margin-block: 30px; border-block: 1px solid var(--line); }
     .foot-links h2 { font: 800 17px 'Playfair Display', Georgia, serif; color: var(--gold2); margin-bottom: 12px; }
-    .foot-links ul { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 18px; }
+    .foot-links ul { list-style: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 18px; }
     .foot-links a { text-decoration: none; }
+    .foot-links a, .legal-links a { display: inline-block; padding-block: 4px; } /* 32 px de haut : facile à toucher, même allure */
     .foot-links a:hover { color: var(--cream); text-decoration: underline; }
     .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 18px; align-items: center; }
-    .legal-links { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 18px; }
+    .foot > div:last-child { padding-right: 64px; } /* le SIREN jamais sous les boutons flottants */
+    @media (min-width: 1650px) { .foot > div:last-child { padding-right: 0; } }
+    .legal-links { list-style: none; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 18px; }
     .legal-links a:hover { color: var(--cream); }
 
     /* ---------- boutons flottants ---------- */
@@ -1249,6 +1252,7 @@
     revs.forEach(r => list.append(card(r)));
     if (revs.length && !REDUCE) revs.forEach(r => list.append(card(r, true))); // deuxième passage pour un défilement sans couture
     if (revs.length) $('#avis-marquee').hidden = false;
+    if (REDUCE) { const m = $('#avis-marquee'); m.tabIndex = 0; m.setAttribute('role', 'region'); m.setAttribute('aria-label', 'Avis clients, à faire défiler'); } // sans animation : la liste défile au doigt ou avec les flèches du clavier
     const rate = String(SITE.reviewsRating || '').replace('.', ','), cnt = parseInt(SITE.reviewsCount, 10);
     if (/^[1-5](,\d)?$/.test(rate)) {
       const nt = $('#avis-note'); const s = document.createElement('span'); s.className = 'stars'; s.textContent = st(parseFloat(rate.replace(',', '.'))); s.setAttribute('aria-hidden', 'true');
