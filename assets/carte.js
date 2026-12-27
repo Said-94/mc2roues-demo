@@ -1,4 +1,4 @@
-/* MC2 Roues Paris — carte de la zone d'intervention (Hauts-de-Seine et Yvelines), page d'accueil.
+/* MC2 Roues Paris — carte de la zone d'intervention (92, 78 et dix arrondissements de Paris), page d'accueil.
  * La ville choisie (liste sous la carte, recherche ou clic sur la carte) s'allume en doré, la carte zoome dessus
  * et le panneau répond ; « Voir toute la zone » revient à la vue d'ensemble.
  * Contours : IGN (france-geojson) ; noms et codes postaux : geo.api.gouv.fr (Licence Ouverte). Aucun service extérieur. */
@@ -25,17 +25,23 @@
   const el = (n, a, parent) => { const e = document.createElementNS('http://www.w3.org/2000/svg', n); for (const k in a) e.setAttribute(k, a[k]); if (n === 'path') e.setAttribute('vector-effect', 'non-scaling-stroke'); if (parent) parent.appendChild(e); return e; };
   const nrm = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[-'’]/g, ' ').replace(/\bst\b/g, 'saint').replace(/\bste\b/g, 'sainte').replace(/\s+/g, ' ').trim().replace(/^(les|le|la|l) /, '');
 
+  // Zone : tout le 92, tout le 78 et ces arrondissements de Paris (codes officiels 751xx)
+  const PARIS = [1, 2, 6, 7, 8, 9, 14, 15, 16, 17], AUTOUR = /^(92|78)/, CP = /^(92\d{3}|78\d{3}|750(0[126-9]|1[4-7])|75116)$/;
+  const chezNous = code => AUTOUR.test(code) || PARIS.includes(+(code.match(/^751(\d\d)$/) || [])[1]);
+
   const SEVRES = P([2.205963, 48.825741]);
   let COMS = [], charge = null, zone = null, hit, lueur, noms, hors, repere;
   const dessiner = () => charge || (charge = Promise.all([svg.dataset.dep || 'assets/departements-idf.json', svg.dataset.com || 'assets/communes-idf.json'].map(u => fetch(u).then(r => (r.ok ? r.json() : Promise.reject(r.status))))).then(([dep, com]) => {
     const notre = f => ['92', '78'].includes(f.properties.code);
-    zone = englobe(dep.features.filter(notre).map(f => anneaux(f.geometry)));
     dep.features.forEach(f => el('path', { d: trace(anneaux(f.geometry)), class: notre(f) ? 'dep' : 'other' }, svg));
     const liste = $('zone-list'), g = el('g', {}, svg);
-    COMS = com.features.map(f => { const c = f.properties; return { nom: c.nom, code: c.code, ici: /^(92|78)/.test(c.code), cp: (c.cp || '').split(' ').filter(Boolean), n: [c.nom].concat(c.aussi || []).map(nrm), g: f.geometry }; });
+    COMS = com.features.map(f => { const c = f.properties; return { nom: c.nom, code: c.code, ici: chezNous(c.code), cp: (c.cp || '').split(' ').filter(Boolean), n: [c.nom].concat(c.aussi || []).map(nrm), g: f.geometry }; });
+    const paris = COMS.filter(c => c.ici && !AUTOUR.test(c.code));
+    zone = englobe([...dep.features.filter(notre).map(f => anneaux(f.geometry)), ...paris.map(forme)]); zone[2] += 900; // place à droite pour écrire « Paris »
+    svg.insertBefore(el('path', { d: paris.map(c => trace(forme(c))).join(''), class: 'dep paris' }), g);
     COMS.forEach(c => { if (!c.ici) return; el('path', { d: trace(forme(c)), class: 'com' }, g); if (liste) { const o = document.createElement('option'); o.value = c.nom; liste.appendChild(o); } });
     hors = el('path', { class: 'hors', d: '' }, svg);
-    [['92', 2.235, 48.86], ['78', 1.86, 48.8]].forEach(([t, lon, lat]) => { const [x, y] = P([lon, lat]); el('text', { x, y, class: 'lbl', 'font-size': 330, 'text-anchor': 'middle' }, svg).textContent = t; });
+    [['92', 2.235, 48.888], ['78', 1.86, 48.8], ['Paris', 2.475, 48.848]].forEach(([t, lon, lat]) => { const [x, y] = P([lon, lat]); el('text', { x, y, class: 'lbl', 'font-size': 330, 'text-anchor': 'middle' }, svg).textContent = t; });
     lueur = el('path', { class: 'lueur', d: '' }, svg); hit = el('path', { class: 'hit', d: '' }, svg);
     repere = el('g', {}, svg); el('circle', { r: 6, class: 'pulse' }, repere); el('circle', { r: 5, class: 'pin' }, repere); // toujours la même taille à l'écran
     noms = el('g', { class: 'noms', 'text-anchor': 'middle' }, svg);
@@ -130,7 +136,7 @@
   const marquer = c => puces.forEach(a => { if (c && c.n.includes(nrm(a.textContent))) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
   const eloigner = () => { pres = false; boite.classList.remove('pres'); if (tout) tout.hidden = true; aller(ensemble()); };
   let minuterie = 0;
-  const effacer = () => { clearTimeout(minuterie); choix = null; marquer(null); if (!hit) return; hit.setAttribute('d', ''); lueur.setAttribute('d', ''); svg.setAttribute('aria-label', "Carte de la zone d'intervention : Hauts-de-Seine et Yvelines"); if (pres) eloigner(); };
+  const effacer = () => { clearTimeout(minuterie); choix = null; marquer(null); if (!hit) return; hit.setAttribute('d', ''); lueur.setAttribute('d', ''); svg.setAttribute('aria-label', "Carte de la zone d'intervention : ouest de Paris, Hauts-de-Seine et Yvelines"); if (pres) eloigner(); };
   // Carte hors de l'écran (choix dans la liste, petit téléphone) : on y revient
   const montrer = () => {
     const b = boite.getBoundingClientRect(), s = svg.getBoundingClientRect(), barre = document.querySelector('.sos-bar'), bas = innerHeight - (barre && barre.offsetHeight ? 84 : 0);
@@ -160,11 +166,14 @@
     if (demande) demande.hidden = true;
     if (!COMS.length) { repondre(true, 'Carte indisponible', 'Appelez-nous, on vous répond tout de suite.'); return; }
     if (matchMedia('(pointer: coarse)').matches) q.blur(); // téléphone : le clavier se range, la carte se voit
+    // « Paris 15 », « Paris 15e », « 15e arrondissement » : l'arrondissement ; « Paris » seul : à choisir plus bas
+    const na = +(nrm(brut).match(/^(?:paris )?0?(\d{1,2}) ?(?:er|ere|e|eme)?(?: arr[a-z.]*| paris)?$/) || [])[1], pa = na >= 1 && na <= 20 && COMS.find(x => x.code === String(75100 + na));
+    if (pa) { choisir([pa]); return; }
     // « 92310 », « Sèvres », « Sèvres 92310 » ou « Paris 15 » : le nom d'abord (sans les chiffres), sinon le code postal
-    const cp = (brut.replace(/\s/g, '').match(/\d{5}/) || [''])[0], s = nrm(brut.replace(/\d+(er|e|eme|ème)?(?![a-z])/gi, ' ')), notreCp = /^(92|78)\d{3}$/.test(cp);
+    const cp = (brut.replace(/\s/g, '').match(/\d{5}/) || [''])[0], s = nrm(brut.replace(/\d+(er|e|eme|ème)?(?![a-z])/gi, ' ')), notreCp = CP.test(cp);
     const debut = x => x.n.some(n => n.startsWith(s)), proches = s.length < 3 ? [] : COMS.filter(debut).concat(COMS.filter(x => !debut(x) && x.n.some(n => n.includes(s))));
     const possibles = proches.some(x => x.ici) ? proches.filter(x => x.ici) : proches, memes = COMS.filter(x => x.n.includes(s));
-    const c = memes.find(x => cp && x.cp.includes(cp)) || memes.find(x => !cp || x.ici === /^(92|78)/.test(cp)) || (possibles.length === 1 ? possibles[0] : null);
+    const c = memes.find(x => cp && x.cp.includes(cp)) || memes.find(x => !cp || x.ici === notreCp) || (possibles.length === 1 ? possibles[0] : null);
     if (c) { choisir([c], c.cp.includes(cp) ? cp : ''); return; }
     const duCode = cp ? COMS.filter(x => x.cp.includes(cp)) : [], ici = duCode.filter(x => x.ici);
     if (duCode.length) { choisir(ici.length ? ici : duCode, cp); return; }
@@ -172,8 +181,10 @@
     if (cp) { repondre(!notreCp, notreCp ? "✓ Vous êtes en zone d'intervention" : 'Hors de notre zone habituelle', notreCp ? `Code postal ${cp} : on vient chercher votre moto.` : `Code postal ${cp} : appelez-nous pour vérifier.`); if (notreCp) { if (demande) demande.hidden = false; document.dispatchEvent(new CustomEvent('m2:zone', { detail: { ville: cp } })); } return; }
     if (possibles.length > 1) { // plusieurs villes possibles : celles qui ont leur page (les plus proches) d'abord, à choisir d'un clic
       const nos = new Set(puces.map(a => nrm(a.textContent))); possibles.sort((a, b) => nos.has(b.n[0]) - nos.has(a.n[0]));
-      repondre(true, 'Quelle ville ?', 'Choisissez la vôtre, ou tapez le nom complet :');
-      const p = document.createElement('span'); p.className = 'zone-choix'; possibles.slice(0, 5).forEach(x => { const a = document.createElement('button'); a.type = 'button'; a.textContent = x.nom; a.addEventListener('click', () => choisir([x])); p.append(a); }); ok.append(p); return;
+      const capitale = s === 'paris'; if (capitale) repondre(true, 'Quel arrondissement ?', 'Choisissez le vôtre. Un autre ? Appelez-nous.'); else repondre(true, 'Quelle ville ?', 'Choisissez la vôtre, ou tapez le nom complet :');
+      const p = document.createElement('span'); p.className = 'zone-choix'; const dix = possibles.filter(x => !capitale || /^751/.test(x.code));
+      if (capitale) { choix = dix; const d = dix.map(x => trace(forme(x))).join(''); hit.setAttribute('d', d); hit.classList.remove('out'); lueur.setAttribute('d', d); svg.setAttribute('aria-label', 'Carte : les arrondissements de Paris où nous intervenons'); }
+      dix.slice(0, capitale ? 10 : 5).forEach(x => { const a = document.createElement('button'); a.type = 'button'; a.textContent = capitale ? x.nom.slice(6) : x.nom; if (capitale) a.setAttribute('aria-label', x.nom); a.addEventListener('click', () => choisir([x])); p.append(a); }); ok.append(p); if (capitale) { figer(); zoomer(); } return;
     }
     if (s.length < 3) { repondre(true, 'Quelle ville ?', 'Tapez le nom de la ville ou son code postal.'); return; }
     repondre(true, 'Ville introuvable', 'Vérifiez l\'orthographe, ou appelez-nous : on vous répond tout de suite.');

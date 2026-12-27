@@ -192,3 +192,5 @@ main section p, main section li { color: var(--doux); }
 @media (max-width: 300px) { main .btn { padding: 11px 12px; font-size: .95rem; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
 @media print { .site-head .btn, .burger, .barre, .cta { display: none !important; } body { background: #fff; color: #000; } main section p, main section li, .lead, .fact b { color: #000; } }
+
+.prose p + ul { margin-top: 14px; }

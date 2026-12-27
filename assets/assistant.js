@@ -125,7 +125,8 @@
   const now = (o, ouvert, ferme) => !o ? '' : '\n\n' + (o.ferie ? `Aujourd'hui est un jour férié : appelez-nous au ${PHONE} pour savoir si nous sommes disponibles.` : o.open ? ouvert : ferme);
   const REASONS = "Chez MC2 Roues Paris, nous venons chercher votre moto, toutes marques, elle est prise en charge en atelier puis nous vous la ramenons. Le prix est fixé après un diagnostic, avec un devis que vous validez.";
   const HOURS_TXT = 'du lundi au samedi de 9h00 à 13h00 et de 14h00 à 23h00';
-  const ZONE_TXT = MC.ZONE_TXT || 'les Hauts-de-Seine (92) et les Yvelines (78)';
+  const ZONE_TXT = MC.ZONE_TXT || "l'ouest de Paris (1er, 2e, 6e à 9e et 14e à 17e arrondissements), les Hauts-de-Seine (92) et les Yvelines (78)";
+  const ZONE_CP = MC.ZONE_CP || /^(92\d{3}|78\d{3}|750(0[126-9]|1[4-7])|75116)$/; // 92, 78 et dix arrondissements de Paris
   // Symptômes critiques pour la sécurité : ne pas rouler, appeler pour une récupération
   const SAFETY = /\bfrein(e|ent) (mal|plus|pas|moins)\b|\bne frein(e|ent)\b|\bplus de frein|\bperdu (mes |les |le |son |ses )?frein|\b(liquide de frein (qui )?fui|fuite (du |de )?liquide de frein)|\bfrein\w*( avant| arriere)? (lache|ont lache|a lache|mou|molle|spongieux|bloque|ne marche|ne fonctionne|ne repond)|\bfrein\w*( avant| arriere)? (est|sont|devient|deviennent|reste|restent) (tout |trop |un peu )?(mou|mous|molle|molles|spongieux|lache)|\blevier( de frein)?( avant| arriere)?( (est|devient|reste))? (tout |trop |un peu )?(mou|spongieux|qui s enfonce|s enfonce)|\bdirection (dure|bloquee|bloque|qui tire|qui tremble|floue)\b|\bguidon (dur|bloque|(qui )?tremble|(qui )?vibre)\b|\btire (a gauche|a droite)\b|\bodeur d essence\b|\bsen[st] (de )?l essence\b|\bodeur de carburant\b|\bfuite d essence\b|\bessence qui coule\b|\bfumee\b|\b(ca|qui|moto|moteur|scooter|elle|il) fume\b|\bflammes?\b|\bpris (le )?feu\b|\ben feu\b|\bpren(d|nent) feu\b|\bil y a le feu\b(?! (avant|arriere|stop|de|clignotant))|\bincendie\b|\bsent le brule\b|\baccident\b|\bchute\b|\b(suis|est) tombee?\b(?! en (panne|rade)| a plat)/;
   // Personne en danger (accident, chute, blessure, feu) : le 112 d'abord. « Tomber en panne » ou « ça tombe bien » ne sont pas une chute.
@@ -191,7 +192,9 @@
     if (/\bcontroles? techniques?\b/.test(text)) return { text: `Le contrôle technique se passe dans un centre agréé, pas chez un réparateur. Nous pouvons en revanche entretenir ou réparer votre moto avant le passage, ou corriger les défauts relevés : appelez-nous pour en parler.`, actions: [A.call(), A.book(''), A.wa()].filter(Boolean) };
     // Code postal : 5 chiffres plausibles (01 à 95, 97, 98) et pas un kilométrage (« 12000 km », « 25000 bornes »)
     const cpm = text.match(/\b(\d{5})\b(?!\s*(km|kms|kilometre|borne))/);
-    const cp = cpm && /^(0[1-9]|[1-8]\d|9[0-5]|97|98)/.test(cpm[1]) ? cpm[1] : null;
+    // « Paris 15 », « 15e arrondissement » : traité comme le code postal 75015
+    const arr = +(text.match(/\bparis (\d{1,2})(?:er|e|eme)?\b(?! ?(km|h|heures?|euros?)\b)/) || text.match(/\b(\d{1,2}) ?(?:er|e|eme) arrondissement\b/) || [])[1];
+    const cp = cpm && /^(0[1-9]|[1-8]\d|9[0-5]|97|98)/.test(cpm[1]) ? cpm[1] : arr >= 1 && arr <= 20 ? String(75000 + arr) : null;
     const score = {};
     INTENTS.forEach(it => { score[it.id] = it.kw.filter(k => has(text, words, k)).length; });
     const sym = SYMPTOMS.filter(s => s.kw.some(k => has(text, words, k)));
@@ -210,8 +213,7 @@
     // 2. Code postal : vérification de la zone d'intervention, sauf si le message pose une autre question (horaires, prix…)
     const asks = Object.keys(score).filter(k => score[k] > 0 && !['panne', 'zone', 'adresse', 'bonjour', 'merci'].includes(k) && !(sym.length && (k === 'scooter' || k === 'marques')));
     if (cp && (score.panne || score.zone || safety || !asks.length)) {
-      const code = cp.slice(0, 2);
-      if ((MC.ZONE_FULL || []).includes(code)) return { text: `${urgent}${stop}Oui, ${cp} est dans notre zone d'intervention : nous venons chercher la moto à l'adresse convenue, elle est réparée en atelier, puis nous vous la ramenons.`, actions: [A.call('Appeler'), A.book(prefill, 'Dépannage'), A.wa()].filter(Boolean) };
+      if (ZONE_CP.test(cp)) return { text: `${urgent}${stop}Oui, ${cp} est dans notre zone d'intervention : nous venons chercher la moto à l'adresse convenue, elle est réparée en atelier, puis nous vous la ramenons.`, actions: [A.call('Appeler'), A.book(prefill, 'Dépannage'), A.wa()].filter(Boolean) };
       return { text: `${urgent}${stop}${cp} n'est pas dans notre zone habituelle, qui couvre ${ZONE_TXT}. Appelez-nous quand même au ${PHONE} : nous vous dirons si la récupération est possible.`, actions: [A.call(), A.zone()] };
     }
     // 3. Symptôme décrit : écoute, causes générales, sécurité, puis récupération
@@ -236,7 +238,7 @@
       case 'panne':
         return { text: `${urgent}Vous êtes en panne ? Mettez-vous d'abord en sécurité, à l'écart de la circulation. Appelez-nous au ${PHONE} : nous évaluons la situation au téléphone, puis nous venons chercher la moto avec notre camion à hayon. Elle est diagnostiquée en atelier et vous validez le devis.\n\nZone d'intervention : ${ZONE_TXT}. Donnez-moi votre code postal si vous voulez vérifier.`, actions: [A.call('Appeler'), A.zone(), A.wa()].filter(Boolean) };
       case 'zone':
-        return { text: `Nous intervenons essentiellement dans ${ZONE_TXT}, côté ouest parisien. Indiquez-moi votre code postal ou vérifiez votre commune sur la carte.`, actions: [A.call(), A.zone()] };
+        return { text: `Nous intervenons dans ${ZONE_TXT}. Indiquez-moi votre code postal ou vérifiez votre commune sur la carte.`, actions: [A.call(), A.zone()] };
       case 'prix':
         // Règle : aucun prix, fourchette, estimation ou « à partir de », pour quoi que ce soit.
         return { text: `Pour le prix, on voit ça ensemble : chaque moto est différente, donc nous ne donnons aucun tarif à l'avance, même approximatif. Le prix est fixé après un diagnostic en atelier, sur un devis que vous validez. Si un autre problème apparaît pendant les travaux, nous vous appelons : le devis est complété avec votre accord.\n\nPour la récupération et la restitution, appelez-nous : nous vous donnerons les conditions selon la distance.`, actions: ctas() };

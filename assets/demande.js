@@ -93,7 +93,7 @@
   };
   plaque.addEventListener('blur', () => { if (plaque.value.trim()) { const e = checkPlate(); if (e) note(plaqueNote, e, 'out'); } });
 
-  // ---------- Lieu : adresse (zone 92 et 78) ou dépôt au point de réception ----------
+  // ---------- Lieu : adresse (zone : 92, 78 et dix arrondissements de Paris) ou dépôt au point de réception ----------
   const addr = $('#dm-addr'), cp = $('#dm-cp'), cpNote = $('#dm-cp-note'), villeIn = $('#dm-ville');
   const isDom = () => ($('input[name="lieu"]:checked') || {}).value !== 'reception';
   const syncLieu = () => { addr.hidden = !isDom(); $('#dm-reception').hidden = isDom(); };
@@ -101,8 +101,8 @@
   const checkCp = () => {
     const v = cp.value.trim();
     if (!/^\d{5}$/.test(v)) { note(cpNote, ''); return null; }
-    const ok = /^(92|78)/.test(v);
-    note(cpNote, ok ? '✓ Dans notre zone : on vient chercher votre moto.' : 'Hors de notre zone habituelle (92 et 78) : envoyez quand même, on vous dira si c\'est possible.', ok ? 'ok' : 'out');
+    const ok = /^(92\d{3}|78\d{3}|750(0[126-9]|1[4-7])|75116)$/.test(v);
+    note(cpNote, ok ? '✓ Dans notre zone : on vient chercher votre moto.' : 'Hors de notre zone habituelle (ouest de Paris, 92 et 78) : envoyez quand même, on vous dira si c\'est possible.', ok ? 'ok' : 'out');
     return ok;
   };
   cp.addEventListener('input', () => { cp.value = cp.value.replace(/\D/g, '').slice(0, 5); checkCp(); });
