@@ -208,7 +208,8 @@
       if (modele.value === OTHER_MODEL && autre.value.trim().length < 1) return fail('Précisez le modèle.', autre);
       if (/electri|électri/i.test(autre.value)) return fail(`Les scooters électriques ne sont pas pris en charge. Pour une moto électrique, appelez le ${PHONE}.`, autre);
       if (!$('#dm-besoin').value) return fail('Choisissez votre besoin.', $('#dm-besoin'));
-      for (const id of ['#dm-cyl', '#dm-annee', '#dm-km']) { const el = $(id); if (el.value !== '' && !el.checkValidity()) return fail('Vérifiez ce champ : ' + el.labels[0].textContent.trim() + '.', el); }
+      for (const [id, msg] of [['#dm-annee', 'Indiquez l\'année du véhicule (ex. 2019).'], ['#dm-km', 'Indiquez le kilométrage, même approximatif (ex. 24500).']]) { const el = $(id); if (el.value === '' && !el.validity.badInput) return fail(msg, el); }
+      for (const id of ['#dm-cyl', '#dm-annee', '#dm-km']) { const el = $(id); if (!el.checkValidity()) return fail('Vérifiez ce champ : ' + el.labels[0].textContent.trim() + '.', el); }
     }
     if (i === 1) {
       const videe = !$('#dm-adresse').value.trim() && !cp.value.trim() && !villeIn.value.trim();
@@ -254,6 +255,7 @@
   const quand = () => `${rdv.label} à ${rdv.heure.replace(/^0/, '').replace(':', 'h')}`;
   const rows = d => [
     ['Véhicule', `${d.vehicule.type} · ${d.vehicule.marque} ${d.vehicule.modele}`], ['Immatriculation', d.vehicule.immatriculation],
+    ['Année', d.vehicule.annee === null ? '' : String(d.vehicule.annee)], ['Kilométrage', d.vehicule.kilometrage === null ? '' : d.vehicule.kilometrage.toLocaleString('fr-FR') + ' km'],
     ['Besoin', d.vehicule.interventionLabel],
     ['Prise en charge', d.rdv.adresse || 'Dépôt au point de réception (Sèvres)'], ['Souhaité le', quand()]
   ];
